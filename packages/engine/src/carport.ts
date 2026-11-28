@@ -739,22 +739,30 @@ const overlapM2 = (a: Polygon, b: Polygon) => {
   return intersectionArea(a, b);
 };
 
-/** Sample points on and inside a rectangle, for containment tests against regions. */
-function samples(r: Polygon, step = 0.5): Point[] {
-  const xs = r.map((p) => p[0]);
-  const ys = r.map((p) => p[1]);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+/**
+ * Sample points on and inside a carport rectangle (any rotation), for containment tests against
+ * regions. Points lie a hair inside the outline, so a carport touching a line is judged by its
+ * inside. A turned carport is sampled in its own frame, never over its bounding box (whose
+ * corners lie outside the carport).
+ */
+export function samples(r: Polygon, step = 0.5): Point[] {
+  const [p0, p1, , p3] = r as [Point, Point, Point, Point];
+  const u: Point = [p1[0] - p0[0], p1[1] - p0[1]];
+  const v: Point = [p3[0] - p0[0], p3[1] - p0[1]];
+  const lu = Math.hypot(u[0], u[1]);
+  const lv = Math.hypot(v[0], v[1]);
+  const nu = Math.max(1, Math.ceil(lu / step));
+  const nv = Math.max(1, Math.ceil(lv / step));
+  const eu = lu > 0.02 ? 0.01 / lu : 0;
+  const ev = lv > 0.02 ? 0.01 / lv : 0;
   const pts: Point[] = [];
-  const nx = Math.max(1, Math.ceil((x1 - x0) / step));
-  const ny = Math.max(1, Math.ceil((y1 - y0) / step));
-  for (let j = 0; j <= ny; j++)
-    for (let i = 0; i <= nx; i++) {
-      // Points a hair inside the outline, so a carport touching a line is judged by its inside.
-      const x = Math.min(x1 - 0.01, Math.max(x0 + 0.01, x0 + ((x1 - x0) * i) / nx));
-      const y = Math.min(y1 - 0.01, Math.max(y0 + 0.01, y0 + ((y1 - y0) * j) / ny));
-      pts.push([x, y]);
+  for (let j = 0; j <= nv; j++)
+    for (let i = 0; i <= nu; i++) {
+      const a = Math.min(1 - eu, Math.max(eu, i / nu));
+      const b = Math.min(1 - ev, Math.max(ev, j / nv));
+      pts.push([p0[0] + u[0] * a + v[0] * b, p0[1] + u[1] * a + v[1] * b]);
     }
-  return pts;
+  return r.length === 4 ? pts : pts.filter((p) => contains(r, p));
 }
 
 const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
@@ -944,7 +952,13 @@ export function evaluate(
 
   // --- Permit-free (omgevingsplan 22.27 a) ---------------------------------------------------
   const pts = samples(r);
-  const inYard = yard.region.length > 0 && pts.every((p) => regionContains(yard.region, p));
+  // Overlapping the house itself is not "in front of the line" (another check covers buildings):
+  // a carport built against the wall may overlap the register outline by a few centimetres.
+  const inYard =
+    yard.region.length > 0 &&
+    pts.every(
+      (p) => regionContains(yard.region, p) || site.house.some((h) => contains(h.outline, p)),
+    );
   const frontUncertain =
     site.front !== "street-label" && site.publicSides.length > 0 && site.front !== "none";
   add({
@@ -962,11 +976,13 @@ export function evaluate(
             : "pass",
     detail: !yard.region.length
       ? "The back-yard area could not be constructed (no street-facing façade found)."
-      : inYard
-        ? frontUncertain
-          ? "Inside the back-yard area, but the front of this corner plot is estimated, so the area may lie differently."
-          : `Entirely behind the line ${yard.method}.`
-        : "Part of the carport is in front of the line 1 m behind the house front, or beside the house on a corner: there a permit is always needed.",
+      : site.front !== "none" && q("buildings") !== "complete"
+        ? `${inYard ? "Inside" : "Partly outside"} the back-yard area as drawn, but not all buildings on and around the plot could be confirmed, so this cannot be confirmed yet.`
+        : inYard
+          ? frontUncertain
+            ? "Inside the back-yard area, but the front of this corner plot is estimated, so the area may lie differently."
+            : `Entirely behind the line ${yard.method}.`
+          : "Part of the carport is in front of the line 1 m behind the house front, or beside the house on a corner: there a permit is always needed.",
   });
   let publicD: number | null = null;
   if (site.publicAreas) {
