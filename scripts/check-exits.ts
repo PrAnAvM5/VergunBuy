@@ -20,7 +20,14 @@ const fr = {
   checkedAt: new Date().toISOString(),
   source: "snapshot" as const,
 };
-const slug = (d: any) =>
+type Doc = {
+  weergavenaam: string;
+  postcode: string;
+  huisnummer: number;
+  huisletter?: string;
+  huisnummertoevoeging?: string;
+};
+const slug = (d: Doc) =>
   String(d.weergavenaam)
     .toLowerCase()
     .normalize("NFD")
@@ -35,9 +42,10 @@ for (const run of readdirSync(dir).filter((d) => !d.endsWith(".json")))
     const id = f.replace(/\.json\.gz\.bin$/, "");
     if (process.argv[2] && !id.startsWith(process.argv[2])) continue;
     const rec = JSON.parse(gunzipSync(readFileSync(`${dir}/${run}/${f}`)).toString());
-    for (const b of Object.values(rec)) if (b && typeof b === "object") (b as any).links = [];
-    const docs = rec.locatieserver.response.docs;
-    const doc = docs.find((x: any) => slug(x) === id) ?? docs[0];
+    for (const b of Object.values(rec))
+      if (b && typeof b === "object") (b as { links?: unknown }).links = [];
+    const docs = rec.locatieserver.response.docs as Doc[];
+    const doc = docs.find((x: Doc) => slug(x) === id) ?? docs[0];
     const add = `${doc.huisletter ?? ""}${doc.huisnummertoevoeging ?? ""}`;
     const fetchFn = fixtureFetch(rec);
     const t = new Tracer();
@@ -72,7 +80,7 @@ for (const run of readdirSync(dir).filter((d) => !d.endsWith(".json")))
               [0, 0],
             );
             const ps = out.poses;
-            let k = ps.findIndex(
+            const k = ps.findIndex(
               (p, i) =>
                 i > 0 &&
                 !contains(site.plot, [p.x, p.y]) &&
