@@ -156,9 +156,29 @@ export function pavementCrossings(
   isCar: (label: string) => boolean = (l) => isCarSurface(l),
 ): PavementRun[] {
   const S = PAVEMENT_SETTINGS;
-  const areaAt = (p: Point) => areas.find((a) => contains(a.outline, p));
+  // Bounding boxes first: most areas and parcels are nowhere near a given point, and the full
+  // point-in-polygon test on large road polygons is what made this slow.
+  const boxed = <T extends { outline: Polygon }>(list: T[]) =>
+    list.map((x) => {
+      let x0 = Infinity;
+      let y0 = Infinity;
+      let x1 = -Infinity;
+      let y1 = -Infinity;
+      for (const [px, py] of x.outline) {
+        if (px < x0) x0 = px;
+        if (px > x1) x1 = px;
+        if (py < y0) y0 = py;
+        if (py > y1) y1 = py;
+      }
+      return { x, x0, y0, x1, y1 };
+    });
+  const areaBoxes = boxed(areas);
+  const parcelBoxes = boxed(parcels.filter((x) => !samePolygon(x.outline, plot)));
+  const inBox = (b: { x0: number; y0: number; x1: number; y1: number }, p: Point) =>
+    p[0] >= b.x0 && p[0] <= b.x1 && p[1] >= b.y0 && p[1] <= b.y1;
+  const areaAt = (p: Point) => areaBoxes.find((b) => inBox(b, p) && contains(b.x.outline, p))?.x;
   const parcelAt = (p: Point) =>
-    parcels.find((x) => !samePolygon(x.outline, plot) && contains(x.outline, p))?.id;
+    parcelBoxes.find((b) => inBox(b, p) && contains(b.x.outline, p))?.x.id;
   const runs: PavementRun[] = [];
   edges(plot).forEach(([a, b], edge) => {
     const len = length(a, b);
