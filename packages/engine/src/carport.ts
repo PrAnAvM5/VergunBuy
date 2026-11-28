@@ -53,6 +53,7 @@ import {
   TRUNK_R,
 } from "./vehicle.ts";
 import type { BoundaryState, Material } from "./concepts/boundary.ts";
+import { ruleBackYard, type RuleEdge, type RuleResult } from "./concepts/backYardRule.ts";
 
 /** Fixed standard height of the presets (decision of 2026-11-25: no height dragging). */
 export const CARPORT_HEIGHT_M = 2.5;
@@ -117,6 +118,12 @@ export interface CarportSite {
     crossable?: Polygon[];
     objects: { at: Point; kind: string }[];
   } | null;
+  /**
+   * What lies beyond each stretch of the plot line (edge i runs from plot point i to i+1),
+   * probed up to 2 m outward. When present the back yard follows the municipal rule
+   * (concepts/backYardRule); without it, the simpler construction (legacyBackYard).
+   */
+  edges?: RuleEdge[];
   /** What stands on the plot line, in 0.5 m pieces (local); null without the height scan. */
   boundary:
     | {
@@ -242,6 +249,10 @@ export interface BackYard {
   /** y of the front line: 1 m behind the deepest street-facing façade of the house. */
   frontLineY: number | null;
   method: string;
+  /** The municipal construction, when the plot's edges are known. */
+  rule?: RuleResult;
+  /** The front is in doubt (two readings); the region is what both agree on. */
+  uncertain?: boolean;
 }
 
 const BIG = 1e4;
@@ -267,7 +278,37 @@ const box = (minX: number, minY: number, maxX: number, maxY: number): Polygon =>
  *  - the line runs parallel to the street, across the whole plot;
  *  - on a corner plot, the strip between the house and a public side is left out entirely.
  */
-export function backYard(site: CarportSite): BackYard {
+export function backYard(
+  site: CarportSite,
+  pick?: RuleResult["readings"][number]["basis"],
+): BackYard {
+  if (!site.edges) return legacyBackYard(site);
+  const rule = ruleBackYard({
+    plot: site.plot,
+    house: site.house.map((h) => h.outline),
+    edges: site.edges,
+    ...(site.front === "none" ? { addressDir: null } : {}),
+  });
+  const chosen = pick ? rule.readings.find((r) => r.basis === pick) : undefined;
+  // Slivers left by the clipping (a few cm wide) are dropped.
+  const region = (chosen ? chosen.back : rule.back).filter((p) => regionArea([p]) >= 0.5);
+  const lines = (chosen ? [chosen] : rule.readings).flatMap((r) => r.line);
+  const basis = (b: string) =>
+    b === "address-street" ? "the address-street side" : "the main wall nearest public area";
+  return {
+    region,
+    frontLineY: lines.length ? Math.max(...lines.map((p) => p[1])) : null,
+    method:
+      rule.status === "no-public" || rule.status === "no-house"
+        ? rule.notes.join(" ")
+        : `1 m behind the front (${chosen ? basis(chosen.basis) : rule.readings.map((r) => basis(r.basis)).join(" / ")}), then parallel to the public area; side streets and the area straight behind the house as the municipal guidance draws them`,
+    rule,
+    uncertain: rule.status === "two-fronts" && !chosen,
+  };
+}
+
+/** The simpler construction, used when the plot's edges are not known (and for comparison). */
+export function legacyBackYard(site: CarportSite): BackYard {
   const houses = site.house.map((h) => h.outline);
   if (!houses.length) return { region: [], frontLineY: null, method: "no house" };
   let front = -Infinity;
@@ -676,6 +717,21 @@ function screening(
     rasterize(part.outer, g, inYard);
     for (const hole of part.holes) rasterize(hole, g, inYard, 0);
   }
+  // A cell counts only if its neighbours are back yard too (or a building, which the check
+  // allows, or off the plot, where nothing is placed): the screen then does not offer spots that
+  // stick out past the back-yard line by a few cm.
+  const rawYard = inYard.slice();
+  const ok = (i: number, j: number) => {
+    if (i < 0 || j < 0 || i >= g.nx || j >= g.ny) return true;
+    const k = j * g.nx + i;
+    return !!(rawYard[k] || solid[k] || !onPlot[k]);
+  };
+  for (let j = 0; j < g.ny; j++)
+    for (let i = 0; i < g.nx; i++) {
+      const k = j * g.nx + i;
+      if (rawYard[k] && !(ok(i - 1, j) && ok(i + 1, j) && ok(i, j - 1) && ok(i, j + 1)))
+        inYard[k] = 0;
+    }
   for (const a of site.publicAreas ?? []) rasterize(a, g, pub);
   const half = (site.obstacles?.cellM ?? 0.5) / 2;
   for (const c of site.obstacles?.cells ?? []) {
@@ -773,7 +829,8 @@ export function evaluate(
   opts: EvaluateOptions = {},
 ): CarportVerdict {
   const cleared = opts.cleared ?? new Set<string>();
-  const { site, yard } = prep;
+  const { site } = prep;
+  const yard = yardFor(prep, opts.frontPick);
   const r = rectangle(pl);
   const carportM2 = pl.widthM * pl.lengthM;
   const checks: CarportCheck[] = [];
@@ -847,7 +904,7 @@ export function evaluate(
           : `Nothing 1 m or higher stands here${scanNote}${clearedHere ? `, once the ${fmt(clearedHere * cellM2)} m² of shrubs you marked are cleared` : ""}.`,
   });
 
-  const found = carAccess(prep, pl, cleared);
+  const found = carAccess(prep, pl, cleared, !!opts.kerbRejected);
   const access: CarAccess =
     opts.kerbConfirmed &&
     (found.via === "probable" || found.via === "unregistered" || found.via === "new-exit")
@@ -959,15 +1016,17 @@ export function evaluate(
     pts.every(
       (p) => regionContains(yard.region, p) || site.house.some((h) => contains(h.outline, p)),
     );
-  const frontUncertain =
-    site.front !== "street-label" && site.publicSides.length > 0 && site.front !== "none";
+  const frontUncertain = yard.rule
+    ? !!yard.uncertain || (site.front === "estimated" && site.publicSides.length > 0)
+    : site.front !== "street-label" && site.publicSides.length > 0 && site.front !== "none";
+  const houseQ = site.quality.house ?? q("buildings");
   add({
     id: "back-yard",
     ruleId: "pf-back-yard",
     group: "permit-free",
     label: "In the back-yard area",
     outcome:
-      site.front === "none" || !yard.region.length || q("buildings") !== "complete"
+      (!yard.rule && site.front === "none") || !yard.region.length || houseQ !== "complete"
         ? "unknown"
         : !inYard
           ? "fail"
@@ -976,11 +1035,13 @@ export function evaluate(
             : "pass",
     detail: !yard.region.length
       ? "The back-yard area could not be constructed (no street-facing façade found)."
-      : site.front !== "none" && q("buildings") !== "complete"
+      : houseQ !== "complete"
         ? `${inYard ? "Inside" : "Partly outside"} the back-yard area as drawn, but not all buildings on and around the plot could be confirmed, so this cannot be confirmed yet.`
         : inYard
           ? frontUncertain
-            ? "Inside the back-yard area, but the front of this corner plot is estimated, so the area may lie differently."
+            ? yard.uncertain
+              ? "Inside the back-yard area as both possible fronts draw it; which side is the front is in doubt (choose the front-door side to confirm)."
+              : "Inside the back-yard area, but the front of this corner plot is estimated, so the area may lie differently."
             : `Entirely behind the line ${yard.method}.`
           : "Part of the carport is in front of the line 1 m behind the house front, or beside the house on a corner: there a permit is always needed.",
   });
@@ -1276,6 +1337,24 @@ export interface EvaluateOptions {
    * a way in through an unregistered stretch then counts as existing ("confirmed").
    */
   kerbConfirmed?: boolean;
+  /**
+   * The person says the kerb is NOT lowered where the laser found it lowered: the laser kerb
+   * does not count as a way in.
+   */
+  kerbRejected?: boolean;
+  /** Which side is the front when it is in doubt (where the front door is). */
+  frontPick?: "address-street" | "nearest-public";
+}
+
+const yardCache = new WeakMap<Prepared, Map<string, BackYard>>();
+/** The back yard for a chosen front (cached per plot). */
+function yardFor(prep: Prepared, pick: EvaluateOptions["frontPick"]): BackYard {
+  if (!pick || !prep.yard.uncertain) return prep.yard;
+  let m = yardCache.get(prep);
+  if (!m) yardCache.set(prep, (m = new Map()));
+  let y = m.get(pick);
+  if (!y) m.set(pick, (y = backYard(prep.site, pick)));
+  return y;
 }
 
 /** The carport as the vehicle planner sees it: cars park along its length, one or two bays. */
@@ -1309,8 +1388,10 @@ export function carAccess(
   prep: Prepared,
   pl: Placement,
   cleared: ReadonlySet<string> = new Set(),
+  noKerb = false,
 ): CarAccess {
-  const { car, existing, kerb, any, opened } = prep.vehicle;
+  const { car, existing, any, opened } = prep.vehicle;
+  const kerb = noKerb ? null : prep.vehicle.kerb;
   const rect = carportRect(pl, car);
   const fit = parkingFit(car, rect, DOOR_GAP_M);
   const none = { crossed: [], sweptShrubM2: 0, sweptSolidM2: 0, sweptPublicM2: 0, clearedM2: 0 };

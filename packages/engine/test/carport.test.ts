@@ -11,6 +11,7 @@ import {
   prepare,
   rectangle,
   regionArea,
+  regionContains,
   samples,
   RuleSet,
   options,
@@ -117,6 +118,21 @@ describe("back-yard area (achtererfgebied)", () => {
   it("on a corner plot leaves out the strip along the side street", () => {
     const y = backYard(site({ publicSides: ["left"] }));
     expect(regionArea(y.region)).toBeCloseTo(16 * 34 - 12 * 9, 1);
+  });
+
+  it("uses the municipal rule when the plot edges are known (corner plot: side street too)", () => {
+    const edges = (kinds: ("public" | "neighbour")[]) =>
+      kinds.map((kind, edge) => ({ edge, from: 0, to: 1, kind }));
+    const mid = backYard(site({ edges: edges(["public", "neighbour", "neighbour", "neighbour"]) }));
+    expect(mid.rule?.status).toBe("one-front");
+    expect(regionContains(mid.region, [0, 30])).toBe(true);
+    expect(regionContains(mid.region, [-8, 10])).toBe(true); // beside the house, not a corner
+    expect(regionContains(mid.region, [0, 5.5])).toBe(false); // less than 1 m behind the front
+    // A side street along the left edge: the strip beside the house there is front yard.
+    const corner = backYard(site({ edges: edges(["public", "neighbour", "neighbour", "public"]) }));
+    expect(regionContains(corner.region, [-9, 10])).toBe(false);
+    expect(regionContains(corner.region, [0, 30])).toBe(true);
+    expect(regionArea(corner.region)).toBeLessThan(regionArea(mid.region));
   });
 });
 
@@ -389,6 +405,11 @@ describe("the street side of the plot (fences, hedges, exits)", () => {
     const v = evaluate(prepare(site({ access: none, boundary: pieces })), spot);
     expect(v.access.via).toBe("kerb");
     expect(outcome(v, "car-route")).toBe("pass");
+    // The person says the kerb is not lowered after all: no longer a way in that exists.
+    const p1 = prepare(site({ access: none, boundary: pieces }));
+    const vNo = evaluate(p1, spot, { kerbRejected: true });
+    expect(vNo.access.via).not.toBe("kerb");
+    expect(outcome(vNo, "car-route")).toBe("unknown");
     // Raised kerb there: a new exit (amber), unless the person confirms the kerb is lowered.
     const raised = pieces.map((p) => (p.kerb ? { ...p, kerb: "raised" as const } : p));
     const p2 = prepare(site({ access: none, boundary: raised }));

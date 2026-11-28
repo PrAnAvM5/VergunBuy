@@ -186,7 +186,7 @@ function viewer(id: string, h: Home): string {
       `${r.basis === "address-street" ? "Reading A (address-street side)" : "Reading B (main wall nearest public area)"}: front wall at ${r.angleDeg}° to the public area it faces; back yard ${r.area} m².`,
       ...r.notes,
     ]),
-    `Engine: ${h.engine!.method}; back yard ${h.engine!.area} m².`,
+    `Old engine (replaced by the model on 28 Nov): ${h.engine!.method}; back yard ${h.engine!.area} m².`,
     ...(h.buildingsQuality && h.buildingsQuality.status !== "complete"
       ? [
           `Building data ${h.buildingsQuality.status}: ${(h.buildingsQuality.reasons ?? []).join(" ")}`,
@@ -201,19 +201,19 @@ function viewer(id: string, h: Home): string {
     .join("");
   return `<div class="pd-by-view">
     <h3>${esc(h.address)}</h3>
-    <div class="pd-by-layers">${btn("compare", "Compare")}${btn("model", "Model")}${btn("engine", "Engine now")}${btn("a", "Reading A")}${btn("b", "Reading B", m.readings.length > 1)}</div>
+    <div class="pd-by-layers">${btn("compare", "Compare")}${btn("model", "Model")}${btn("engine", "Old engine")}${btn("a", "Reading A")}${btn("b", "Reading B", m.readings.length > 1)}</div>
     ${svgOf(h)}
     <div class="pd-by-legend muted small">
       ${layer === "compare" ? '<span><i style="background:#1D9E75"></i>back yard (model)</span><span><i style="background:#EF9F27"></i>model only: engine stricter</span><span><i style="background:#E24B4A"></i>engine only: engine more generous</span>' : ""}
       <span><i class="ln" style="border-color:#D85A30"></i>front wall · back-yard line · exit points</span>
       <span><i class="ln dash" style="border-color:#7F77DD"></i>side-street line</span>
-      <span><i class="ln dash" style="border-color:#534AB7"></i>engine line</span>
+      <span><i class="ln dash" style="border-color:#534AB7"></i>old engine line</span>
       <span>Public pieces: <b style="color:#D85A30">front</b> <b style="color:#7F77DD">side</b> <b style="color:#888780">rear</b></span>
       <span>Edges: ${Object.entries(EDGE)
         .map(([, k]) => `<span style="color:${k.c}">${esc(k.t)}</span>`)
         .join(" · ")}</span>
     </div>
-    <table class="pd-table"><thead><tr><th>Spot</th><th>Engine</th><th>Engine check</th><th>Model</th><th>Colour now</th></tr></thead><tbody>${spots}</tbody></table>
+    <table class="pd-table"><thead><tr><th>Spot</th><th>Old engine</th><th>Check now (model)</th><th>Model</th><th>Colour now</th></tr></thead><tbody>${spots}</tbody></table>
     <h4>Why</h4><ol class="small">${why.map((w) => `<li>${esc(w)}</li>`).join("")}</ol>
     <h4>Your verdict</h4>
     <div class="pd-by-verdict">
