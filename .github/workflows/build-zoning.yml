@@ -1,0 +1,43 @@
+name: Build the Woensdrecht zoning file (manual)
+
+# Reads every binding old zoning plan (Ruimtelijke Plannen) in Woensdrecht into one file the
+# check loads from the site. "write" commits it; without, it only reports the size.
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: Commit the file to the site
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        env:
+          RP_API_KEY: ${{ secrets.RP_API_KEY }}
+        run: pnpm exec tsx scripts/build-zoning.ts --write
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zoning-woensdrecht
+          path: apps/web/public/zoning/woensdrecht.json
+      - name: Commit
+        if: ${{ inputs.write }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/zoning
+          git commit -m "Woensdrecht zoning file rebuilt" || echo "nothing to commit"
+          git pull --rebase && git push

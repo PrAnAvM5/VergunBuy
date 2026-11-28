@@ -27,6 +27,10 @@ export interface RpConfig {
   /** Retries after "too many requests" (429) or 503; waits retryBaseMs × 2^attempt. */
   retries?: number;
   retryBaseMs?: number;
+  /** Pages of 50 read per search at most (default 20); the zoning file build reads more. */
+  maxPages?: number;
+  /** Searches at the same time (default 3). */
+  concurrency?: number;
 }
 
 export class RpNotConfigured extends Error {
@@ -149,7 +153,7 @@ export function createRp(cfg: RpConfig) {
   async function searchAll(path: string, body: unknown, listName?: string) {
     const items: Record<string, unknown>[] = [];
     let complete = true;
-    for (let page = 1; page <= 20; page++) {
+    for (let page = 1; page <= (cfg.maxPages ?? 20); page++) {
       const sep = path.includes("?") ? "&" : "?";
       const r = await post(`${path}${sep}page=${page}&pageSize=50`, body);
       if (r.status !== 200) {
@@ -207,7 +211,7 @@ export function createRp(cfg: RpConfig) {
       let complete = plans.complete;
       const errors: unknown[] = plans.complete ? [] : [plans.error];
       // Plans and object kinds read 3 at a time (pages of one kind in sequence).
-      const limit = pool(3);
+      const limit = pool(cfg.concurrency ?? 3);
       const results = await Promise.all(
         planList.flatMap((p) =>
           OBJECT_KINDS.map((kind) =>
