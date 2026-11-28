@@ -16,3 +16,4 @@ export * from "./concepts/legal.ts";
 export * from "./carport.ts";
 export * from "./vehicle.ts";
 export * from "./concepts/kerb.ts";
+export * from "./concepts/backYardRule.ts";

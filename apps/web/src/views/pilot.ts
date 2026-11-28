@@ -4,6 +4,7 @@
  * by default the newest against the one before it.
  */
 import { esc } from "../format.ts";
+import { mountBackyard } from "./pilotBackyard.ts";
 
 type Outcome = "pass" | "fail" | "unknown";
 interface First {
@@ -452,6 +453,12 @@ function render(root: HTMLElement, index: IndexEntry[], A: Snapshot, B: Snapshot
     )}
 
     ${section(
+      "Back-yard study",
+      "municipal rule vs engine, per home, with a viewer to verify",
+      `<div id="pd-by"></div>`,
+    )}
+
+    ${section(
       "Results",
       "option #1 per home, and how the car gets in",
       `<div class="pd-grid">${compareTable("Single carport, spot #1", colourRows("single"))}${compareTable("Double carport, spot #1", colourRows("double"))}${compareTable("Way in for single spot #1", viaRows)}</div>`,
@@ -608,6 +615,8 @@ function render(root: HTMLElement, index: IndexEntry[], A: Snapshot, B: Snapshot
       false,
     )}
   </section>`;
+
+  void mountBackyard(root.querySelector<HTMLElement>("#pd-by"));
 
   const pick = async () => {
     const a = (root.querySelector("#pd-a") as HTMLSelectElement).value;

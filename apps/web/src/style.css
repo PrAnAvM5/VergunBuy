@@ -1131,3 +1131,68 @@ details.card > summary .sumnote {
 .pd-alerts li.warn {
   color: var(--warn);
 }
+
+/* Pilot: back-yard study */
+.pd-by-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .pd-by-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pd-by-list {
+  max-height: 640px;
+  overflow: auto;
+}
+.pd-by-table tr[data-by-home] {
+  cursor: pointer;
+}
+.pd-by-table tr.on td {
+  background: var(--accent-soft, rgba(55, 138, 221, 0.12));
+}
+.pd-by-table td.bad,
+.pd-by-diff td {
+  color: #a32d2d;
+}
+.pd-by-layers,
+.pd-by-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.pd-by-verdict input {
+  flex: 1;
+  min-width: 200px;
+}
+.pd-by-svg {
+  background: #fafaf7;
+  border-radius: 8px;
+}
+.pd-by-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.pd-by-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.pd-by-legend i.ln {
+  width: 14px;
+  height: 0;
+  border-top: 2px solid;
+  border-radius: 0;
+}
+.pd-by-legend i.ln.dash {
+  border-top-style: dashed;
+}
