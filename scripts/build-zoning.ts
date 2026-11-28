@@ -10,8 +10,35 @@
  * outline (convex hull plus 100 m) instead. Prints how large the result is; with --write it is
  * saved to apps/web/public/zoning/woensdrecht.json.
  */
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { gzipSync } from "node:zlib";
+import {
+  appendFileSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { gunzipSync, gzipSync } from "node:zlib";
+import {
+  assessExclusions,
+  intersectionArea,
+  regionOf,
+  safeClip,
+  Tracer,
+  type Region,
+} from "@vergunbuy/engine";
+import {
+  buildPlotContext,
+  findAddress,
+  fixtureFetch,
+  tilesForBox,
+  ZONING_MARGIN_M,
+  ZONING_TILE_M,
+  zoningFromTiles,
+  type ZoningIndex,
+  type ZoningTile,
+  type ZoningTileObject,
+} from "@vergunbuy/data";
 import { createRp } from "../apps/api/src/rp.ts";
 
 const key = process.env.RP_API_KEY;
@@ -23,6 +50,7 @@ const summary = (line: string) => {
 };
 
 type Pt = [number, number];
+const mb = (n: number) => `${(n / 1024 / 1024).toFixed(2)} MB`;
 
 /** Woensdrecht's outline from the national administrative boundaries (PDOK). */
 async function municipality(): Promise<Pt[]> {
@@ -174,6 +202,163 @@ for (const [i, t] of tiles.entries()) {
   );
 }
 
+// --- Tiles -------------------------------------------------------------------------------------
+type Geo = { type: string; coordinates: unknown } | null;
+const outer = (g: Geo): Pt[][] =>
+  !g
+    ? []
+    : g.type === "Polygon"
+      ? [((g.coordinates as Pt[][])[0] ?? []).slice(0, -1)]
+      : g.type === "MultiPolygon"
+        ? (g.coordinates as Pt[][][]).map((p) => (p[0] ?? []).slice(0, -1))
+        : [];
+const allCoords = (v: unknown): Pt[] =>
+  Array.isArray(v) && typeof v[0] === "number"
+    ? [v as Pt]
+    : Array.isArray(v)
+      ? v.flatMap(allCoords)
+      : [];
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const T = ZONING_TILE_M;
+const tileObjects = new Map<string, ZoningTileObject[]>();
+const planById = new Map(
+  answer.plans.map((p) => [
+    p.id,
+    { id: p.id, name: p.name, date: (p as { date?: string | null }).date ?? null },
+  ]),
+);
+for (const o of answer.objects as unknown as {
+  planId: string;
+  id: string;
+  kind: string;
+  type: string | null;
+  name: string;
+  mainGroup: string | null;
+  geometry: Geo;
+}[]) {
+  const pts = allCoords(o.geometry?.coordinates);
+  if (!pts.length) continue;
+  const bx = [
+    Math.min(...pts.map((p) => p[0])),
+    Math.min(...pts.map((p) => p[1])),
+    Math.max(...pts.map((p) => p[0])),
+    Math.max(...pts.map((p) => p[1])),
+  ] as [number, number, number, number];
+  const rings = outer(o.geometry);
+  for (const key of tilesForBox(bx, T)) {
+    const [tx, ty] = key.split("_").map(Number) as [number, number];
+    const sq: Region = regionOf([
+      [tx * T, ty * T],
+      [(tx + 1) * T, ty * T],
+      [(tx + 1) * T, (ty + 1) * T],
+      [tx * T, (ty + 1) * T],
+    ]);
+    let r: [number, number][][] = [];
+    if (rings.length) {
+      for (const ring of rings) {
+        if (ring.length < 3) continue;
+        const cut = safeClip(regionOf(ring.map((q) => [q[0], q[1]] as const)), sq, "intersection");
+        for (const part of cut)
+          r.push(part.outer.map((q) => [r2(q[0]), r2(q[1])] as [number, number]));
+      }
+      r = r.filter((x) => x.length >= 3);
+      if (!r.length) continue; // the bounding box reaches the tile, the outline does not
+    }
+    const list = tileObjects.get(key) ?? [];
+    list.push({ p: o.planId, i: o.id, k: o.kind, t: o.type, n: o.name, m: o.mainGroup, r });
+    tileObjects.set(key, list);
+  }
+}
+const tileFiles = new Map<string, ZoningTile>();
+for (const [key, objects] of tileObjects) {
+  const plans = [...new Set(objects.map((o) => o.p))].map(
+    (id) => planById.get(id) ?? { id, name: id, date: null },
+  );
+  tileFiles.set(key, { plans, objects });
+}
+const sizes = [...tileFiles.values()].map((t) => JSON.stringify(t).length).sort((a, b) => a - b);
+const kb = (n: number) => `${Math.round(n / 1024)} KB`;
+summary("");
+summary(`## Tiles of ${T} m`);
+summary(`- ${tileFiles.size} tiles, ${mb(sizes.reduce((a, b) => a + b, 0))} in all`);
+summary(
+  `- per tile: median ${kb(sizes[Math.floor(sizes.length / 2)] ?? 0)}, 90% under ${kb(sizes[Math.floor(sizes.length * 0.9)] ?? 0)}, largest ${kb(sizes.at(-1) ?? 0)}`,
+);
+summary(
+  `- largest gzipped: ${kb(gzipSync(JSON.stringify([...tileFiles.values()].sort((a, b) => JSON.stringify(b).length - JSON.stringify(a).length)[0] ?? {})).length)}`,
+);
+
+// --- Same answer as the live service? The 60 recorded homes ----------------------------------------
+{
+  const dir = "apps/web/public/validation";
+  let n = 0;
+  let same = 0;
+  const diffs: string[] = [];
+  for (const run of readdirSync(dir).filter((d) => !d.endsWith(".json")))
+    for (const f of readdirSync(`${dir}/${run}`).filter((x) => x.endsWith(".json.gz.bin"))) {
+      const rec = JSON.parse(gunzipSync(readFileSync(`${dir}/${run}/${f}`)).toString()) as Record<
+        string,
+        unknown
+      >;
+      for (const b of Object.values(rec))
+        if (b && typeof b === "object") (b as { links?: unknown }).links = [];
+      const doc = (rec.locatieserver as { response: { docs: Record<string, unknown>[] } }).response
+        .docs[0]!;
+      const fetchFn = fixtureFetch(rec as never);
+      const t = new Tracer();
+      try {
+        const address = await t.step("address", "Address", (c) =>
+          findAddress(
+            { postcode: String(doc.postcode), number: Number(doc.huisnummer) },
+            c,
+            fetchFn,
+          ),
+        );
+        const ctx = await buildPlotContext(address, t, fetchFn);
+        if (ctx.legal.zoning.status !== "complete") continue;
+        const xs = ctx.plot.outline.map((p) => p[0]);
+        const ys = ctx.plot.outline.map((p) => p[1]);
+        const m = ZONING_MARGIN_M;
+        const box: [number, number, number, number] = [
+          Math.min(...xs) - m,
+          Math.min(...ys) - m,
+          Math.max(...xs) + m,
+          Math.max(...ys) + m,
+        ];
+        const tiles = tilesForBox(box, T).flatMap((k) =>
+          tileFiles.has(k) ? [tileFiles.get(k)!] : [],
+        );
+        const z = zoningFromTiles(box, tiles);
+        const fromFile = assessExclusions(ctx.plot.outline, { ...ctx.legal, zoning: z });
+        const live = ctx.legal.exclusions;
+        const atPlot = (zz: typeof z) =>
+          [
+            ...new Set(
+              zz.objects
+                .filter((o) => o.outlines.some((p) => intersectionArea(p, ctx.plot.outline) > 0.05))
+                .map((o) => `${o.kind}:${o.name}`),
+            ),
+          ]
+            .sort()
+            .join(", ");
+        n++;
+        const a = live.map((e) => `${e.ruleId}=${e.state}`).join(" ");
+        const b = fromFile.map((e) => `${e.ruleId}=${e.state}`).join(" ");
+        if (a === b && atPlot(z) === atPlot(ctx.legal.zoning)) same++;
+        else
+          diffs.push(
+            `${f.replace(".json.gz.bin", "")}: exclusions ${a === b ? "same" : `live [${a}] file [${b}]`}; on plot ${atPlot(ctx.legal.zoning) === atPlot(z) ? "same" : `live [${atPlot(ctx.legal.zoning)}] file [${atPlot(z)}]`}`,
+          );
+      } catch (e) {
+        diffs.push(`${f}: ${String(e).slice(0, 120)}`);
+      }
+    }
+  summary("");
+  summary(`## Check against the recorded answers`);
+  summary(`- ${same} of ${n} homes: the same exclusions and the same plan objects on the plot`);
+  for (const d of diffs.slice(0, 15)) summary(`  - ${d}`);
+}
+
 // Coordinates to the centimetre: the check works in metres and plot maps are not more exact.
 const round = (v: unknown): unknown =>
   Array.isArray(v) ? v.map(round) : typeof v === "number" ? Math.round(v * 100) / 100 : v;
@@ -190,7 +375,6 @@ const file = {
 };
 const json = JSON.stringify(file);
 const gz = gzipSync(json, { level: 9 });
-const mb = (n: number) => `${(n / 1024 / 1024).toFixed(2)} MB`;
 const byKind: Record<string, number> = {};
 for (const o of answer.objects) byKind[o.kind] = (byKind[o.kind] ?? 0) + 1;
 const byAuthority: Record<string, number> = {};
@@ -215,7 +399,17 @@ summary(`- size: ${mb(json.length)} as JSON, ${mb(gz.length)} gzipped (what a br
 if (answer.errors) summary(`- first error: ${JSON.stringify(answer.errors[0]).slice(0, 600)}`);
 summary(`- built in ${Math.round((Date.now() - started) / 1000)} s`);
 if (write) {
-  mkdirSync("apps/web/public/zoning", { recursive: true });
-  writeFileSync("apps/web/public/zoning/woensdrecht.json", json);
-  summary(`- written to apps/web/public/zoning/woensdrecht.json`);
+  const out = "apps/web/public/zoning/woensdrecht";
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  for (const [key, t] of tileFiles) writeFileSync(`${out}/${key}.json`, JSON.stringify(t));
+  const index: ZoningIndex = {
+    municipality: "Woensdrecht",
+    builtAt: file.builtAt,
+    tileM: T,
+    area: ring.map(([x, y]) => [r2(x), r2(y)]),
+    tiles: [...tileFiles.keys()].sort(),
+  };
+  writeFileSync(`${out}/index.json`, JSON.stringify(index));
+  summary(`- written: ${out}/ (${tileFiles.size} tiles and index.json)`);
 }
