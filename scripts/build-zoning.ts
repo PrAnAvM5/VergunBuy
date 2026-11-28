@@ -157,10 +157,17 @@ for (const [i, t] of tiles.entries()) {
     answer.complete = false;
     (answer.errors ??= []).push(...(a.errors ?? [`square ${i} incomplete`]));
   }
-  for (const p of a.plans) if (!seenPlans.has(p.id)) (seenPlans.add(p.id), answer.plans.push(p));
+  for (const p of a.plans)
+    if (!seenPlans.has(p.id)) {
+      seenPlans.add(p.id);
+      answer.plans.push(p);
+    }
   for (const o of a.objects) {
     const k = `${o.planId}|${o.kind}|${o.id}`;
-    if (!seenObjects.has(k)) (seenObjects.add(k), answer.objects.push(o));
+    if (!seenObjects.has(k)) {
+      seenObjects.add(k);
+      answer.objects.push(o);
+    }
   }
   console.log(
     `square ${i + 1}/${tiles.length}: ${a.plans.length} plans, ${a.objects.length} objects`,

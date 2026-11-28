@@ -139,7 +139,15 @@ export function createRp(cfg: RpConfig) {
       return post(path, body, attempt + 1);
     }
     if (!res) return { status: null, body: null };
-    const text = await res.text();
+    // The body can still time out while it streams in: then try again like a failed request.
+    const text = await res.text().catch(() => null);
+    if (text === null) {
+      if (attempt < (cfg.retries ?? 4)) {
+        await new Promise((r) => setTimeout(r, (cfg.retryBaseMs ?? 800) * 2 ** attempt));
+        return post(path, body, attempt + 1);
+      }
+      return { status: null, body: null };
+    }
     let parsed: unknown = null;
     try {
       parsed = JSON.parse(text);
