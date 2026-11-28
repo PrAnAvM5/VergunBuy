@@ -1222,6 +1222,63 @@ export async function buildPlotContext(
     if (nearest) a.streetName = nearest.name;
   }
 
+  // The street-side stretches of the plot line, as the plot-line step cuts them (that step adds
+  // what stands on each, from the laser; which side a piece is on does not need the laser).
+  const streetRunsOf = () =>
+    edges
+      .filter((r) => r.kind === "public")
+      .map((r) => {
+        const a = plot.outline[r.edge]!;
+        const b = plot.outline[(r.edge + 1) % plot.outline.length]!;
+        const lerp = (t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
+        return { a: lerp(r.from), b: lerp(r.to) };
+      });
+  // The kerb lines in front of the plot whose laser ground points the kerb step reads.
+  const kerbLinesFor = (pieces: { a: Point; b: Point }[]) => {
+    const areas = publicAreas ?? [];
+    const roads = areas
+      .filter((a) => a.kind === "road" && KERB_ROADS.has(a.label))
+      .map((a) => a.outline);
+    const beside = [
+      ...areas.filter(
+        (a) => a.kind !== "water" && !KERB_ROADS.has(a.label) && a.label !== "woonerf",
+      ),
+      ...openGround,
+    ].map((a) => a.outline);
+    const near = pieces.map((p) => [(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2] as Point);
+    return [...kerbLines(roads, beside, near, KERB_NEAR_M)]
+      .sort(
+        (p, q) =>
+          Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) -
+          Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]),
+      )
+      .slice(0, 20);
+  };
+  // The kerb's laser points are the slowest answer; ask for them now rather than after the
+  // plot-line step (the same street pieces, so the same request).
+  if (publicAreas) {
+    const sidePieces = boundaryPieces({
+      plot: plot.outline,
+      streetRuns: streetRunsOf(),
+      exits: exits.map((e) => e.outline),
+      grid: null,
+      buildings: [],
+      echo: null,
+      ndvi: null,
+      mapBarriers: [],
+      mapHedges: [],
+    }).filter((p) => p.side === "street");
+    const kl = sidePieces.length ? kerbLinesFor(sidePieces) : [];
+    if (kl.length)
+      pre.warm((f) =>
+        fetchGround(
+          kl.flatMap((k) => kerbStrips(k)),
+          silentCtx,
+          f,
+        ),
+      );
+  }
+
   // 6b. The own street's centre line from the national road register (NWB): it names every road
   // segment, with house-number ranges per side, so it finds the front also where no street-name
   // label is printed nearby. Never critical: without it the labels and clues are used.
@@ -1502,15 +1559,7 @@ export async function buildPlotContext(
           }
           const pieces = boundaryPieces({
             plot: plot.outline,
-            streetRuns: edges
-              .filter((r) => r.kind === "public")
-              .map((r) => {
-                const a = plot.outline[r.edge]!;
-                const b = plot.outline[(r.edge + 1) % plot.outline.length]!;
-                const lerp = (t: number) =>
-                  [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
-                return { a: lerp(r.from), b: lerp(r.to) };
-              }),
+            streetRuns: streetRunsOf(),
             exits: exits.map((e) => e.outline),
             grid,
             buildings: [...house, ...outbuildings, ...neighbours].map((b) => b.outline),
@@ -1629,26 +1678,7 @@ export async function buildPlotContext(
         "kerb",
         "Kerb height in front of the plot: raised or lowered for a driveway (laser scan)",
         async (ctx) => {
-          const roads = publicAreas!
-            .filter((a) => a.kind === "road" && KERB_ROADS.has(a.label))
-            .map((a) => a.outline);
-          const beside = [
-            ...publicAreas!.filter(
-              (a) => a.kind !== "water" && !KERB_ROADS.has(a.label) && a.label !== "woonerf",
-            ),
-            ...openGround,
-          ].map((a) => a.outline);
-          const near = streetPieces.map(
-            (p) => [(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2] as Point,
-          );
-          const all = kerbLines(roads, beside, near, KERB_NEAR_M);
-          const kl = [...all]
-            .sort(
-              (p, q) =>
-                Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) -
-                Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]),
-            )
-            .slice(0, 20);
+          const kl = kerbLinesFor(streetPieces);
           if (!kl.length) {
             ctx.summarize("no kerb between road and pavement near the plot");
             return { version: "", windows: [] };
