@@ -128,6 +128,7 @@ summary(
     .join(", ")})`,
 );
 summary(`- size: ${mb(json.length)} as JSON, ${mb(gz.length)} gzipped (what a browser downloads)`);
+if (answer.errors) summary(`- first error: ${JSON.stringify(answer.errors[0]).slice(0, 600)}`);
 summary(`- built in ${Math.round((Date.now() - started) / 1000)} s`);
 if (write) {
   mkdirSync("apps/web/public/zoning", { recursive: true });
