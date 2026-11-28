@@ -82,13 +82,90 @@ summary(
   `Municipality outline: ${outline.length} points; search area: hull of ${ring.length} points.`,
 );
 
+// The zoning service searches at most 99 km² at a time: the area is cut into 4 × 4 km squares,
+// each clipped to the hull, and the answers merged (plans and objects counted once).
+function clipConvex(subject: Pt[], clip: Pt[]): Pt[] {
+  let out = subject;
+  for (let i = 0; i < clip.length; i++) {
+    const a = clip[i]!;
+    const b = clip[(i + 1) % clip.length]!;
+    const inside = (p: Pt) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0;
+    const cut = (p: Pt, q: Pt): Pt => {
+      const a1 = b[1] - a[1];
+      const b1 = a[0] - b[0];
+      const c1 = a1 * a[0] + b1 * a[1];
+      const a2 = q[1] - p[1];
+      const b2 = p[0] - q[0];
+      const c2 = a2 * p[0] + b2 * p[1];
+      const det = a1 * b2 - a2 * b1;
+      return [(b2 * c1 - b1 * c2) / det, (a1 * c2 - a2 * c1) / det];
+    };
+    const input = out;
+    out = [];
+    for (let j = 0; j < input.length; j++) {
+      const p = input[j]!;
+      const q = input[(j + 1) % input.length]!;
+      if (inside(q)) {
+        if (!inside(p)) out.push(cut(p, q));
+        out.push(q);
+      } else if (inside(p)) out.push(cut(p, q));
+    }
+    if (!out.length) break;
+  }
+  return out;
+}
+const areaOf = (r: Pt[]) =>
+  Math.abs(
+    r.reduce(
+      (s, p, i) => s + p[0] * r[(i + 1) % r.length]![1] - r[(i + 1) % r.length]![0] * p[1],
+      0,
+    ),
+  ) / 2;
+// The hull from monotone chain runs counter-clockwise, as the clip expects.
+const SQ = 4000;
+const xs = ring.map((p) => p[0]);
+const ys = ring.map((p) => p[1]);
+const tiles: Pt[][] = [];
+for (let x = Math.floor(Math.min(...xs) / SQ) * SQ; x < Math.max(...xs); x += SQ)
+  for (let y = Math.floor(Math.min(...ys) / SQ) * SQ; y < Math.max(...ys); y += SQ) {
+    const t = clipConvex(
+      [
+        [x, y],
+        [x + SQ, y],
+        [x + SQ, y + SQ],
+        [x, y + SQ],
+      ],
+      ring,
+    );
+    if (t.length >= 3 && areaOf(t) > 1) tiles.push(t);
+  }
+summary(`Searching ${tiles.length} squares of at most ${SQ / 1000} × ${SQ / 1000} km.`);
+
 const rp = createRp({ key, maxPages: 400, concurrency: 4, timeoutMs: 60_000 });
-const answer = (await rp.zoningForPlot(ring)) as {
+type Answer = {
   complete: boolean;
   plans: { id: string; name: string; authority: string | null }[];
-  objects: { planId: string; kind: string; geometry: unknown }[];
+  objects: { planId: string; id: string; kind: string; geometry: unknown }[];
   errors?: unknown[];
 };
+const answer: Answer = { complete: true, plans: [], objects: [] };
+const seenPlans = new Set<string>();
+const seenObjects = new Set<string>();
+for (const [i, t] of tiles.entries()) {
+  const a = (await rp.zoningForPlot(t)) as Answer;
+  if (!a.complete) {
+    answer.complete = false;
+    (answer.errors ??= []).push(...(a.errors ?? [`square ${i} incomplete`]));
+  }
+  for (const p of a.plans) if (!seenPlans.has(p.id)) (seenPlans.add(p.id), answer.plans.push(p));
+  for (const o of a.objects) {
+    const k = `${o.planId}|${o.kind}|${o.id}`;
+    if (!seenObjects.has(k)) (seenObjects.add(k), answer.objects.push(o));
+  }
+  console.log(
+    `square ${i + 1}/${tiles.length}: ${a.plans.length} plans, ${a.objects.length} objects`,
+  );
+}
 
 // Coordinates to the centimetre: the check works in metres and plot maps are not more exact.
 const round = (v: unknown): unknown =>
