@@ -8,7 +8,7 @@ import { ACCESS_TEXT, esc, FLAG_TEXT, HOUSE_TYPE_TEXT, m2, qualityCard } from ".
 import { bindAnswers, renderInspector } from "../inspector.ts";
 import { AERIAL_YEARS, legend, type Layers } from "../plan.ts";
 import { drawWorkspacePlan } from "../plan2d.ts";
-import { lastRun, runCheck, type RunResult } from "../run.ts";
+import { lastRun, runCheck, type RunProgress, type RunResult } from "../run.ts";
 import type { SceneHandle } from "../scene3d.ts";
 import type { MapHandle, OverlayId } from "../map.ts";
 import { lookAround } from "../streetview.ts";
@@ -235,6 +235,47 @@ function sessionStorageSet(key: string, value: string): void {
 const checkHref = (q: RunResult["query"]) =>
   `#/check/${encodeURIComponent(q.postcode)}/${encodeURIComponent(q.number)}${q.addition ? `/${encodeURIComponent(q.addition)}` : ""}`;
 
+let lastRunDone = false;
+
+/** While the registers are read: the plot as soon as it is found, and each source as it comes in. */
+function progressHtml(who: string, p: RunProgress): string {
+  const done = p.steps.filter((s) => s.endMs !== undefined);
+  const running = p.steps.filter((s) => s.endMs === undefined);
+  let sketch = "";
+  if (p.early) {
+    const pts = [...p.early.plot, ...p.early.buildings.flatMap((b) => b.outline)];
+    const xs = pts.map((q) => q[0]);
+    const ys = pts.map((q) => q[1]);
+    const pad = Math.max(4, (Math.max(...xs) - Math.min(...xs)) * 0.15);
+    const x0 = Math.min(...xs) - pad;
+    const y1 = Math.max(...ys) + pad;
+    const w = Math.max(...xs) + pad - x0;
+    const h = y1 - (Math.min(...ys) - pad);
+    const d = (ring: readonly (readonly [number, number])[]) =>
+      `M${ring.map((q) => `${(q[0] - x0).toFixed(2)},${(y1 - q[1]).toFixed(2)}`).join("L")}Z`;
+    sketch = `<svg viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" style="width:100%;max-width:360px;max-height:300px;display:block;margin:0 auto 12px" role="img" aria-label="Plot outline found">
+      <path d="${d(p.early.plot)}" fill="#f7f5ef" stroke="#1d1f24" stroke-width="${(w / 180).toFixed(2)}"/>
+      ${p.early.buildings.map((b) => `<path d="${d(b.outline)}" fill="${b.house ? "#7f77dd" : "#c9c4f0"}" stroke="#534ab7" stroke-width="${(w / 300).toFixed(2)}"/>`).join("")}
+      <circle cx="${(p.early.point[0] - x0).toFixed(2)}" cy="${(y1 - p.early.point[1]).toFixed(2)}" r="${(w / 70).toFixed(2)}" fill="#e2503f"/>
+    </svg>`;
+  }
+  const sec = (ms: number) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+  return `<div class="card progress-card" style="max-width:640px">
+    <h2 style="margin-top:0">Reading the public registers for ${who}</h2>
+    <p class="small muted">${sec(p.elapsedMs)} · ${done.length} of ${p.steps.length} sources in${p.early ? " · plot found" : ""}</p>
+    ${sketch}
+    <ul class="progress-steps">
+      ${[...running, ...[...done].reverse()]
+        .slice(0, 9)
+        .map(
+          (s) =>
+            `<li class="${s.endMs === undefined ? "run" : s.status}"><span>${s.endMs === undefined ? '<span class="spinner small"></span>' : s.status === "failed" ? "✕" : "✓"}</span>${esc(s.label)}${s.endMs !== undefined ? ` <span class="muted">${sec(s.ms)}</span>` : ""}</li>`,
+        )
+        .join("")}
+    </ul>
+  </div>`;
+}
+
 export async function renderCheck(
   root: HTMLElement,
   query: RunResult["query"],
@@ -244,6 +285,7 @@ export async function renderCheck(
   rec?: string,
 ): Promise<void> {
   disposeScene();
+  lastRunDone = false;
   let result = lastRun();
   if (
     !result ||
@@ -252,8 +294,20 @@ export async function renderCheck(
     !sameQuery(result.query, query) ||
     !result.context
   ) {
-    root.innerHTML = `<div class="loading"><div class="spinner"></div>Reading the public registers for ${esc(query.postcode)} ${esc(query.number)}${query.addition ? esc(query.addition) : ""}…</div>`;
-    result = await runCheck(query, mode, rec);
+    const who = `${esc(query.postcode)} ${esc(query.number)}${query.addition ? esc(query.addition) : ""}`;
+    root.innerHTML = `<div class="loading"><div class="spinner"></div>Reading the public registers for ${who}…</div>`;
+    let queued = false;
+    let latest: RunProgress | null = null;
+    result = await runCheck(query, mode, rec, (p) => {
+      latest = p;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (latest && !lastRunDone) root.innerHTML = progressHtml(who, latest);
+      });
+    });
+    lastRunDone = true;
   }
 
   if (!result.context) {

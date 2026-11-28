@@ -7,6 +7,7 @@ import {
   AddressQuery,
   buildPlotContext,
   findAddress,
+  type EarlyPlot,
   fixtureFetch,
   type FetchFn,
   type PlotContext,
@@ -57,12 +58,25 @@ async function loadRecording(rec: string): Promise<Record<string, unknown>> {
   return data;
 }
 
+/** Live progress of a run: the steps so far and the plot once found. */
+export interface RunProgress {
+  steps: TraceStep[];
+  early: EarlyPlot | null;
+  elapsedMs: number;
+}
+
 export async function runCheck(
   query: RunResult["query"],
   mode: RunResult["mode"],
   rec?: string,
+  onProgress?: (p: RunProgress) => void,
 ): Promise<RunResult> {
   const tracer = new Tracer();
+  let early: EarlyPlot | null = null;
+  const t0 = performance.now();
+  const tell = () =>
+    onProgress?.({ steps: tracer.steps, early, elapsedMs: Math.round(performance.now() - t0) });
+  const stop = tracer.onChange(tell);
   const started = performance.now();
   const result: RunResult = {
     query,
@@ -87,7 +101,10 @@ export async function runCheck(
         "Find the address (PDOK Locatieserver)",
         (ctx) => findAddress(parsed.data, ctx, fetchFn),
       );
-      result.context = await buildPlotContext(address, tracer, fetchFn);
+      result.context = await buildPlotContext(address, tracer, fetchFn, (e) => {
+        early = e;
+        tell();
+      });
     }
   } catch (err) {
     result.error = isSafeError(err)
@@ -97,6 +114,7 @@ export async function runCheck(
         : { code: "INTERNAL", message: "Something went wrong on our side." };
     if (!isSafeError(err)) console.error(err);
   }
+  stop();
   result.totalMs = Math.round(performance.now() - started);
   last = result;
   listeners.forEach((fn) => fn(result));
