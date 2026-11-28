@@ -18,6 +18,13 @@ import { z } from "zod";
 import { getJson, VERGUNBUY_API, type FetchFn } from "../http.ts";
 import { MUNICIPAL_MONUMENTS } from "../registers/municipalMonuments.ts";
 import { ogcItems, outerRings, type Bbox } from "./ogc.ts";
+import {
+  boxInside,
+  tilesForBox,
+  zoningFromTiles,
+  type ZoningIndex,
+  type ZoningTile,
+} from "./zoningTiles.ts";
 
 /** Zoning is read this far around the plot: the largest Bal safety distance (22.39 c). */
 export const ZONING_MARGIN_M = 120;
@@ -50,6 +57,42 @@ const GeoJson = z.object({
   coordinates: z.unknown(),
 });
 
+/** Where pre-built zoning tiles come from (the site), or null to always ask the service. */
+export interface ZoningTileSource {
+  index(): Promise<ZoningIndex | null>;
+  tile(key: string): Promise<ZoningTile>;
+}
+let tileSource: ZoningTileSource | null = null;
+/** Use pre-built zoning tiles where they cover the plot (the web app, live mode). */
+export function useZoningTiles(source: ZoningTileSource | null): void {
+  tileSource = source;
+}
+
+/** The zoning answer from the pre-built tiles, or null when they do not cover this box. */
+async function zoningFromFile(
+  box: [number, number, number, number],
+  ctx: StepContext,
+): Promise<LegalFacts["zoning"] | null> {
+  if (!tileSource) return null;
+  const started = performance.now();
+  try {
+    const index = await tileSource.index();
+    if (!index || !boxInside(box, index.area)) return null;
+    const have = new Set(index.tiles);
+    const keys = tilesForBox(box, index.tileM).filter((k) => have.has(k));
+    const tiles = await Promise.all(keys.map((k) => tileSource!.tile(k)));
+    ctx.recordCall({
+      host: "zoning file",
+      path: `/zoning/${index.municipality.toLowerCase()} (${keys.length} tiles, built ${index.builtAt.slice(0, 10)})`,
+      httpStatus: 200,
+      ms: Math.round(performance.now() - started),
+    });
+    return zoningFromTiles(box, tiles);
+  } catch {
+    return null; // fall back to the live service
+  }
+}
+
 export async function fetchZoning(
   plot: Polygon,
   ctx: StepContext,
@@ -64,6 +107,8 @@ export async function fetchZoning(
     [Math.max(...xs) + m, Math.max(...ys) + m],
     [Math.min(...xs) - m, Math.max(...ys) + m],
   ];
+  const fromFile = await zoningFromFile([ring[0]![0], ring[0]![1], ring[2]![0], ring[2]![1]], ctx);
+  if (fromFile) return fromFile;
   const answer = await getJson({
     url: new URL(`${VERGUNBUY_API}/api/rp/zoning`),
     schema: ZoningAnswer,

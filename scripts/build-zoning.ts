@@ -221,6 +221,25 @@ const allCoords = (v: unknown): Pt[] =>
 const r2 = (v: number) => Math.round(v * 100) / 100;
 const T = ZONING_TILE_M;
 const tileObjects = new Map<string, ZoningTileObject[]>();
+// Only tiles that reach into the searched area: a lookup outside it asks the service anyway.
+const usable = new Set<string>();
+{
+  const hx = ring.map((p) => p[0]);
+  const hy = ring.map((p) => p[1]);
+  for (const key of tilesForBox(
+    [Math.min(...hx), Math.min(...hy), Math.max(...hx), Math.max(...hy)],
+    T,
+  )) {
+    const [tx, ty] = key.split("_").map(Number) as [number, number];
+    const sq: Pt[] = [
+      [tx * T, ty * T],
+      [(tx + 1) * T, ty * T],
+      [(tx + 1) * T, (ty + 1) * T],
+      [tx * T, (ty + 1) * T],
+    ];
+    if (clipConvex(sq, ring).length >= 3) usable.add(key);
+  }
+}
 const planById = new Map(
   answer.plans.map((p) => [
     p.id,
@@ -246,6 +265,7 @@ for (const o of answer.objects as unknown as {
   ] as [number, number, number, number];
   const rings = outer(o.geometry);
   for (const key of tilesForBox(bx, T)) {
+    if (!usable.has(key)) continue;
     const [tx, ty] = key.split("_").map(Number) as [number, number];
     const sq: Region = regionOf([
       [tx * T, ty * T],

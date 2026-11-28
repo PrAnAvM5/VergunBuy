@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Example recordings (to check the file against)
+        run: pnpm exec tsx scripts/validation-index.ts
       - name: Build
         env:
           RP_API_KEY: ${{ secrets.RP_API_KEY }}

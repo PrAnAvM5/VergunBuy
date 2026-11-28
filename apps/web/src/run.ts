@@ -8,6 +8,10 @@ import {
   buildPlotContext,
   findAddress,
   type EarlyPlot,
+  useZoningTiles,
+  type ZoningIndex,
+  type ZoningTile,
+  type ZoningTileSource,
   fixtureFetch,
   type FetchFn,
   type PlotContext,
@@ -25,6 +29,31 @@ export interface RunResult {
   error?: { code: string; message: string };
   trace: TraceStep[];
 }
+
+/** The pre-built zoning tiles on the site (one index, then the tiles a plot needs; cached). */
+const siteZoning: ZoningTileSource = (() => {
+  const base = `${import.meta.env.BASE_URL}zoning/woensdrecht/`;
+  let index: Promise<ZoningIndex | null> | null = null;
+  const tiles = new Map<string, Promise<ZoningTile>>();
+  return {
+    index: () =>
+      (index ??= fetch(`${base}index.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<ZoningIndex>) : null))
+        .catch(() => null)),
+    tile: (key) => {
+      let t = tiles.get(key);
+      if (!t) {
+        t = fetch(`${base}${key}.json`).then((r) => {
+          if (!r.ok) throw new Error(`tile ${key}: ${r.status}`);
+          return r.json() as Promise<ZoningTile>;
+        });
+        t.catch(() => tiles.delete(key));
+        tiles.set(key, t);
+      }
+      return t;
+    },
+  };
+})();
 
 export const DEMO = { postcode: "4631CC", number: "1" } as const;
 
@@ -88,6 +117,9 @@ export async function runCheck(
   };
   try {
     const fetchFn = mode === "demo" ? await demoFetch(rec) : undefined;
+    // Live: old zoning plans from the pre-built file where it covers the plot. Recorded
+    // examples replay their recorded answers.
+    useZoningTiles(mode === "live" ? siteZoning : null);
     const parsed = AddressQuery.safeParse(query);
     if (!parsed.success) {
       tracer.skip("find-address", "Find the address (PDOK Locatieserver)", "Input was not valid.");
