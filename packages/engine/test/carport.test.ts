@@ -9,7 +9,9 @@ import {
   driveOut,
   evaluate,
   prepare,
+  rectangle,
   regionArea,
+  samples,
   RuleSet,
   options,
   type AreaTableParams,
@@ -123,6 +125,19 @@ describe("carport verdict", () => {
     const v = evaluate(prepare(site()), { x: 4, y: 25, ...single });
     expect(v.checks.filter((c) => c.outcome !== "pass").map((c) => c.id)).toEqual([]);
     expect(v.colour).toBe("green");
+  });
+
+  it("a turned carport is sampled inside itself, not over its bounding box", () => {
+    const r = rectangle({ x: 3, y: 26, ...single, rotation: 45 });
+    const pts = samples(r);
+    expect(pts.length).toBeGreaterThan(40);
+    expect(pts.every((p) => contains(r, p))).toBe(true);
+  });
+
+  it("touching the house wall by a few centimetres is still in the back yard", () => {
+    // House back wall at y = 15 (see site()): carport starting 3 cm inside the house outline.
+    const v = evaluate(prepare(site()), { x: 0, y: 15 - 0.03 + 2.5, ...single });
+    expect(outcome(v, "back-yard")).toBe("pass");
   });
 
   it("needs a permit in the front yard", () => {
