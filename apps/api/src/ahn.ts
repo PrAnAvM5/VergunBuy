@@ -155,14 +155,17 @@ export function createAhn(opts: { fetchFn?: Fetch; timeoutMs?: number; cacheMs?:
           ),
           ["AHN5", sheetName("AHN5", x, y)],
         ];
-        for (const [version, url] of cands) {
-          const r = await fetchFn(url, {
-            method: "HEAD",
-            signal: AbortSignal.timeout(timeoutMs),
-          }).catch(() => null);
-          if (r?.ok) return { url, version };
-        }
-        return null;
+        // Ask for all candidates at once (each is a round trip to the storage); the newest that
+        // exists wins, as before.
+        const ok = await Promise.all(
+          cands.map(([, url]) =>
+            fetchFn(url, { method: "HEAD", signal: AbortSignal.timeout(timeoutMs) })
+              .then((r) => r.ok)
+              .catch(() => false),
+          ),
+        );
+        const i = ok.indexOf(true);
+        return i >= 0 ? { url: cands[i]![1], version: cands[i]![0] } : null;
       })();
       sheets.set(key, p);
     }
