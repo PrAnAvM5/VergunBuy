@@ -207,6 +207,18 @@ async function study(rec: Json, file: string): Promise<Json> {
         notes: rd.notes,
       })),
     },
+    probe: (() => {
+      const m = (es: { edge: number; from: number; to: number; kind: string }[]) => {
+        const o: Record<string, number> = {};
+        for (const e of es) {
+          const a = ctx.plot.outline[e.edge]!;
+          const b = ctx.plot.outline[(e.edge + 1) % ctx.plot.outline.length]!;
+          o[e.kind] = r2((o[e.kind] ?? 0) + Math.hypot(b[0] - a[0], b[1] - a[1]) * (e.to - e.from));
+        }
+        return o;
+      };
+      return { narrow: m(ctx.edges), wide: m(wide), publicSides: site.publicSides };
+    })(),
     diff: {
       modelOnly: reg(modelOnly),
       engineOnly: reg(engineOnly),
