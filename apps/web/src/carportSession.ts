@@ -86,6 +86,8 @@ export interface Session {
   carShape: CarShape;
   /** Look of the carport in 3D (the check is the same for every style). */
   carportStyle: CarportStyle;
+  /** Animation speed factor (the car's pace in the drive-in and drive-out animation). */
+  speed: number;
 }
 
 export type FrontPick = "address-street" | "nearest-public";
@@ -148,6 +150,7 @@ async function build(ctx: PlotContext): Promise<Session | { gate: string }> {
     frontPick: null,
     carShape: "hatch",
     carportStyle: "flat-4",
+    speed: 1,
   };
   refreshOptions(s);
   return s;
@@ -427,13 +430,13 @@ export function play(s: Session, mode: "in" | "out"): void {
       const d1 = cum[Math.min(i, poses.length - 1)]!;
       const L = Math.max(0, d1 - d0);
       const rev = !!poses[i0]!.rev;
-      const vmax = rev ? 4 : 7;
-      const acc = 4.5;
+      const vmax = (rev ? 6 : 10) * s.speed;
+      const acc = 8 * s.speed * s.speed;
       // Trapezoid, or a triangle when the stretch is too short to reach full speed.
       const v = Math.min(vmax, Math.sqrt(L * acc));
       const dur = v > 0 ? L / v + v / acc : 0;
       stretches.push({ d0, d1, t0: t, t1: t + dur, v, acc });
-      t += dur + 0.2;
+      t += dur + 0.12 / s.speed;
       i0 = i;
     }
   }
@@ -566,6 +569,12 @@ export function controlsHtml(s: Session): string {
       ${bays > 1 ? `<span class="small">Bay</span><button class="btn small" data-bay="0" aria-pressed="${s.bay === 0}">1</button><button class="btn small" data-bay="1" aria-pressed="${s.bay === 1}">2</button>` : ""}
       <button class="btn small primary" data-act="in">▶ Drive in</button>
       <button class="btn small" data-act="out">◀ Drive out</button>
+      <span class="small" title="Speed of the animation">Speed</span>${[0.5, 1, 2]
+        .map(
+          (k) =>
+            `<button class="btn small" data-speed="${k}" aria-pressed="${s.speed === k}">${k === 0.5 ? "½" : k}×</button>`,
+        )
+        .join("")}
       <label class="small" title="How the carport looks in 3D. The check is the same for every style: same footprint, at most 2.5 m high.">Style <select data-cpstyle>${(
         Object.keys(CARPORT_STYLES) as CarportStyle[]
       )
@@ -664,6 +673,12 @@ export function bindControls(root: HTMLElement, s: Session): void {
       if (next.outerRadiusM < next.lengthM * 0.8 + 0.5)
         next.outerRadiusM = next.lengthM * 0.8 + 0.5;
       void setCar(s, next);
+    }),
+  );
+  root.querySelectorAll<HTMLButtonElement>("[data-speed]").forEach((b) =>
+    b.addEventListener("click", () => {
+      s.speed = Number(b.dataset.speed);
+      notify(s);
     }),
   );
   root.querySelector<HTMLSelectElement>("[data-cpstyle]")?.addEventListener("change", (ev) => {
