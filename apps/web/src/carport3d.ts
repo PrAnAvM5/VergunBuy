@@ -14,7 +14,8 @@ import {
   type Session,
 } from "./carportSession.ts";
 import { esc } from "./format.ts";
-import { mountScene, webglAvailable } from "./scene3d.ts";
+import { makeCar } from "./car3d.ts";
+import { KERB_Y, mountScene, webglAvailable } from "./scene3d.ts";
 
 export interface CarportView {
   dispose(): void;
@@ -24,46 +25,15 @@ export interface CarportView {
 const v3 = (x: number, y: number, h: number) => new THREE.Vector3(x, h, -y);
 const VCOL = { green: 0x2f7d32, amber: 0xd08a12, red: 0xb3261e } as const;
 
-function makeCar(car: Car, paint: number): THREE.Group {
-  const g = new THREE.Group();
-  const body = new THREE.MeshLambertMaterial({ color: paint });
-  const glass = new THREE.MeshLambertMaterial({ color: 0x2a3440 });
-  const tyre = new THREE.MeshLambertMaterial({ color: 0x1d1f22 });
-  const light = new THREE.MeshLambertMaterial({ color: 0xf2efe6 });
-  const rev = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
-  const add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => {
-    const mesh = new THREE.Mesh(geo, m);
-    mesh.position.set(x, y, z);
-    g.add(mesh);
-    return mesh;
-  };
-  const w = car.w;
-  const l = car.l;
-  // Model space: centre of the body at the origin, front towards -z.
-  add(new THREE.BoxGeometry(w, 0.62, l), body, 0, 0.62, 0);
-  add(new THREE.BoxGeometry(w * 0.9, 0.5, l * 0.51), body, 0, 1.18, l * 0.055);
-  add(new THREE.BoxGeometry(w * 0.91, 0.36, l * 0.44), glass, 0, 1.2, l * 0.055);
-  add(new THREE.BoxGeometry(0.4, 0.12, 0.04), light, -w * 0.3, 0.72, -l / 2 - 0.01);
-  add(new THREE.BoxGeometry(0.4, 0.12, 0.04), light, w * 0.3, 0.72, -l / 2 - 0.01);
-  const rl = add(new THREE.BoxGeometry(w * 0.8, 0.1, 0.04), rev, 0, 0.72, l / 2 + 0.01);
-  rl.name = "rev";
-  const wheel = new THREE.CylinderGeometry(0.33, 0.33, 0.24, 18);
-  wheel.rotateZ(Math.PI / 2);
-  const ax = l * 0.3;
-  for (const [x, z] of [
-    [-w / 2 + 0.04, -ax],
-    [w / 2 - 0.04, -ax],
-    [-w / 2 + 0.04, ax],
-    [w / 2 - 0.04, ax],
-  ] as const)
-    add(wheel, tyre, x, 0.33, z);
-  return g;
-}
-
-function poseCar(g: THREE.Group, car: Car, p: Pose): void {
+function poseCar(
+  g: THREE.Group,
+  car: Car,
+  p: Pose,
+  ground: (x: number, y: number) => number,
+): void {
   const cx = p.x + car.bodyC * Math.sin(p.a);
   const cy = p.y + car.bodyC * Math.cos(p.a);
-  g.position.copy(v3(cx, cy, 0));
+  g.position.copy(v3(cx, cy, ground(cx, cy)));
   g.rotation.y = -p.a;
   const rev = g.getObjectByName("rev") as THREE.Mesh | undefined;
   if (rev) (rev.material as THREE.MeshBasicMaterial).opacity = p.rev ? 1 : 0;
@@ -76,8 +46,9 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
     return { dispose: () => (el.innerHTML = "") };
   }
   const s: Session = got;
+  if (import.meta.env?.DEV) Object.assign(window, { __carport: s });
   el.innerHTML = `<div id="cp-controls"></div><div class="view3d" id="cp-3d"></div>
-    <div class="small muted cp-legend">Drag to rotate · scroll to zoom · right-drag to move. Move or resize the carport in “Carport 2D”; it stays the same here. Buildings from 3D BAG (CC BY 4.0); trees and shrubs from the AHN laser scan.</div>
+    <div class="small muted cp-legend">Drag to rotate · scroll to zoom · right-drag to move. Move or resize the carport in “Carport 2D”; it stays the same here. Buildings from 3D BAG (CC BY 4.0); roads, pavements, verges, street trees and lamp posts from the BGT; objects from the AHN laser scan (plants green, solid things grey, unclear amber); the kerb in front as the laser measured it (lowered stretches yellow).</div>
     <div id="cp-verdict"></div>`;
   const controls = el.querySelector<HTMLElement>("#cp-controls")!;
   const verdictEl = el.querySelector<HTMLElement>("#cp-verdict")!;
@@ -85,7 +56,10 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
   if (!webglAvailable()) {
     stage.innerHTML = `<div class="carport-msg"><p>This browser cannot show 3D (WebGL is off). “Carport 2D” shows the same.</p></div>`;
   }
-  const handle = webglAvailable() ? mountScene(stage, ctx) : null;
+  const handle = webglAvailable() ? mountScene(stage, ctx, s.cleared) : null;
+  const ground = handle ? handle.groundAt : () => KERB_Y;
+  let shownCleared = new Set(s.cleared);
+  let shownShape = s.carShape;
   const group = new THREE.Group();
   handle?.scene.add(group);
   let movCar: THREE.Group | null = null;
@@ -118,21 +92,24 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
         new THREE.BoxGeometry(Math.max(P, 0.12), h, Math.max(P, 0.12)),
         postMat,
       );
-      post.position.copy(v3(q[0] + (dx / dl) * P * 0.7, q[1] + (dy / dl) * P * 0.7, h / 2));
+      post.position.copy(
+        v3(q[0] + (dx / dl) * P * 0.7, q[1] + (dy / dl) * P * 0.7, KERB_Y + h / 2),
+      );
       group.add(post);
     }
     const roof = new THREE.Mesh(
       new THREE.BoxGeometry(s.pl.widthM + 0.2, 0.15, s.pl.lengthM + 0.2),
       roofMat,
     );
-    roof.position.copy(v3(s.pl.x, s.pl.y, h + 0.075));
+    roof.position.copy(v3(s.pl.x, s.pl.y, KERB_Y + h + 0.075));
     roof.rotation.y = -(s.pl.rotation * Math.PI) / 180;
     group.add(roof);
     // Swept path on the ground for the selected bay.
     const B = v.access.bays[s.bay];
+    handle?.setCrossing(B?.route?.crossing ?? []);
     if (B?.route) {
       const pts = B.route.poses.map((p) =>
-        v3(p.x + car.bodyC * Math.sin(p.a), p.y + car.bodyC * Math.cos(p.a), 0.08),
+        v3(p.x + car.bodyC * Math.sin(p.a), p.y + car.bodyC * Math.cos(p.a), KERB_Y + 0.06),
       );
       group.add(
         new THREE.Line(
@@ -143,15 +120,31 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
     }
     if (v.access.fit.fits)
       v.access.bays.forEach((b, i) => {
-        const g = makeCar(car, i === s.bay ? (b.route ? 0x3b78c4 : 0xb3261e) : 0xe8e6e1);
-        poseCar(g, car, b.parked);
+        const g = makeCar(
+          car,
+          s.carShape,
+          i === s.bay ? (b.route ? 0x3b78c4 : 0xb3261e) : 0xe8e6e1,
+        );
+        poseCar(g, car, b.parked, ground);
         group.add(g);
         if (i === s.bay) movCar = g;
       });
   };
 
   const render = () => {
-    if (s.verdict !== shownVerdict || s.bay !== shownBay || s.params !== shownParams) {
+    const removedNow =
+      s.cleared.size !== shownCleared.size || [...s.cleared].some((id) => !shownCleared.has(id));
+    if (removedNow) {
+      handle?.setRemoved(s.cleared);
+      shownCleared = new Set(s.cleared);
+    }
+    if (
+      s.verdict !== shownVerdict ||
+      s.bay !== shownBay ||
+      s.params !== shownParams ||
+      s.carShape !== shownShape
+    ) {
+      shownShape = s.carShape;
       build();
       shownVerdict = s.verdict;
       shownBay = s.bay;
@@ -165,7 +158,7 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
     }
     const car = s.prep.vehicle.car;
     const B = s.verdict?.access.bays[s.bay];
-    if (movCar && B) poseCar(movCar, car, s.moving ?? B.parked);
+    if (movCar && B) poseCar(movCar, car, s.moving ?? B.parked, ground);
   };
   s.listeners.add(render);
   render();

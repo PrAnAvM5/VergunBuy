@@ -3,6 +3,7 @@
  * (adjustable), the numbered options, the placed carport and its verdict, and the animation.
  * Also the controls and the verdict panel, which look the same in both tabs.
  */
+import { CAR_SHAPES, nearestShape, type CarShape } from "./carShapes.ts";
 import type { PlotContext } from "@vergunbuy/data";
 import { carportSite } from "@vergunbuy/data";
 import {
@@ -80,6 +81,8 @@ export interface Session {
   kerb: boolean | null;
   /** Which side is the front when the back-yard rule finds it in doubt; null = not chosen. */
   frontPick: FrontPick | null;
+  /** Body type of the car (drawn in 3D; choosing one also sets the car's size). */
+  carShape: CarShape;
 }
 
 export type FrontPick = "address-street" | "nearest-public";
@@ -140,6 +143,7 @@ async function build(ctx: PlotContext): Promise<Session | { gate: string }> {
     cleared: new Set(),
     kerb: null,
     frontPick: null,
+    carShape: "hatch",
   };
   refreshOptions(s);
   return s;
@@ -306,8 +310,15 @@ export async function setSize(s: Session, key: SizeKey): Promise<void> {
   notify(s);
 }
 
-export async function setCar(s: Session, params: VehicleParams): Promise<void> {
+/** A body type chosen: its typical size and turning circle, the person's clearance kept. */
+export function setCarShape(s: Session, shape: CarShape): Promise<void> {
+  s.carShape = shape;
+  return setCar(s, { ...CAR_SHAPES[shape].size, clearanceM: s.params.clearanceM }, true);
+}
+
+export async function setCar(s: Session, params: VehicleParams, keepShape = false): Promise<void> {
   s.params = params;
+  if (!keepShape) s.carShape = nearestShape(params);
   s.busy = "Recomputing every route for this car…";
   notify(s);
   await yieldToPaint();
@@ -493,7 +504,15 @@ export function controlsHtml(s: Session): string {
       ${bays > 1 ? `<span class="small">Bay</span><button class="btn small" data-bay="0" aria-pressed="${s.bay === 0}">1</button><button class="btn small" data-bay="1" aria-pressed="${s.bay === 1}">2</button>` : ""}
       <button class="btn small primary" data-act="in">▶ Drive in</button>
       <button class="btn small" data-act="out">◀ Drive out</button>
-      <details class="cp-car"><summary>Car</summary>
+      <label class="small" title="A body type sets a typical size and turning circle for that class; the route is planned for it.">Car <select data-carshape>${(
+        Object.keys(CAR_SHAPES) as CarShape[]
+      )
+        .map(
+          (k) =>
+            `<option value="${k}" ${s.carShape === k ? "selected" : ""}>${CAR_SHAPES[k].label} · ${fmtNum(CAR_SHAPES[k].size.lengthM)} × ${fmtNum(CAR_SHAPES[k].size.widthM)} m</option>`,
+        )
+        .join("")}</select></label>
+      <details class="cp-car"><summary>Size</summary>
         <div class="cp-car-grid">
           <label>Width (m) <input type="number" step="0.1" min="1.4" max="2.6" data-car="widthM" value="${s.params.widthM}"></label>
           <label>Length (m) <input type="number" step="0.1" min="3" max="6.5" data-car="lengthM" value="${s.params.lengthM}"></label>
@@ -580,6 +599,12 @@ export function bindControls(root: HTMLElement, s: Session): void {
       void setCar(s, next);
     }),
   );
+  root
+    .querySelector<HTMLSelectElement>("[data-carshape]")
+    ?.addEventListener(
+      "change",
+      (ev) => void setCarShape(s, (ev.target as HTMLSelectElement).value as CarShape),
+    );
   // Keep the car settings open across re-renders.
   const det = root.querySelector<HTMLDetailsElement>(".cp-car");
   if (det) {
