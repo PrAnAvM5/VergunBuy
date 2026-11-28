@@ -9,6 +9,7 @@ import {
   intersectionArea,
   lerp,
   polyToLocal,
+  probeEdges,
   ruleFreshness,
   sideOfEdge,
   toLocal,
@@ -228,6 +229,14 @@ export function carportSite(
       : `The DSO ${freshness.source === "live" ? "reports right now" : `reported on ${freshness.checkedAt?.slice(0, 10)}`} exactly the versions the rules were verified against (verified ${Object.values(rules.documents)[0]?.verifiedOn}).${changed.length ? ` A draft changed: ${changed.join(", ")} (needs review; does not change today's rules).` : ""}`;
 
   const q = Object.fromEntries(Object.entries(ctx.quality).map(([k, v]) => [k, v.status]));
+  // The house itself: building data that is only partial because neighbours' buildings cross
+  // the plot line by a sliver (plot and building maps do not line up) does not affect the house,
+  // so the back yard can still be judged.
+  const b = ctx.quality.buildings;
+  q.house =
+    b && b.status === "partial" && (b.reasons ?? []).every((r) => /cross the plot boundary/.test(r))
+      ? "complete"
+      : (b?.status ?? "missing");
 
   return {
     gate: null,
@@ -238,6 +247,13 @@ export function carportSite(
       structures,
       publicAreas: ctx.publicAreas ? ctx.publicAreas.map((a) => L(a.outline)) : null,
       publicSides,
+      // What lies along each plot edge (street, path, water, neighbour), for the back-yard rule.
+      edges: probeEdges(
+        plot,
+        ctx.publicAreas
+          ? ctx.publicAreas.map((a) => ({ kind: a.kind, outline: L(a.outline) }))
+          : null,
+      ),
       front:
         f.method === "street-label" || f.method === "agreed" || f.method === "road-register"
           ? "street-label"

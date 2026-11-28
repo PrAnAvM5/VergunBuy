@@ -39,6 +39,26 @@
    "dirty": false,
    "label": "Kerb height (laser) + manual tick",
    "homes": 60
+  },
+  {
+   "id": "202611281720-2f48e9a",
+   "at": "2026-11-28T17:20:39.259Z",
+   "commitAt": "2026-11-28T17:53:28+01:00",
+   "sha": "2f48e9a",
+   "subject": "Carport 2D: short way-in label (full wording in the tooltip)",
+   "dirty": false,
+   "label": "Before municipal back yard (drive-out fix, turned-carport sampling)",
+   "homes": 60
+  },
+  {
+   "id": "202611281748-2f48e9a",
+   "at": "2026-11-28T17:48:28.894Z",
+   "commitAt": "2026-11-28T17:53:28+01:00",
+   "sha": "2f48e9a",
+   "subject": "Carport 2D: short way-in label (full wording in the tooltip)",
+   "dirty": true,
+   "label": "Municipal back-yard model + kerb toggle",
+   "homes": 60
   }
  ]
 }

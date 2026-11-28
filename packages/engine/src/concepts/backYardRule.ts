@@ -23,7 +23,7 @@
  */
 import polygonClipping from "polygon-clipping";
 import type { EdgeKind } from "./edges.ts";
-import type { Point, Polygon, Region } from "../geometry.ts";
+import { contains, outwardNormal, type Point, type Polygon, type Region } from "../geometry.ts";
 
 type Ring = [number, number][];
 type MP = Ring[][];
@@ -37,6 +37,10 @@ export const BACK_YARD_RULE = {
   minPublicM: 1,
   /** A wall faces public area when turned at most this far from it. */
   facingDeg: 60,
+  /** How far outward we look for what lies beyond the plot line (BRK and BGT do not line up). */
+  probeM: 2,
+  /** Water narrower than this on average is a ditch (sloot), not public water. */
+  ditchWidthM: 6,
   /** Walls shorter than this are not candidate fronts. */
   minWallM: 1.5,
   /** Bay window / porch: sticks out at most this far … */
@@ -51,17 +55,25 @@ export interface RuleInput {
   /** Main-house outlines (register parts; merged). */
   house: Polygon[];
   /** What lies beyond each stretch of the plot boundary (edge i runs from point i to i+1). */
-  edges: { edge: number; from: number; to: number; kind: EdgeKind }[];
+  edges: RuleEdge[];
   /** Direction from the house towards the address street; default straight down (-y); null
    *  when the front street is not known (then only the nearest-public reading is drawn). */
   addressDir?: Point | null;
+}
+
+/** A stretch of plot boundary and what lies beyond it; "ditch": narrow water, not public. */
+export interface RuleEdge {
+  edge: number;
+  from: number;
+  to: number;
+  kind: EdgeKind | "ditch";
 }
 
 export interface Piece {
   pts: Point[];
   lengthM: number;
   public: boolean;
-  kind: EdgeKind;
+  kind: RuleEdge["kind"];
   role?: "front" | "side" | "rear";
 }
 
@@ -214,7 +226,8 @@ function piecesOf(input: RuleInput): Piece[] {
       if (cur.kind !== e.kind && e.pub) cur.kind = e.kind;
     }
     const last = out[out.length - 1]!;
-    if (e.l >= BACK_YARD_RULE.jogM) last.ref = e.d;
+    // Turn is measured from where the piece starts, so a curve splits every pieceTurnDeg.
+    if (e.l >= BACK_YARD_RULE.jogM && last.ref === null) last.ref = e.d;
   }
   return out.map(({ ref: _r, ...p }) => p);
 }
@@ -469,7 +482,13 @@ export function ruleBackYard(input: RuleInput): RuleResult {
   );
   if (merged.length > 1)
     notes.push("The house register outline has separate parts; the largest is the main house.");
-  const house = ccw(biggest[0]!.slice(0, -1) as unknown as Polygon);
+  // Rings from the clipping library are closed (first point repeated); ours are not.
+  const ring0 = biggest[0]! as unknown as Polygon;
+  const closed =
+    ring0.length > 3 &&
+    ring0[0]![0] === ring0[ring0.length - 1]![0] &&
+    ring0[0]![1] === ring0[ring0.length - 1]![1];
+  const house = ccw(closed ? ring0.slice(0, -1) : ring0);
   const inward = signedArea(input.plot) >= 0 ? 1 : -1;
   const pieces = piecesOf(input);
   const pub = pieces.filter((p) => p.public && p.lengthM >= BACK_YARD_RULE.minPublicM);
@@ -482,21 +501,30 @@ export function ruleBackYard(input: RuleInput): RuleResult {
     const v = sub(b, a);
     return { i, a, b, o: norm([v[1], -v[0]]), len: len(v) };
   });
+  // Which public area a wall faces, judged on the stretch of boundary in front of it (a rounded
+  // street corner is judged by its part in front of the wall, not by its overall direction).
   const faces = (w: Wall) => {
     let best: { a: number; d: number } | null = null;
     const m = mul(add(w.a, w.b), 0.5);
-    for (const p of pub) {
-      const n = chordNormal(p, inward);
-      const mid = p.pts[Math.floor(p.pts.length / 2)]!;
-      if (dot(sub(mid, m), w.o) <= 0) continue;
-      const a = angDeg(mul(n, -1), w.o);
-      if (a > BACK_YARD_RULE.facingDeg) continue;
-      const d = Math.min(...segsOf(p).map(([c, e]) => segSegDist(w.a, w.b, c, e)));
-      if (!best || d < best.d) best = { a, d };
-    }
+    for (const p of pub)
+      for (const [c, e] of segsOf(p)) {
+        // In front: the nearest point of that stretch lies ahead of the wall (half a metre of
+        // slack: houses built on the boundary, plot and building maps not lining up exactly).
+        const ce = sub(e, c);
+        const tt = Math.max(0, Math.min(1, dot(sub(m, c), ce) / (dot(ce, ce) || 1)));
+        if (dot(sub(add(c, mul(ce, tt)), m), w.o) <= -0.5) continue;
+        const n = mul(perpL(norm(sub(e, c))), inward);
+        const a = angDeg(mul(n, -1), w.o);
+        if (a > BACK_YARD_RULE.facingDeg) continue;
+        const d = segSegDist(w.a, w.b, c, e);
+        if (!best || d < best.d - 1e-6) best = { a, d };
+      }
     return best;
   };
-  const big = walls.filter((w) => w.len >= BACK_YARD_RULE.minWallM);
+  // A front made of several short register pieces still counts: length per wall direction.
+  const dirLen = (w: Wall) =>
+    walls.filter((v) => dot(v.o, w.o) > 0.999).reduce((t, v) => t + v.len, 0);
+  const big = walls.filter((w) => w.len >= 0.3 && dirLen(w) >= BACK_YARD_RULE.minWallM);
   if (!pub.length) {
     // No public area along the plot (IPLO: then the line runs on to the neighbours' boundaries).
     notes.push("No public area along the plot: the line runs straight on to the boundaries.");
@@ -593,4 +621,70 @@ export function ruleBackYard(input: RuleInput): RuleResult {
     `The address side is turned ${Math.round(fA.a)}° from the street it faces, so the front is in doubt: both it and the main wall nearest public area are drawn, and the back yard is what both agree on until the entrance is known.`,
   );
   return { status: "two-fronts", readings: [rA, rB], back: toRegion(both), notes };
+}
+
+/** Region boolean with the snap-and-retry fallback (clipRegions has none). */
+export function safeClip(
+  a: Region,
+  b: Region,
+  kind: "union" | "intersection" | "difference",
+): Region {
+  const toMP = (r: Region): MP =>
+    r.map(
+      (p) => [ringOf(p.outer), ...p.holes.map(ringOf)].map((ring) => [...ring, ring[0]!]) as Ring[],
+    );
+  return toRegion(op(kind, toMP(a), [toMP(b)]));
+}
+
+/**
+ * What lies beyond each 0.5 m of the plot line, looking outward in steps up to probeM and taking
+ * the first area found (plot boundaries and the topographic map do not line up exactly, so a
+ * street can start a little beyond the line). Water narrower than ditchWidthM on average is a
+ * ditch (sloot): not public area (Bbl; IPLO example 4).
+ */
+export function probeEdges(
+  plot: Polygon,
+  areas: { kind: string; outline: Polygon }[] | null,
+): RuleEdge[] {
+  const out: RuleEdge[] = [];
+  const width = (p: Polygon) => {
+    let per = 0;
+    for (let i = 0; i < p.length; i++) per += len(sub(p[(i + 1) % p.length]!, p[i]!));
+    return per > 0 ? (2 * Math.abs(signedArea(p))) / per : 0;
+  };
+  const steps = [0.5, 1, 1.5, BACK_YARD_RULE.probeM];
+  for (let e = 0; e < plot.length; e++) {
+    const a = plot[e]!;
+    const b = plot[(e + 1) % plot.length]!;
+    const L = len(sub(b, a));
+    if (L < 1e-3) continue;
+    const n = outwardNormal(plot, a, b);
+    const k = Math.max(1, Math.round(L / 0.5));
+    for (let i = 0; i < k; i++) {
+      const f0 = i / k;
+      const f1 = (i + 1) / k;
+      const m = add(a, mul(sub(b, a), (f0 + f1) / 2));
+      let kind: RuleEdge["kind"] = areas === null ? "unknown" : "neighbour";
+      for (const d of steps) {
+        const q = add(m, mul(n, d));
+        const hit = areas?.find((x) => contains(x.outline, q));
+        if (hit) {
+          kind =
+            hit.kind === "water"
+              ? width(hit.outline) < BACK_YARD_RULE.ditchWidthM
+                ? "ditch"
+                : "water"
+              : hit.kind === "rear-path"
+                ? "rear-path"
+                : "public";
+          break;
+        }
+      }
+      const last = out[out.length - 1];
+      if (last && last.edge === e && last.kind === kind && Math.abs(last.to - f0) < 1e-9)
+        last.to = f1;
+      else out.push({ edge: e, from: f0, to: f1, kind });
+    }
+  }
+  return out;
 }

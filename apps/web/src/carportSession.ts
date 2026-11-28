@@ -73,8 +73,25 @@ export interface Session {
   anim: number;
   /** Scanned shrubs on the plot the person marked as cleared (obstacle ids). */
   cleared: Set<string>;
-  /** The person checked on site that the kerb is lowered where the car crosses. */
-  kerbConfirmed: boolean;
+  /**
+   * The person's word on the kerb where the car crosses: true = lowered (checked on site),
+   * false = not lowered, null = go by the laser.
+   */
+  kerb: boolean | null;
+  /** Which side is the front when the back-yard rule finds it in doubt; null = not chosen. */
+  frontPick: FrontPick | null;
+}
+
+export type FrontPick = "address-street" | "nearest-public";
+
+/** The person's choices, as the engine takes them. */
+function choices(s: Session) {
+  return {
+    cleared: s.cleared,
+    kerbConfirmed: s.kerb === true,
+    kerbRejected: s.kerb === false,
+    ...(s.frontPick ? { frontPick: s.frontPick } : {}),
+  };
 }
 
 const sessions = new WeakMap<PlotContext, Promise<Session | { gate: string }>>();
@@ -121,14 +138,15 @@ async function build(ctx: PlotContext): Promise<Session | { gate: string }> {
     moving: null,
     anim: 0,
     cleared: new Set(),
-    kerbConfirmed: false,
+    kerb: null,
+    frontPick: null,
   };
   refreshOptions(s);
   return s;
 }
 
 function refreshOptions(s: Session): void {
-  s.opts = options(s.prep, s.size, 6, { kerbConfirmed: s.kerbConfirmed });
+  s.opts = options(s.prep, s.size, 6, choices(s));
   select(s, s.opts.length ? 0 : null, false);
   if (!s.opts.length) {
     // Nothing to offer: still put a carport in the garden, so the user can drag it and see why.
@@ -188,7 +206,7 @@ function siteWithout(s: Session): CarportSite {
 
 /** Checks a spot; notes what the person chose to remove. */
 function reevaluate(s: Session, pl: Placement): CarportVerdict {
-  const v = evaluate(s.prep, pl, { cleared: s.cleared, kerbConfirmed: s.kerbConfirmed });
+  const v = evaluate(s.prep, pl, choices(s));
   const gone = (s.ctx.obstacles?.obstacles ?? []).filter((o) => s.cleared.has(o.id));
   if (gone.length) {
     const tall = gone.some((o) => o.kind !== "medium");
@@ -233,20 +251,37 @@ export function clearAll(s: Session, on: boolean): void {
   void rebuild(s, true);
 }
 
-/** "The kerb is lowered here, I checked": the spots are found again with that. */
-export function setKerbConfirmed(s: Session, on: boolean): void {
+/** Finds the spots again after a choice changed, keeping a hand-placed carport where it is. */
+function rechoose(s: Session): void {
   stopAnim(s);
-  s.kerbConfirmed = on;
   const custom = s.sel === null ? s.pl : null;
   refreshOptions(s);
   if (custom) place(s, custom);
   notify(s);
 }
 
-/** Whether the "kerb is lowered" tick matters for this spot. */
-export function kerbTickUseful(s: Session): boolean {
-  const via = s.verdict?.access.via;
-  return s.kerbConfirmed || via === "probable" || via === "unregistered" || via === "new-exit";
+/** "The kerb is lowered where the car crosses" ticked or unticked by the person. */
+export function setKerb(s: Session, lowered: boolean): void {
+  s.kerb = lowered;
+  rechoose(s);
+}
+
+/** The kerb tick: shown for every way in that is not a registered driveway. It starts ticked
+ *  where the laser measured a lowered kerb (no kerb, a very low or a sloped one). */
+export function kerbTick(s: Session): { show: boolean; checked: boolean } {
+  const via = s.verdict?.access.via ?? null;
+  const show = s.kerb !== null || (via !== null && via !== "existing" && via !== "through-barrier");
+  return { show, checked: s.kerb ?? via === "kerb" };
+}
+
+/** The front-door choice when the back-yard rule finds two possible fronts. */
+export function frontChoice(s: Session): FrontPick[] | null {
+  return s.prep.yard.uncertain ? (s.prep.yard.rule?.readings.map((r) => r.basis) ?? null) : null;
+}
+
+export function setFront(s: Session, pick: FrontPick | null): void {
+  s.frontPick = pick;
+  rechoose(s);
 }
 
 /** The carport moved or resized by hand. */
@@ -422,11 +457,26 @@ export function controlsHtml(s: Session): string {
           : ""
       }
     </div>
-    ${
-      kerbTickUseful(s)
-        ? `<div class="cp-tools"><label class="small cp-kerb" title="Look at the kerb where the yellow crossing meets the road: if it is lowered to road level (a driveway crossing), tick this."><input type="checkbox" data-act="kerb" ${s.kerbConfirmed ? "checked" : ""}> The kerb is lowered where the car crosses (I checked on site)</label></div>`
-        : ""
-    }
+    ${(() => {
+      const k = kerbTick(s);
+      const fronts = frontChoice(s);
+      const kerbHtml = k.show
+        ? `<label class="small cp-kerb" title="Look at the kerb where the yellow crossing meets the road. Ticked = lowered to road level (a driveway crossing). ${s.kerb === null ? (k.checked ? "Ticked because the laser measured a lowered kerb here; untick if it is not." : "Not ticked: the laser did not measure a lowered kerb here.") : "Your choice."}"><input type="checkbox" data-act="kerb" ${k.checked ? "checked" : ""}> The kerb is lowered where the car crosses${s.kerb === null && k.checked ? " (laser)" : ""}</label>`
+        : "";
+      const name = (f: FrontPick) =>
+        f === "address-street" ? "Address street" : "Nearest street side";
+      const frontHtml = fronts
+        ? `<span class="small" title="The house stands at an angle on a corner, so the law allows two readings of its front. Pick the side with the front door.">Front door faces:</span> ${fronts
+            .map(
+              (f) =>
+                `<button class="btn small" data-front="${f}" aria-pressed="${s.frontPick === f}">${name(f)}</button>`,
+            )
+            .join(
+              "",
+            )}${s.frontPick ? `<button class="btn small" data-front="">Not sure</button>` : ""}`
+        : "";
+      return kerbHtml || frontHtml ? `<div class="cp-tools">${kerbHtml}${frontHtml}</div>` : "";
+    })()}
     <div class="cp-tools cp-opts">
       ${
         s.opts.length
@@ -498,8 +548,11 @@ export function bindControls(root: HTMLElement, s: Session): void {
     ?.addEventListener("click", () => clearAll(s, s.cleared.size === 0));
   root
     .querySelector<HTMLInputElement>('[data-act="kerb"]')
-    ?.addEventListener("change", (ev) =>
-      setKerbConfirmed(s, (ev.target as HTMLInputElement).checked),
+    ?.addEventListener("change", (ev) => setKerb(s, (ev.target as HTMLInputElement).checked));
+  root
+    .querySelectorAll<HTMLButtonElement>("[data-front]")
+    .forEach((b) =>
+      b.addEventListener("click", () => setFront(s, (b.dataset.front || null) as FrontPick | null)),
     );
   root.querySelector('[data-act="rotate"]')?.addEventListener("click", () => {
     if (s.pl) place(s, { ...s.pl, rotation: (s.pl.rotation + 90) % 360 });

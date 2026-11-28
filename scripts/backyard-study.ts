@@ -9,16 +9,14 @@ import { execSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import {
-  backYard,
+  legacyBackYard,
   CARPORT_PRESETS,
-  clipRegions,
+  safeClip,
   options,
   prepare,
   rectangle,
   regionArea,
   regionContains,
-  contains,
-  outwardNormal,
   ruleBackYard,
   RuleSet,
   Tracer,
@@ -69,50 +67,10 @@ function inside(r: Polygon, region: Region, house: Polygon[]): boolean {
   return true;
 }
 
-/** BRK plot boundaries and BGT areas do not line up exactly: look up to this far outward. */
-const PROBES_M = [0.5, 1, 1.5, 2];
-type Kind = "public" | "water" | "rear-path" | "neighbour" | "unknown";
-
 /**
  * What lies beyond each 0.5 m of the plot boundary, looking up to 2 m outward (strict: a road
  * found within 2 m counts, so a misaligned street still makes a front or side).
  */
-function edgesWide(
-  plot: Polygon,
-  areas: { kind: string; outline: Polygon }[] | null,
-): { edge: number; from: number; to: number; kind: Kind }[] {
-  const out: { edge: number; from: number; to: number; kind: Kind }[] = [];
-  for (let e = 0; e < plot.length; e++) {
-    const a = plot[e]!;
-    const b = plot[(e + 1) % plot.length]!;
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (L < 1e-3) continue;
-    const n = outwardNormal(plot, a, b);
-    const steps = Math.max(1, Math.round(L / 0.5));
-    for (let k = 0; k < steps; k++) {
-      const f0 = k / steps;
-      const f1 = (k + 1) / steps;
-      const m: Point = [
-        a[0] + ((b[0] - a[0]) * (f0 + f1)) / 2,
-        a[1] + ((b[1] - a[1]) * (f0 + f1)) / 2,
-      ];
-      let kind: Kind = areas === null ? "unknown" : "neighbour";
-      for (const d of PROBES_M) {
-        const q: Point = [m[0] + n[0] * d, m[1] + n[1] * d];
-        const hit = areas?.find((x) => contains(x.outline, q));
-        if (hit) {
-          kind = hit.kind === "water" ? "water" : hit.kind === "rear-path" ? "rear-path" : "public";
-          break;
-        }
-      }
-      const last = out[out.length - 1];
-      if (last && last.edge === e && last.kind === kind && Math.abs(last.to - f0) < 1e-9)
-        last.to = f1;
-      else out.push({ edge: e, from: f0, to: f1, kind });
-    }
-  }
-  return out;
-}
 
 async function study(rec: Json, file: string): Promise<Json> {
   for (const b of Object.values(rec)) if (b && typeof b === "object") (b as Json).links = [];
@@ -135,11 +93,10 @@ async function study(rec: Json, file: string): Promise<Json> {
   const ctx = await buildPlotContext(address, t, fetchFn);
   const { site, gate } = carportSite(ctx, rules, freshness);
   if (!site) return { address: String(doc.weergavenaam), gate };
-  const wide = edgesWide(
-    ctx.plot.outline,
-    ctx.publicAreas?.map((x) => ({ kind: x.kind, outline: x.outline })) ?? null,
-  );
-  const engine = backYard(site);
+  // The same edges the engine now uses (2 m probe, ditch rule).
+  const wide = site.edges ?? [];
+  // "engine" = the old construction the model replaces, kept for comparison.
+  const engine = legacyBackYard(site);
   const model = ruleBackYard({
     plot: site.plot,
     house: site.house.map((h) => h.outline),
@@ -147,9 +104,9 @@ async function study(rec: Json, file: string): Promise<Json> {
     ...(ctx.frame && ctx.frame.method !== "none" ? {} : { addressDir: null }),
   });
   const engineOnly = model.back.length
-    ? clipRegions(engine.region, model.back, "difference")
+    ? safeClip(engine.region, model.back, "difference")
     : engine.region;
-  const modelOnly = clipRegions(model.back, engine.region, "difference");
+  const modelOnly = safeClip(model.back, engine.region, "difference");
   const prep = prepare(site);
   const houses = site.house.map((h) => h.outline);
   const spots = (["single", "double"] as const).flatMap((size) =>
@@ -183,7 +140,7 @@ async function study(rec: Json, file: string): Promise<Json> {
     }),
     engine: {
       back: reg(engine.region),
-      lineY: r2(engine.frontLineY),
+      lineY: engine.frontLineY === null ? null : r2(engine.frontLineY),
       method: engine.method,
       area: area(engine.region),
     },

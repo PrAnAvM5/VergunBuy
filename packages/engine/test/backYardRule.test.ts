@@ -28,6 +28,43 @@ const kinds = (k: string[]): RuleInput["edges"] =>
 const at = (r: ReturnType<typeof ruleBackYard>, p: [number, number]) => regionContains(r.back, p);
 
 describe("municipal back-yard rule", () => {
+  it("keeps every corner of a one-part house (front wall is a real wall)", () => {
+    const house: Polygon = [
+      [-3, 1.55],
+      [-3.03, -7],
+      [3.01, -6.99],
+      [3.03, 1.56],
+    ];
+    const p = box(-3.5, -9, 3.5, 20);
+    const r = ruleBackYard({
+      plot: p,
+      house: [house],
+      edges: kinds(["public", "neighbour", "neighbour", "neighbour"]),
+    });
+    const [a, b] = r.readings[0]!.wall;
+    expect(Math.abs(a[1] - b[1])).toBeLessThan(0.05); // the bottom wall, not a diagonal
+    expect(Math.min(a[1], b[1])).toBeLessThan(-6.9);
+  });
+
+  it("a rounded street corner still faces the wall in front of it", () => {
+    // Plot whose street side is a quarter circle round the bottom-left corner.
+    const arc: [number, number][] = [];
+    for (let k = 0; k <= 8; k++) {
+      const t = Math.PI + (k / 8) * (Math.PI / 2);
+      arc.push([-1 + 10 * Math.cos(t), 10 + 10 * Math.sin(t)]);
+    }
+    const p: Polygon = [...arc, [11, 0], [11, 34], [-11, 34]];
+    const edges: RuleInput["edges"] = p.map((_, i) => ({
+      edge: i,
+      from: 0,
+      to: 1,
+      kind: (i < 9 ? "public" : "neighbour") as never,
+    }));
+    const r = ruleBackYard({ plot: p, house: [box(-2, 4, 9, 13)], edges });
+    expect(r.readings[0]!.basis).toBe("address-street");
+    expect(r.readings[0]!.angleDeg).toBeLessThan(30);
+  });
+
   it("detached house: back yard starts 1 m behind the front", () => {
     const r = ruleBackYard({
       plot,
