@@ -4,7 +4,14 @@
  */
 import { smoothedPieces } from "./plotLine.ts";
 import type { PlotContext } from "@vergunbuy/data";
-import { boundaryRuns, polyToLocal, toLocal, type Point, type Polygon } from "@vergunbuy/engine";
+import {
+  boundaryRuns,
+  polyToLocal,
+  toLocal,
+  type KerbWindow,
+  type Point,
+  type Polygon,
+} from "@vergunbuy/engine";
 import { bandOf, esc, isOtherHomeOnParcel, OVERHANG_COLOR } from "./format.ts";
 
 const W = 820;
@@ -220,15 +227,40 @@ export function planScene(
     parts.push(streetObjectSvg(tx(p[0]), ty(p[1]), o.kind));
   }
 
-  // Kerb height along the road (laser): raised, lowered (a driveway crossing), unclear.
-  for (const w of ctx.kerb?.windows ?? []) {
-    const a = toLocal(f, w.a);
-    const b = toLocal(f, w.b);
-    if (Math.max(a[1], b[1]) < minY || Math.min(a[1], b[1]) > maxY) continue;
-    const step = w.stepM === null ? "too few laser points" : `step ${Math.round(w.stepM * 100)} cm`;
-    parts.push(
-      `<line x1="${tx(a[0]).toFixed(1)}" y1="${ty(a[1]).toFixed(1)}" x2="${tx(b[0]).toFixed(1)}" y2="${ty(b[1]).toFixed(1)}" stroke="${KERB_COLORS[w.state]}" stroke-width="${w.state === "lowered" ? 5 : 3}" stroke-linecap="butt" ${w.state === "unclear" ? 'stroke-dasharray="3 3"' : ""}><title>${esc(w.flush ? `Level with the road along the street: no kerb here, so no sign of a driveway (${step})` : `${KERB_TEXT[w.state]} (${step})`)}</title></line>`,
-    );
+  // Kerb height along the road (laser): raised, lowered (a driveway crossing), unclear. For
+  // reading, a single 0.5 m window that differs from both neighbours takes their state (a lowered
+  // window is always kept), and windows in a row with the same state are drawn as one line.
+  {
+    const ws = ctx.kerb?.windows ?? [];
+    const adj = (x: KerbWindow, y: KerbWindow) =>
+      Math.hypot(y.a[0] - x.b[0], y.a[1] - x.b[1]) < 0.05;
+    const shown = ws.map((w, i) => {
+      if (w.state === "lowered") return w.state;
+      const p = ws[i - 1];
+      const n = ws[i + 1];
+      return p && n && adj(p, w) && adj(w, n) && p.state === n.state && p.state !== "lowered"
+        ? p.state
+        : w.state;
+    });
+    let i = 0;
+    while (i < ws.length) {
+      let j = i + 1;
+      while (j < ws.length && shown[j] === shown[i] && adj(ws[j - 1]!, ws[j]!)) j++;
+      const run = ws.slice(i, j);
+      const state = shown[i]!;
+      const pts = [run[0]!.a, ...run.map((w) => w.b)].map((q) => toLocal(f, q));
+      i = j;
+      if (pts.every((q) => q[1] < minY) || pts.every((q) => q[1] > maxY)) continue;
+      const steps = run.map((w) => w.stepM).filter((x): x is number => x !== null);
+      const range = steps.length
+        ? `step ${Math.round(Math.min(...steps) * 100)}–${Math.round(Math.max(...steps) * 100)} cm`
+        : "too few laser points";
+      const len = Math.round(run.length * 0.5 * 10) / 10;
+      const flush = run.every((w) => w.flush);
+      parts.push(
+        `<polyline points="${pts.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${KERB_COLORS[state]}" stroke-width="${state === "lowered" ? 5 : 3}" stroke-linecap="butt" stroke-linejoin="round"><title>${esc(flush ? `Level with the road along the street: no kerb here, so no sign of a driveway (${range}, ${len} m)` : `${KERB_TEXT[state]} (${range}, ${len} m)`)}</title></polyline>`,
+      );
+    }
   }
 
   // What stands on the plot line, on the street side.
@@ -236,7 +268,7 @@ export function planScene(
     if (r.side !== "street") continue;
     const pts = r.points.map((q) => toLocal(f, q));
     parts.push(
-      `<polyline points="${pts.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${LINE_COLORS[r.state]}" stroke-width="${r.state === "open" ? 3 : 6}" stroke-linecap="butt" stroke-linejoin="round" ${r.state === "open" || r.state === "unknown" ? 'stroke-dasharray="7 5"' : ""}><title>${esc(`${LINE_TEXT[r.state]}, ${r.lengthM} m${r.heightM !== null && r.state !== "exit" ? `, up to ${r.heightM} m high` : ""}`)}</title></polyline>`,
+      `${r.state === "open" || r.state === "unknown" ? `<polyline points="${pts.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>` : ""}<polyline points="${pts.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${LINE_COLORS[r.state]}" stroke-width="${r.state === "open" ? 3 : 6}" stroke-linecap="butt" stroke-linejoin="round" ${r.state === "open" || r.state === "unknown" ? 'stroke-dasharray="7 5"' : ""}><title>${esc(`${LINE_TEXT[r.state]}, ${r.lengthM} m${r.heightM !== null && r.state !== "exit" ? `, up to ${r.heightM} m high` : ""}`)}</title></polyline>`,
     );
   }
 

@@ -170,7 +170,7 @@ export function drawPlan(ctx: PlotContext, layers: Layers, selected?: string): s
     for (const r of boundaryRuns(smoothedPieces(ctx.boundary?.pieces ?? []))) {
       if (r.side !== "street" || r.state === "exit") continue;
       parts.push(
-        `<polyline points="${r.points.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${LINE_COLORS[r.state]}" stroke-width="${r.state === "open" ? 3 : 6}" stroke-linejoin="round" pointer-events="none"${r.state === "open" || r.state === "unknown" ? ' stroke-dasharray="7 5"' : ""}/>`,
+        `${r.state === "open" || r.state === "unknown" ? `<polyline points="${r.points.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>` : ""}<polyline points="${r.points.map((q) => `${tx(q[0]).toFixed(1)},${ty(q[1]).toFixed(1)}`).join(" ")}" fill="none" stroke="${LINE_COLORS[r.state]}" stroke-width="${r.state === "open" ? 3 : 6}" stroke-linejoin="round" pointer-events="none"${r.state === "open" || r.state === "unknown" ? ' stroke-dasharray="7 5"' : ""}/>`,
       );
     }
   }

@@ -143,6 +143,43 @@ describe("carport verdict", () => {
     expect(v.colour).toBe("green");
   });
 
+  it("buildings that only cross the plot line do not leave every spot unknown", () => {
+    // A shed on the plot line: building data "partial" for that reason only.
+    const shed = { id: "shed", label: "shed", outline: box(8, 36, 12, 40), onPlot: true };
+    const v = evaluate(
+      prepare(
+        site({
+          buildings: [shed],
+          quality: {
+            plot: "complete",
+            buildings: "partial",
+            publicArea: "complete",
+            house: "complete",
+          },
+        }),
+      ),
+      { x: 4, y: 25, ...single },
+    );
+    expect(outcome(v, "no-building")).toBe("pass");
+    expect(outcome(v, "area")).toBe("pass");
+    // Over the shed: still a clash.
+    const v2 = evaluate(
+      prepare(
+        site({
+          buildings: [shed],
+          quality: {
+            plot: "complete",
+            buildings: "partial",
+            publicArea: "complete",
+            house: "complete",
+          },
+        }),
+      ),
+      { x: 9, y: 36, ...single },
+    );
+    expect(outcome(v2, "no-building")).toBe("fail");
+  });
+
   it("a turned carport is sampled inside itself, not over its bounding box", () => {
     const r = rectangle({ x: 3, y: 26, ...single, rotation: 45 });
     const pts = samples(r);

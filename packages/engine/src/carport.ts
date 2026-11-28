@@ -858,7 +858,13 @@ export function evaluate(
     id: "no-building",
     group: "feasible",
     label: "Clear of buildings",
-    outcome: q("buildings") === "complete" ? (hits.length ? "fail" : "pass") : "unknown",
+    // Buildings that only cross the plot line (plot and building maps differ by a sliver, or a
+    // shed on the line) are drawn where they are, so whether the carport hits one is known.
+    outcome: hits.length
+      ? "fail"
+      : (site.quality.house ?? q("buildings")) === "complete"
+        ? "pass"
+        : "unknown",
     detail: hits.length
       ? `Overlaps ${[...new Set(hits.map((h) => h.label))].join(", ")}.`
       : "No registered building stands where the carport would go.",
@@ -1124,7 +1130,15 @@ export function evaluate(
     ruleId: "ia-area-limit",
     group: "allowed-by-law",
     label: "Total annex area within the limit",
-    outcome: q("buildings") !== "complete" || !yard.region.length ? "unknown" : area.outcome,
+    // Buildings on the plot line are counted in full where they stand on this plot (as if they
+    // were this home's): a pass is then safe; only a fail is in doubt.
+    outcome: !yard.region.length
+      ? "unknown"
+      : q("buildings") === "complete"
+        ? area.outcome
+        : (site.quality.house ?? "missing") === "complete" && area.outcome === "pass"
+          ? "pass"
+          : "unknown",
     detail:
       area.outcome === "unknown"
         ? `Room left: between ${fmt(Math.max(0, area.freeM2.worst))} and ${fmt(area.freeM2.best)} m², carport ${fmt(carportM2)} m². Whether part of the house is a later extension decides it: ${site.extensionEvidence.join("; ")}.`

@@ -59,6 +59,16 @@
    "dirty": true,
    "label": "Municipal back-yard model + kerb toggle",
    "homes": 60
+  },
+  {
+   "id": "202611282107-3e3989a",
+   "at": "2026-11-28T21:07:56.646Z",
+   "commitAt": "2026-11-28T21:00:06+01:00",
+   "sha": "3e3989a",
+   "subject": "Carport 3D: street in relief, measured kerb, objects by material, removed objects gone, car body types",
+   "dirty": true,
+   "label": "Buildings on the plot line no longer leave every spot unknown",
+   "homes": 60
   }
  ]
 }

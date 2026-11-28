@@ -23,10 +23,15 @@ export interface Body {
   boot?: number;
   /** Side glass only up to here (a panel van); the rest of the side is body. */
   glassTo?: number;
+  /** Paint colour in the 3D view, so the body types are easy to tell apart. */
+  paint: number;
+  /** Roof rails (estate, SUV). */
+  rails?: boolean;
 }
 
 export const CAR_SHAPES: Record<CarShape, Body> = {
   city: {
+    paint: 0xd4473a,
     label: "City car",
     size: { widthM: 1.65, lengthM: 3.6, outerRadiusM: 5 },
     heightM: 1.5,
@@ -39,6 +44,7 @@ export const CAR_SHAPES: Record<CarShape, Body> = {
   },
   // The standard car of the check (decision 2026-11-26).
   hatch: {
+    paint: 0x2f6fbf,
     label: "Hatchback",
     size: { widthM: 1.8, lengthM: 4.5, outerRadiusM: 6 },
     heightM: 1.47,
@@ -50,6 +56,7 @@ export const CAR_SHAPES: Record<CarShape, Body> = {
     rearFoot: 0.96,
   },
   sedan: {
+    paint: 0x3d434c,
     label: "Saloon",
     size: { widthM: 1.83, lengthM: 4.8, outerRadiusM: 6 },
     heightM: 1.44,
@@ -62,6 +69,8 @@ export const CAR_SHAPES: Record<CarShape, Body> = {
     boot: 0.98,
   },
   estate: {
+    paint: 0x2d6a50,
+    rails: true,
     label: "Estate",
     size: { widthM: 1.83, lengthM: 4.8, outerRadiusM: 6 },
     heightM: 1.48,
@@ -73,6 +82,8 @@ export const CAR_SHAPES: Record<CarShape, Body> = {
     rearFoot: 0.98,
   },
   suv: {
+    paint: 0xeeece6,
+    rails: true,
     label: "SUV",
     size: { widthM: 1.9, lengthM: 4.7, outerRadiusM: 6.1 },
     heightM: 1.68,
@@ -84,6 +95,7 @@ export const CAR_SHAPES: Record<CarShape, Body> = {
     rearFoot: 0.97,
   },
   van: {
+    paint: 0xe07b2a,
     label: "Van",
     size: { widthM: 2.05, lengthM: 5.4, outerRadiusM: 6.6 },
     heightM: 1.98,
