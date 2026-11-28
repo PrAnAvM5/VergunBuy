@@ -24,6 +24,10 @@ export interface TraceStep {
   calls: UpstreamCall[];
   /** Safe, user-readable error text. Never a raw upstream message. */
   error?: string;
+  /** When the step started, ms after the run started (steps can overlap). */
+  startMs?: number;
+  /** When it ended, likewise; absent while it runs. */
+  endMs?: number;
 }
 
 export interface StepContext {
@@ -36,13 +40,36 @@ export interface StepContext {
 
 export class Tracer {
   readonly steps: TraceStep[] = [];
+  private readonly t0: number;
+  private readonly listeners = new Set<() => void>();
 
-  constructor(private readonly now: () => number = () => performance.now()) {}
+  constructor(private readonly now: () => number = () => performance.now()) {
+    this.t0 = now();
+  }
+
+  /** Called whenever a step starts or ends (for a live progress display). */
+  onChange(fn: () => void): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  private changed(): void {
+    for (const fn of this.listeners) fn();
+  }
 
   async step<T>(id: string, label: string, run: (ctx: StepContext) => Promise<T> | T): Promise<T> {
     const started = this.now();
-    const record: TraceStep = { id, label, status: "ok", ms: 0, summary: "", calls: [] };
+    const record: TraceStep = {
+      id,
+      label,
+      status: "ok",
+      ms: 0,
+      summary: "",
+      calls: [],
+      startMs: Math.round(started - this.t0),
+    };
     this.steps.push(record);
+    this.changed();
     const ctx: StepContext = {
       summarize: (text) => {
         record.summary = text;
@@ -62,7 +89,10 @@ export class Tracer {
       record.error = isSafeError(err) ? err.message : "This step failed unexpectedly.";
       throw err;
     } finally {
-      record.ms = Math.round(this.now() - started);
+      const end = this.now();
+      record.ms = Math.round(end - started);
+      record.endMs = Math.round(end - this.t0);
+      this.changed();
     }
   }
 

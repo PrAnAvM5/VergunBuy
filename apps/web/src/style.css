@@ -1196,3 +1196,75 @@ details.card > summary .sumnote {
 .pd-by-legend i.ln.dash {
   border-top-style: dashed;
 }
+
+/* Live progress while the registers are read */
+.progress-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.progress-steps li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 0;
+}
+.progress-steps li > span:first-child {
+  width: 18px;
+  text-align: center;
+  color: #2f7d32;
+}
+.progress-steps li.failed > span:first-child {
+  color: #b3261e;
+}
+.progress-steps li.run {
+  color: var(--muted, #6b6f76);
+}
+.spinner.small {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  display: inline-block;
+}
+
+/* System view: step timing */
+.timeline {
+  font-size: 12px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 3rem;
+  gap: 8px;
+  align-items: center;
+  margin: 2px 0;
+}
+.tl-lab {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted, #6b6f76);
+}
+.tl-track {
+  position: relative;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 3px;
+}
+.tl-bar {
+  position: absolute;
+  top: 0;
+  height: 10px;
+  border-radius: 3px;
+  background: #2a78d6;
+}
+.tl-bar.degraded {
+  background: #d9a520;
+}
+.tl-bar.failed {
+  background: #b3261e;
+}
+.tl-ms {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -17,6 +17,7 @@
  *  - Driveway crossings ("inrit") are often not registered, especially rural and rear exits.
  *  - Vegetation is typed: points "boom" = tree, areas "haag" = hedge; other types exist.
  */
+import { prefetcher, silentCtx } from "./prefetch.ts";
 import {
   kerbForPieces,
   kerbLines,
@@ -475,11 +476,23 @@ export function describeOutbuilding(b: Building): string {
   return "Outbuilding (type not registered)";
 }
 
+/** What is known early, for a progress display (RD New coordinates). */
+export interface EarlyPlot {
+  plot: Polygon;
+  point: Point;
+  buildings: { outline: Polygon; house: boolean }[];
+}
+
 export async function buildPlotContext(
   address: Address,
   tracer: Tracer,
-  fetchFn?: FetchFn,
+  fetchFnIn?: FetchFn,
+  /** Early geometry for a progress display: the plot as soon as it is found, then the house. */
+  onEarly?: (e: EarlyPlot) => void,
 ): Promise<PlotContext> {
+  // Requests started early (below, once the plot is known) are picked up by the steps.
+  const pre = prefetcher(fetchFnIn ?? ((input, init) => fetch(input, init)));
+  const fetchFn: FetchFn = pre.fetch;
   const flags: Flag[] = [];
   const flag = (code: FlagCode, detail: string) => {
     if (!flags.some((f) => f.code === code)) flags.push({ code, detail });
@@ -595,6 +608,48 @@ export async function buildPlotContext(
   );
 
   const work = bboxOf(plot.outline, 25);
+  onEarly?.({ plot: plot.outline, point: address.pointRd, buildings: [] });
+
+  // Everything below that only needs the plot starts now, all at once; each step then picks up
+  // its answer when it gets there. Same requests as the steps make, so the same results.
+  {
+    const W = pre.warm;
+    const q = silentCtx;
+    const xs = plot.outline.map((p) => p[0]);
+    const ys = plot.outline.map((p) => p[1]);
+    const around = (m: number): Bbox => [
+      Math.min(...xs) - m,
+      Math.min(...ys) - m,
+      Math.max(...xs) + m,
+      Math.max(...ys) + m,
+    ];
+    W((f) => ogcItems(OGC.bag, "pand", work, q, f));
+    W((f) => ogcItems(OGC.bag, "verblijfsobject", work, q, f));
+    W((f) => fetchHeights(work, q, f));
+    W((f) => ogcItems(OGC.bgt, "vegetatieobject_punt", work, q, f));
+    W((f) => ogcItems(OGC.bgt, "vegetatieobject_vlak", work, q, f));
+    for (const c of ["wegdeel", "begroeidterreindeel", "waterdeel", "onbegroeidterreindeel"])
+      W((f) => ogcItems(OGC.bgt, c, work, q, f));
+    W((f) => ogcItems(OGC.bgt, "openbareruimtelabel", bboxOf(plot.outline, LABEL_SEARCH_M), q, f));
+    W((f) => ogcItems(OGC.nwb, "wegvakken", bboxOf(plot.outline, ROAD_SEARCH_M), q, f));
+    W((f) => ogcItems(OGC.bgt, "overigbouwwerk", work, q, f));
+    W((f) => fetchHeightGrid(around(8), q, f));
+    W((f) => fetchEchoes(around(OUTSIDE_M), q, f));
+    W((f) => fetchNdvi(around(OUTSIDE_M), q, f));
+    W((f) => fetchMapBarriers(around(OUTSIDE_M), q, f));
+    W((f) => fetchStreetObjects(work, q, f));
+    W((f) => fetchZoning(plot.outline, q, f));
+    W((f) =>
+      fetchHeritage(
+        plot.outline,
+        parcels.flatMap((x) => outerRings(x.geometry)),
+        q,
+        f,
+      ),
+    );
+    W((f) => ogcItems(OGC.bag, "verblijfsobject", around(50), q, f));
+    W((f) => fetchPermitHistory(address, plot.outline, q, f));
+  }
 
   // 3. Buildings: house, outbuildings, neighbours, by how much of each footprint lies on the plot.
   let house: Building[] = [];
@@ -708,6 +763,14 @@ export async function buildPlotContext(
       `This parcel also holds ${otherHomesOnPlot} other home building(s), as with housing-association terraces or flats. Plot size, garden and setbacks below are for the whole parcel, not this home.`,
     );
   }
+  onEarly?.({
+    plot: plot.outline,
+    point: address.pointRd,
+    buildings: [
+      ...house.map((b) => ({ outline: b.outline, house: true })),
+      ...outbuildings.map((b) => ({ outline: b.outline, house: false })),
+    ],
+  });
   const unitsInHouse = Math.max(0, ...house.map((h) => h.addresses ?? 0));
   if (unitsInHouse > 1) {
     const uses = [...new Set(house.flatMap((h) => (h.use ?? "").split(",")).filter(Boolean))];
