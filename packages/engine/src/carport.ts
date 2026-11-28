@@ -22,6 +22,7 @@ import {
   area,
   clipRegions,
   contains,
+  distanceToBoundary,
   distanceToSegment,
   distanceBetween,
   edges,
@@ -1019,8 +1020,13 @@ export function evaluate(
   // a carport built against the wall may overlap the register outline by a few centimetres.
   const inYard =
     yard.region.length > 0 &&
+    // Points a few cm past the plot line (a carport set flush against it) are for the on-plot
+    // check, which allows that much; they do not make the back-yard check fail.
     pts.every(
-      (p) => regionContains(yard.region, p) || site.house.some((h) => contains(h.outline, p)),
+      (p) =>
+        regionContains(yard.region, p) ||
+        site.house.some((h) => contains(h.outline, p)) ||
+        (!contains(site.plot, p) && distanceToBoundary(site.plot, p) < 0.1),
     );
   const frontUncertain = yard.rule
     ? !!yard.uncertain || (site.front === "estimated" && site.publicSides.length > 0)

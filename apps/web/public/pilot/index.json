@@ -69,6 +69,16 @@
    "dirty": true,
    "label": "Buildings on the plot line no longer leave every spot unknown",
    "homes": 60
+  },
+  {
+   "id": "202611282154-e36abad",
+   "at": "2026-11-28T21:54:59.818Z",
+   "commitAt": "2026-11-28T22:33:59+01:00",
+   "sha": "e36abad",
+   "subject": "Carport 3D: seven carport styles; faster drive animation",
+   "dirty": true,
+   "label": "Back-yard check: a carport flush against the plot line is not failed by cm",
+   "homes": 60
   }
  ]
 }

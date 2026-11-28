@@ -143,6 +143,19 @@ describe("carport verdict", () => {
     expect(v.colour).toBe("green");
   });
 
+  it("a carport set flush against a slanting plot line is still in the back yard", () => {
+    // Left plot line leans out a little; the carport's corner pokes 1–3 cm past it.
+    const plot: Polygon = [
+      [-10, 0],
+      [10, 0],
+      [10, 40],
+      [-10.3, 40],
+    ];
+    const v = evaluate(prepare(site({ plot })), { x: -8.694, y: 25, ...single });
+    expect(outcome(v, "on-plot")).toBe("pass");
+    expect(outcome(v, "back-yard")).toBe("pass");
+  });
+
   it("buildings that only cross the plot line do not leave every spot unknown", () => {
     // A shed on the plot line: building data "partial" for that reason only.
     const shed = { id: "shed", label: "shed", outline: box(8, 36, 12, 40), onPlot: true };
