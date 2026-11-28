@@ -22,7 +22,13 @@
  * blocked grid cell has its centre inside it. With per-row prefix sums that is one lookup per grid
  * row, so the test is exact up to the grid cell (0.2 m).
  */
-import { contains, distanceToSegment, type Point, type Polygon } from "./geometry.ts";
+import {
+  contains,
+  distanceToBoundary,
+  distanceToSegment,
+  type Point,
+  type Polygon,
+} from "./geometry.ts";
 
 export interface VehicleParams {
   widthM: number;
@@ -1987,6 +1993,11 @@ export interface LeaveRoute {
  * on the driveway (the area swept on the way in plus a turning space around the carport). Display
  * only: leaving is always possible by reversing along the way in.
  */
+/** Off the plot, a leaving car stays within this distance of the opening it came in by. */
+const EXIT_REACH_M = 15;
+/** … and crosses the plot line within this distance of where it came in. */
+const CROSS_REACH_M = 4.5;
+
 export function leaveCarport(
   L: Lattice,
   r: CarportRect,
@@ -2001,9 +2012,42 @@ export function leaveCarport(
     .filter((_, k) => k !== bi)
     .map((q) => carRectAt(car, q.parked.x, q.parked.y, q.parked.a, car.clr));
   const dyn = dynOf([...posts, ...others]);
+  // The car leaves through the opening it came in by: the car-route check was judged on that
+  // one, and another opening may be no exit at all (an open stretch of the plot line).
+  const segD = (p: Point, g: Gate) => {
+    const dx = g.b[0] - g.a[0];
+    const dy = g.b[1] - g.a[1];
+    const t = Math.max(
+      0,
+      Math.min(1, ((p[0] - g.a[0]) * dx + (p[1] - g.a[1]) * dy) / (dx * dx + dy * dy || 1)),
+    );
+    return Math.hypot(p[0] - g.a[0] - t * dx, p[1] - g.a[1] - t * dy);
+  };
+  const cross = B.route.crossing;
+  const entry = cross.length
+    ? L.w.gates.reduce<Gate | null>((best, g) => {
+        const d = (q: Gate) => cross.reduce((t, p) => t + segD(p, q), 0);
+        return !best || d(g) < d(best) ? g : best;
+      }, null)
+    : null;
+  const gates = entry ? [entry] : L.w.gates;
+  // Near the plot line the car may only cross where it came in; further out on the road it may
+  // manoeuvre within EXIT_REACH_M (to line up with the street).
+  const cin = cross.length
+    ? cross.reduce<Point>(
+        (t, p) => [t[0] + p[0] / cross.length, t[1] + p[1] / cross.length],
+        [0, 0],
+      )
+    : null;
+  const offPlotOk = (x: number, y: number) => {
+    if (!cin) return true;
+    const dc = Math.hypot(x - cin[0], y - cin[1]);
+    if (dc > EXIT_REACH_M) return false;
+    return dc <= CROSS_REACH_M || distanceToBoundary(w.plot, [x, y]) >= 2;
+  };
   // On the road the car ends up along the street the gate lies on (either direction).
   const streetHeadings = new Set<number>();
-  for (const g of L.w.gates) {
+  for (const g of gates) {
     const hd = headingOf([g.b[0] - g.a[0], g.b[1] - g.a[1]]);
     streetHeadings.add(hd);
     streetHeadings.add((hd + 4) & 7);
@@ -2034,9 +2078,10 @@ export function leaveCarport(
     for (let ii = 0; ii < MI; ii++) {
       const x = w.minX + ii * MS;
       const y = w.minY + jj * MS;
+      const on = contains(w.plot, [x, y]);
       if (
-        (x > rb.x0 - TY && x < rb.x1 + TY && y > rb.y0 - TY && y < rb.y1 + TY) ||
-        !contains(w.plot, [x, y])
+        (on && x > rb.x0 - TY && x < rb.x1 + TY && y > rb.y0 - TY && y < rb.y1 + TY) ||
+        (!on && offPlotOk(x, y))
       )
         mask[jj * MI + ii] = 1;
     }
@@ -2088,7 +2133,7 @@ export function leaveCarport(
   const toGate = (S: number) => {
     const [x, y] = stXY(L, S % N);
     let d = Infinity;
-    for (const g of w.gates) {
+    for (const g of gates) {
       const dx = g.b[0] - g.a[0];
       const dy = g.b[1] - g.a[1];
       const t = Math.max(
