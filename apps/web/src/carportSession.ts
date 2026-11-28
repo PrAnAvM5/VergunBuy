@@ -3,6 +3,7 @@
  * (adjustable), the numbered options, the placed carport and its verdict, and the animation.
  * Also the controls and the verdict panel, which look the same in both tabs.
  */
+import { CARPORT_STYLES, type CarportStyle } from "./carportStyles.ts";
 import { CAR_SHAPES, nearestShape, type CarShape } from "./carShapes.ts";
 import type { PlotContext } from "@vergunbuy/data";
 import { carportSite } from "@vergunbuy/data";
@@ -83,6 +84,8 @@ export interface Session {
   frontPick: FrontPick | null;
   /** Body type of the car (drawn in 3D; choosing one also sets the car's size). */
   carShape: CarShape;
+  /** Look of the carport in 3D (the check is the same for every style). */
+  carportStyle: CarportStyle;
 }
 
 export type FrontPick = "address-street" | "nearest-public";
@@ -144,6 +147,7 @@ async function build(ctx: PlotContext): Promise<Session | { gate: string }> {
     kerb: null,
     frontPick: null,
     carShape: "hatch",
+    carportStyle: "flat-4",
   };
   refreshOptions(s);
   return s;
@@ -423,13 +427,13 @@ export function play(s: Session, mode: "in" | "out"): void {
       const d1 = cum[Math.min(i, poses.length - 1)]!;
       const L = Math.max(0, d1 - d0);
       const rev = !!poses[i0]!.rev;
-      const vmax = rev ? 2.2 : 3.8;
-      const acc = 2.2;
+      const vmax = rev ? 4 : 7;
+      const acc = 4.5;
       // Trapezoid, or a triangle when the stretch is too short to reach full speed.
       const v = Math.min(vmax, Math.sqrt(L * acc));
       const dur = v > 0 ? L / v + v / acc : 0;
       stretches.push({ d0, d1, t0: t, t1: t + dur, v, acc });
-      t += dur + 0.35;
+      t += dur + 0.2;
       i0 = i;
     }
   }
@@ -562,6 +566,14 @@ export function controlsHtml(s: Session): string {
       ${bays > 1 ? `<span class="small">Bay</span><button class="btn small" data-bay="0" aria-pressed="${s.bay === 0}">1</button><button class="btn small" data-bay="1" aria-pressed="${s.bay === 1}">2</button>` : ""}
       <button class="btn small primary" data-act="in">▶ Drive in</button>
       <button class="btn small" data-act="out">◀ Drive out</button>
+      <label class="small" title="How the carport looks in 3D. The check is the same for every style: same footprint, at most 2.5 m high.">Style <select data-cpstyle>${(
+        Object.keys(CARPORT_STYLES) as CarportStyle[]
+      )
+        .map(
+          (k) =>
+            `<option value="${k}" ${s.carportStyle === k ? "selected" : ""} title="${esc(CARPORT_STYLES[k].note)}">${esc(CARPORT_STYLES[k].label)}</option>`,
+        )
+        .join("")}</select></label>
       <label class="small" title="A body type sets a typical size and turning circle for that class; the route is planned for it.">Car <select data-carshape>${(
         Object.keys(CAR_SHAPES) as CarShape[]
       )
@@ -654,6 +666,10 @@ export function bindControls(root: HTMLElement, s: Session): void {
       void setCar(s, next);
     }),
   );
+  root.querySelector<HTMLSelectElement>("[data-cpstyle]")?.addEventListener("change", (ev) => {
+    s.carportStyle = (ev.target as HTMLSelectElement).value as CarportStyle;
+    notify(s);
+  });
   root
     .querySelector<HTMLSelectElement>("[data-carshape]")
     ?.addEventListener(

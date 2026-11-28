@@ -4,7 +4,13 @@
  * the same as in "Carport 2D" and share its state.
  */
 import type { PlotContext } from "@vergunbuy/data";
-import { CARPORT_HEIGHT_M, POST_M, rectangle, type Car, type Pose } from "@vergunbuy/engine";
+import {
+  CARPORT_HEIGHT_M,
+  distanceToBoundary,
+  rectangle,
+  type Car,
+  type Pose,
+} from "@vergunbuy/engine";
 import * as THREE from "three";
 import {
   bindControls,
@@ -15,6 +21,7 @@ import {
 } from "./carportSession.ts";
 import { esc } from "./format.ts";
 import { makeCar } from "./car3d.ts";
+import { carportModel } from "./carportModels.ts";
 import { KERB_Y, mountScene, webglAvailable } from "./scene3d.ts";
 
 export interface CarportView {
@@ -60,6 +67,7 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
   const ground = handle ? handle.groundAt : () => KERB_Y;
   let shownCleared = new Set(s.cleared);
   let shownShape = s.carShape;
+  let shownStyle = s.carportStyle;
   const group = new THREE.Group();
   handle?.scene.add(group);
   let movCar: THREE.Group | null = null;
@@ -75,35 +83,36 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
     const car = s.prep.vehicle.car;
     const r = rectangle(s.pl);
     const colour = VCOL[v.colour];
-    const postMat = new THREE.MeshLambertMaterial({ color: 0x3a3a3a });
-    const roofMat = new THREE.MeshLambertMaterial({
-      color: colour,
-      transparent: true,
-      opacity: 0.75,
-    });
-    const P = POST_M;
     const h = CARPORT_HEIGHT_M;
-    // Posts just inside each corner; the roof turned with the carport.
-    for (const q of r) {
-      const dx = s.pl.x - q[0];
-      const dy = s.pl.y - q[1];
-      const dl = Math.hypot(dx, dy) || 1;
-      const post = new THREE.Mesh(
-        new THREE.BoxGeometry(Math.max(P, 0.12), h, Math.max(P, 0.12)),
-        postMat,
+    const rot = -(s.pl.rotation * Math.PI) / 180;
+    // Two-post styles: posts on the long side nearest the house or the plot line.
+    const local = (lx: number): [number, number] => {
+      const c = Math.cos(rot);
+      const sn = Math.sin(rot);
+      // three.js (x, z) = (lx·cos, -lx·sin) after turning by rot about y; plan y = -z.
+      return [s.pl!.x + lx * c, s.pl!.y + lx * sn];
+    };
+    const near = (p: [number, number]) =>
+      Math.min(
+        distanceToBoundary(s.site.plot, p),
+        ...s.site.house.map((x) => distanceToBoundary(x.outline, p)),
       );
-      post.position.copy(
-        v3(q[0] + (dx / dl) * P * 0.7, q[1] + (dy / dl) * P * 0.7, KERB_Y + h / 2),
-      );
-      group.add(post);
-    }
-    const roof = new THREE.Mesh(
-      new THREE.BoxGeometry(s.pl.widthM + 0.2, 0.15, s.pl.lengthM + 0.2),
-      roofMat,
-    );
-    roof.position.copy(v3(s.pl.x, s.pl.y, KERB_Y + h + 0.075));
-    roof.rotation.y = -(s.pl.rotation * Math.PI) / 180;
-    group.add(roof);
+    const side: -1 | 1 = near(local(-s.pl.widthM / 2)) <= near(local(s.pl.widthM / 2)) ? -1 : 1;
+    const model = carportModel(s.carportStyle, s.pl.widthM, s.pl.lengthM, h, side);
+    model.position.copy(v3(s.pl.x, s.pl.y, KERB_Y));
+    model.rotation.y = rot;
+    group.add(model);
+    // The footprint on the ground in the verdict's colour (green, amber, red).
+    const edgeMat = new THREE.MeshBasicMaterial({ color: colour });
+    const rr = r.map((q) => v3(q[0], q[1], KERB_Y + 0.015));
+    rr.forEach((a, i) => {
+      const b = rr[(i + 1) % rr.length]!;
+      const len = a.distanceTo(b);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(len + 0.12, 0.02, 0.12), edgeMat);
+      strip.position.copy(a.clone().add(b).multiplyScalar(0.5));
+      strip.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+      group.add(strip);
+    });
     // Swept path on the ground for the selected bay.
     const B = v.access.bays[s.bay];
     handle?.setCrossing(B?.route?.crossing ?? []);
@@ -141,9 +150,11 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
       s.verdict !== shownVerdict ||
       s.bay !== shownBay ||
       s.params !== shownParams ||
-      s.carShape !== shownShape
+      s.carShape !== shownShape ||
+      s.carportStyle !== shownStyle
     ) {
       shownShape = s.carShape;
+      shownStyle = s.carportStyle;
       build();
       shownVerdict = s.verdict;
       shownBay = s.bay;
