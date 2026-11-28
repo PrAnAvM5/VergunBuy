@@ -170,16 +170,17 @@ export async function mountCarport2D(el: HTMLElement, ctx: PlotContext): Promise
           }
         const a = cr[best[0]]!;
         const b = cr[best[1]]!;
-        const label =
+        // Short on the plan; the full wording is in the tooltip and the check list.
+        const [label, full] =
           v.access.via === "existing"
-            ? "existing exit"
+            ? ["exit", "registered exit"]
             : v.access.via === "kerb"
-              ? "lowered kerb (laser)"
+              ? ["lowered kerb", "lowered kerb found in the laser scan"]
               : v.access.via === "confirmed"
-                ? "kerb confirmed by you"
+                ? ["kerb ✓", "kerb confirmed lowered by you"]
                 : v.access.via === "probable"
-                  ? "unregistered way in"
-                  : "new exit (exit permit)";
+                  ? ["way in?", "unregistered way in: check the kerb"]
+                  : ["new exit", "new exit: needs an exit permit"];
         parts.push(
           line(
             a,
@@ -196,7 +197,7 @@ export async function mountCarport2D(el: HTMLElement, ctx: PlotContext): Promise
         const lx = mx + ((mx - ccx) / dl) * 2.2;
         const ly = my + ((my - ccy) / dl) * 2.2;
         parts.push(
-          `<text x="${X(lx).toFixed(1)}" y="${(Y(ly) + 4).toFixed(1)}" font-size="12" text-anchor="middle" fill="#8a5a00" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${label} · car uses ${fmtM(best[2])} m</text>`,
+          `<text x="${X(lx).toFixed(1)}" y="${(Y(ly) + 4).toFixed(1)}" font-size="12" text-anchor="middle" fill="#8a5a00" stroke="#fff" stroke-width="3" paint-order="stroke" ><title>${full}; the car uses ${fmtM(best[2])} m of the plot line</title>${label} · ${fmtM(best[2])} m</text>`,
         );
       }
     }
