@@ -4,10 +4,12 @@
  * zoning service plan by plan. Each tile holds every plan object that reaches into it, with the
  * part of its outline inside the tile; a lookup joins the parts again.
  *
- * Outlines are outer rings only, as the live answer is used (outerRings ignores holes).
+ * Each object keeps its true shape per part (holes too), so a lookup includes exactly the objects
+ * the service would (it tests the true shape); the outlines it gives are outer rings, as the live
+ * answer is used (outerRings ignores holes).
  */
 import {
-  intersectionArea,
+  regionArea,
   regionOf,
   safeClip,
   type LegalFacts,
@@ -27,8 +29,9 @@ export interface ZoningTileObject {
   t: string | null;
   n: string;
   m: string | null;
-  /** Outer rings of the object clipped to the tile (empty for lines and points). */
-  r: [number, number][][];
+  /** The object's shape clipped to the tile, per part j of the original (empty for lines and
+   *  points): outer ring and holes. */
+  r: { j: number; o: [number, number][]; h?: [number, number][][] }[];
 }
 
 export interface ZoningTile {
@@ -95,24 +98,30 @@ export function zoningFromTiles(
   ];
   const planNames = new Map<string, { id: string; name: string; date: string | null }>();
   for (const t of tiles) for (const p of t.plans) planNames.set(p.id, p);
-  const byObject = new Map<string, { o: ZoningTileObject; parts: Polygon[] }>();
+  const pts = (r: [number, number][]): Polygon => r.map((q) => [q[0], q[1]] as const);
+  const byObject = new Map<string, { o: ZoningTileObject; parts: Map<number, Region> }>();
   for (const t of tiles)
     for (const o of t.objects) {
       const k = `${o.p}|${o.k}|${o.i}`;
-      const e = byObject.get(k) ?? { o, parts: [] };
-      for (const r of o.r) e.parts.push(r.map((q) => [q[0], q[1]] as const));
+      const e = byObject.get(k) ?? { o, parts: new Map<number, Region>() };
+      for (const piece of o.r) {
+        const reg: Region = [{ outer: pts(piece.o), holes: (piece.h ?? []).map(pts) }];
+        const had = e.parts.get(piece.j);
+        e.parts.set(piece.j, had ? safeClip(had, reg, "union") : reg);
+      }
       byObject.set(k, e);
     }
+  const boxShape: Region = regionOf(ring);
   const objects: ZoningObjectFact[] = [];
   const used = new Set<string>();
   for (const { o, parts } of byObject.values()) {
-    let outlines: Polygon[] = parts;
-    if (parts.length > 1) {
-      let u: Region = [];
-      for (const p of parts) u = u.length ? safeClip(u, regionOf(p), "union") : regionOf(p);
-      outlines = u.map((x) => x.outer);
-    }
-    const hits = outlines.length ? outlines.some((p) => intersectionArea(p, ring) > 1e-6) : true;
+    const shapes = [...parts.values()];
+    // The true shape (with holes) decides whether the object is in the answer, as the service's
+    // search does; the outlines handed on are the outer rings, as from the service.
+    const hits = shapes.length
+      ? shapes.some((r) => regionArea(safeClip(r, boxShape, "intersection")) > 1e-6)
+      : true;
+    const outlines: Polygon[] = shapes.flatMap((r) => r.map((x) => x.outer));
     if (!hits) continue;
     used.add(o.p);
     objects.push({

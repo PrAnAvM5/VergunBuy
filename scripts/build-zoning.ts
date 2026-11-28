@@ -204,14 +204,20 @@ for (const [i, t] of tiles.entries()) {
 
 // --- Tiles -------------------------------------------------------------------------------------
 type Geo = { type: string; coordinates: unknown } | null;
-const outer = (g: Geo): Pt[][] =>
-  !g
+/** The parts of a (Multi)Polygon, each as open outer ring and holes. */
+const partsOf = (g: Geo): { o: Pt[]; h: Pt[][] }[] => {
+  const open = (r: Pt[]) => r.slice(0, -1);
+  const polys = !g
     ? []
     : g.type === "Polygon"
-      ? [((g.coordinates as Pt[][])[0] ?? []).slice(0, -1)]
+      ? [g.coordinates as Pt[][]]
       : g.type === "MultiPolygon"
-        ? (g.coordinates as Pt[][][]).map((p) => (p[0] ?? []).slice(0, -1))
+        ? (g.coordinates as Pt[][][])
         : [];
+  return polys
+    .filter((p) => (p[0]?.length ?? 0) >= 4)
+    .map((p) => ({ o: open(p[0]!), h: p.slice(1).map(open) }));
+};
 const allCoords = (v: unknown): Pt[] =>
   Array.isArray(v) && typeof v[0] === "number"
     ? [v as Pt]
@@ -263,7 +269,7 @@ for (const o of answer.objects as unknown as {
     Math.max(...pts.map((p) => p[0])),
     Math.max(...pts.map((p) => p[1])),
   ] as [number, number, number, number];
-  const rings = outer(o.geometry);
+  const parts = partsOf(o.geometry);
   for (const key of tilesForBox(bx, T)) {
     if (!usable.has(key)) continue;
     const [tx, ty] = key.split("_").map(Number) as [number, number];
@@ -273,16 +279,27 @@ for (const o of answer.objects as unknown as {
       [(tx + 1) * T, (ty + 1) * T],
       [tx * T, (ty + 1) * T],
     ]);
-    let r: [number, number][][] = [];
-    if (rings.length) {
-      for (const ring of rings) {
-        if (ring.length < 3) continue;
-        const cut = safeClip(regionOf(ring.map((q) => [q[0], q[1]] as const)), sq, "intersection");
-        for (const part of cut)
-          r.push(part.outer.map((q) => [r2(q[0]), r2(q[1])] as [number, number]));
+    const r: ZoningTileObject["r"] = [];
+    const rr = (ring: readonly (readonly [number, number])[]) =>
+      ring.map((q) => [r2(q[0]), r2(q[1])] as [number, number]);
+    if (parts.length) {
+      for (const [j, part] of parts.entries()) {
+        const shape: Region = [
+          {
+            outer: part.o.map((q) => [q[0], q[1]] as const),
+            holes: part.h.map((h) => h.map((q) => [q[0], q[1]] as const)),
+          },
+        ];
+        for (const piece of safeClip(shape, sq, "intersection")) {
+          if (piece.outer.length < 3) continue;
+          r.push({
+            j,
+            o: rr(piece.outer),
+            ...(piece.holes.length ? { h: piece.holes.map(rr) } : {}),
+          });
+        }
       }
-      r = r.filter((x) => x.length >= 3);
-      if (!r.length) continue; // the bounding box reaches the tile, the outline does not
+      if (!r.length) continue; // the bounding box reaches the tile, the shape does not
     }
     const list = tileObjects.get(key) ?? [];
     list.push({ p: o.planId, i: o.id, k: o.kind, t: o.type, n: o.name, m: o.mainGroup, r });
