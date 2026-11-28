@@ -14,6 +14,7 @@ import { polyToLocal, toLocal, type Point, type Polygon } from "@vergunbuy/engin
 import * as THREE from "three";
 import { isOtherHomeOnParcel } from "./format.ts";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export interface SceneHandle {
   dispose(): void;
@@ -90,7 +91,9 @@ function raisedShape(
   const shape = new THREE.Shape(local.map(([x, yy]) => new THREE.Vector2(x, yy)));
   const geo = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false });
   geo.rotateX(-Math.PI / 2);
-  return new THREE.Mesh(geo, material);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.userData.ground = true;
+  return mesh;
 }
 
 function groundShape(
@@ -168,14 +171,23 @@ export function mountScene(
 ): SceneHandle {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  // Film-like tone mapping and soft sun shadows.
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   el.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#eef1f4");
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8578, 0.9));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-  sun.position.set(-30, 60, 40);
-  scene.add(sun);
+  scene.background = new THREE.Color("#dde6ee");
+  // Reflections for the shiny materials (the car's paint and glass).
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = envMap;
+  scene.environmentIntensity = 0.6;
+  scene.add(new THREE.HemisphereLight(0xf4f7ff, 0x7d7566, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff4e2, 1.6);
+  scene.add(sun, sun.target);
 
   const L = ctx.layout;
   const cx = (L.plot.minX + L.plot.maxX) / 2;
@@ -186,6 +198,21 @@ export function mountScene(
     polyToLocal(ctx.frame, poly).some(
       ([x, y]) => Math.abs(x - cx) < range && Math.abs(y - cy) < range,
     );
+
+  // The sun from the south-west, high; its shadows cover the plot and its surroundings.
+  sun.position.set(cx - 30, 55, -cy + 35);
+  sun.target.position.set(cx, 0, -cy);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -range;
+  sun.shadow.camera.right = range;
+  sun.shadow.camera.top = range;
+  sun.shadow.camera.bottom = -range;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 200;
+  sun.shadow.bias = -0.0015;
+  sun.shadow.normalBias = 0.06;
+  scene.fog = new THREE.Fog("#dde6ee", range * 1.4, range * 3.2);
 
   const base = new THREE.Mesh(
     new THREE.PlaneGeometry(range * 2.4, range * 2.4),
@@ -340,6 +367,8 @@ export function mountScene(
       mx.makeScale(1, hh, 1).setPosition(v3(x, y, KERB_Y + hh / 2));
       mesh.setMatrixAt(i, mx);
     });
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     obsGroup.add(mesh);
   };
   const buildObstacles = (gone: ReadonlySet<string>) => {
@@ -510,6 +539,16 @@ export function mountScene(
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
   const target = new THREE.Vector3(cx, 2, -cy);
   camera.position.set(cx - size * 0.35, size * 0.75 + 8, -L.plot.minY + size * 0.9 + 8);
+  // Shadows: everything standing casts one; the ground only receives.
+  scene.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    const flat =
+      o.geometry instanceof THREE.ShapeGeometry ||
+      o.geometry instanceof THREE.PlaneGeometry ||
+      !!o.userData.ground;
+    o.receiveShadow = true;
+    o.castShadow = !flat;
+  });
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
   controls.enableDamping = true;
@@ -550,6 +589,8 @@ export function mountScene(
       ro.disconnect();
       controls.dispose();
       renderer.dispose();
+      envMap.dispose();
+      pmrem.dispose();
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh) o.geometry.dispose();
       });

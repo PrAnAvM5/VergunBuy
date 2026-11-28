@@ -120,15 +120,14 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
     }
     if (v.access.fit.fits)
       v.access.bays.forEach((b, i) => {
-        const g = makeCar(
-          car,
-          s.carShape,
-          i === s.bay ? (b.route ? 0x3b78c4 : 0xb3261e) : 0xe8e6e1,
-        );
+        const g = makeCar(car, s.carShape, i === s.bay ? null : 0xd5d7da);
         poseCar(g, car, b.parked, ground);
         group.add(g);
         if (i === s.bay) movCar = g;
       });
+    group.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true;
+    });
   };
 
   const render = () => {

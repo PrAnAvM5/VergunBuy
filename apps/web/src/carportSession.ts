@@ -409,19 +409,78 @@ export function play(s: Session, mode: "in" | "out"): void {
     return;
   }
   s.message = { text: mode === "in" ? `Driving in${other}…` : `Leaving${other}…`, bad: false };
-  const start = performance.now();
-  let last = start;
-  let d = 0;
-  const step = (now: number) => {
+  // Timeline: the route split where the car changes between forwards and reverse; on each stretch
+  // the car speeds up gently, cruises at walking-to-cycling pace and slows to a stop, with a short
+  // pause before changing direction.
+  const stretches: { d0: number; d1: number; t0: number; t1: number; v: number; acc: number }[] =
+    [];
+  {
+    let i0 = 0;
+    let t = 0;
+    for (let i = 1; i <= poses.length; i++) {
+      if (i < poses.length && !!poses[i]!.rev === !!poses[i0]!.rev) continue;
+      const d0 = cum[i0]!;
+      const d1 = cum[Math.min(i, poses.length - 1)]!;
+      const L = Math.max(0, d1 - d0);
+      const rev = !!poses[i0]!.rev;
+      const vmax = rev ? 2.2 : 3.8;
+      const acc = 2.2;
+      // Trapezoid, or a triangle when the stretch is too short to reach full speed.
+      const v = Math.min(vmax, Math.sqrt(L * acc));
+      const dur = v > 0 ? L / v + v / acc : 0;
+      stretches.push({ d0, d1, t0: t, t1: t + dur, v, acc });
+      t += dur + 0.35;
+      i0 = i;
+    }
+  }
+  const distAt = (t: number): number => {
+    for (const st of stretches) {
+      if (t > st.t1) continue;
+      if (t < st.t0) return st.d0;
+      const L = st.d1 - st.d0;
+      const ta = st.v / st.acc; // time to reach speed
+      const T = st.t1 - st.t0;
+      const u = t - st.t0;
+      const dd =
+        u < ta
+          ? 0.5 * st.acc * u * u
+          : u > T - ta
+            ? L - 0.5 * st.acc * (T - u) * (T - u)
+            : 0.5 * st.v * ta + st.v * (u - ta);
+      return st.d0 + Math.min(L, Math.max(0, dd));
+    }
+    return total;
+  };
+  // Smoothed pose: position and heading averaged over a short stretch of the route, so the
+  // corners between route samples do not show as kinks.
+  const smooth = (d: number): Pose => {
     const p = at(d);
-    // About 9 m/s forwards and 6 m/s reversing: a typical drive-in takes 3–5 s.
-    d += ((now - last) / 1000) * (p.rev ? 6 : 9);
-    last = now;
-    if (d >= total) {
+    const w = Math.min(0.35, 2 * d, 2 * (total - d));
+    let sx = 0;
+    let sy = 0;
+    let ca = 0;
+    let sa = 0;
+    let n = 0;
+    for (let k = -2; k <= 2; k++) {
+      const q = at(Math.min(total, Math.max(0, d + (k * w) / 2)));
+      if (!!q.rev !== !!p.rev) continue;
+      sx += q.x;
+      sy += q.y;
+      ca += Math.cos(q.a);
+      sa += Math.sin(q.a);
+      n++;
+    }
+    return n ? { ...p, x: sx / n, y: sy / n, a: Math.atan2(sa, ca) } : p;
+  };
+  const end = stretches.length ? stretches[stretches.length - 1]!.t1 : 0;
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = (now - start) / 1000;
+    if (t >= end) {
       finish();
       return;
     }
-    s.moving = at(d);
+    s.moving = smooth(distAt(t));
     notify(s);
     s.anim = requestAnimationFrame(step);
   };
@@ -461,7 +520,6 @@ export function controlsHtml(s: Session): string {
       <label class="small">W <input class="cp-num" type="number" step="0.1" min="${CARPORT_LIMITS.minWidthM}" max="${CARPORT_LIMITS.maxWidthM}" data-dim="widthM" value="${pl ? fmtNum(pl.widthM) : ""}"></label>
       <label class="small">L <input class="cp-num" type="number" step="0.1" min="${CARPORT_LIMITS.minLengthM}" max="${CARPORT_LIMITS.maxLengthM}" data-dim="lengthM" value="${pl ? fmtNum(pl.lengthM) : ""}"> m</label>
       <label class="small">Angle <input class="cp-num" type="number" step="5" min="0" max="355" data-angle value="${pl ? Math.round(pl.rotation) : 0}">°</label>
-      <button data-act="rotate" class="btn small" title="Turn the carport 90°">↻ 90°</button>
       ${
         (s.ctx.obstacles?.obstacles ?? []).some((o) => clearable(s, o.id))
           ? `<button data-act="clear-all" class="btn small" aria-pressed="${s.cleared.size > 0}" title="Remove every scanned object except trees">${s.cleared.size ? "Bring objects back" : "Remove all objects (not trees)"}</button>`
@@ -573,9 +631,6 @@ export function bindControls(root: HTMLElement, s: Session): void {
     .forEach((b) =>
       b.addEventListener("click", () => setFront(s, (b.dataset.front || null) as FrontPick | null)),
     );
-  root.querySelector('[data-act="rotate"]')?.addEventListener("click", () => {
-    if (s.pl) place(s, { ...s.pl, rotation: (s.pl.rotation + 90) % 360 });
-  });
   root.querySelector('[data-act="in"]')?.addEventListener("click", () => play(s, "in"));
   root.querySelector('[data-act="out"]')?.addEventListener("click", () => play(s, "out"));
   root.querySelector('[data-act="car-reset"]')?.addEventListener("click", (e) => {
