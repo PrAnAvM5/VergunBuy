@@ -122,6 +122,7 @@ export function zoningFromTiles(
       ? shapes.some((r) => regionArea(safeClip(r, boxShape, "intersection")) > 1e-6)
       : true;
     const outlines: Polygon[] = shapes.flatMap((r) => r.map((x) => x.outer));
+    const holes: Polygon[][] = shapes.flatMap((r) => r.map((x) => x.holes));
     if (!hits) continue;
     used.add(o.p);
     objects.push({
@@ -132,6 +133,7 @@ export function zoningFromTiles(
       name: o.n,
       mainGroup: o.m,
       outlines,
+      holes,
     });
   }
   return {

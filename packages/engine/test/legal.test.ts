@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  zoneOnPlot,
+  zoningOnPlot,
   assessExclusions,
   type LegalFacts,
   type Polygon,
@@ -152,5 +154,51 @@ describe("rule exclusions from legal facts", () => {
       },
     });
     expect(state(farmyard, "ex-safety-2236").state).toBe("unknown");
+  });
+});
+
+describe("zoning that really lies on the plot", () => {
+  const plot: Polygon = [
+    [0, 0],
+    [20, 0],
+    [20, 30],
+    [0, 30],
+  ];
+  it("ignores a sliver from map misalignment along the plot line", () => {
+    // A neighbour's zone reaching 3 cm over the plot's left side, all along it.
+    const sliver: Polygon = [
+      [-10, 0],
+      [0.03, 0],
+      [0.03, 30],
+      [-10, 30],
+    ];
+    expect(zoningOnPlot({ outlines: [sliver] }, plot)).toEqual([]);
+    expect(zoneOnPlot(sliver, plot)).toBe(false);
+  });
+  it("counts a real part of the plot", () => {
+    const part: Polygon = [
+      [-10, 0],
+      [5, 0],
+      [5, 30],
+      [-10, 30],
+    ];
+    expect(zoneOnPlot(part, plot)).toBe(true);
+  });
+  it("does not count a zone whose hole holds the plot (a road zone around a block)", () => {
+    const road: Polygon = [
+      [-50, -50],
+      [70, -50],
+      [70, 80],
+      [-50, 80],
+    ];
+    const block: Polygon = [
+      [-1, -1],
+      [21, -1],
+      [21, 31],
+      [-1, 31],
+    ];
+    expect(zoningOnPlot({ outlines: [road], holes: [[block]] }, plot)).toEqual([]);
+    // Without the hole it would seem to cover the whole plot.
+    expect(zoningOnPlot({ outlines: [road] }, plot).length).toBe(1);
   });
 });

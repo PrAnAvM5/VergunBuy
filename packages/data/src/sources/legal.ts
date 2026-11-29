@@ -93,6 +93,19 @@ async function zoningFromFile(
   }
 }
 
+/** Holes of each part of a (Multi)Polygon, in the order outerRings gives the parts. */
+function holesOf(g: { type: string; coordinates?: unknown }): Polygon[][] {
+  const ring = (r: number[][]): Polygon =>
+    r.slice(0, -1).map((p) => [Number(p[0]), Number(p[1])] as const);
+  const polys =
+    g.type === "Polygon"
+      ? [g.coordinates as number[][][]]
+      : g.type === "MultiPolygon"
+        ? (g.coordinates as number[][][][])
+        : [];
+  return polys.filter((p) => p[0]).map((p) => p.slice(1).map(ring));
+}
+
 export async function fetchZoning(
   plot: Polygon,
   ctx: StepContext,
@@ -129,6 +142,7 @@ export async function fetchZoning(
       name: o.name,
       mainGroup: o.mainGroup,
       outlines: g.success ? outerRings(g.data) : [],
+      holes: g.success ? holesOf(g.data) : [],
     };
   });
   // An object without any geometry cannot be placed: the answer is then incomplete. (Lines,

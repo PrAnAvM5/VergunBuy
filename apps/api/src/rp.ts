@@ -29,7 +29,7 @@ export interface RpConfig {
   retryBaseMs?: number;
   /** Pages of 50 read per search at most (default 20); the zoning file build reads more. */
   maxPages?: number;
-  /** Searches at the same time (default 3). */
+  /** Searches at the same time (default 6). */
   concurrency?: number;
 }
 
@@ -218,8 +218,8 @@ export function createRp(cfg: RpConfig) {
       const objects: ZoningObject[] = [];
       let complete = plans.complete;
       const errors: unknown[] = plans.complete ? [] : [plans.error];
-      // Plans and object kinds read 3 at a time (pages of one kind in sequence).
-      const limit = pool(cfg.concurrency ?? 3);
+      // Plans and object kinds read 6 at a time (pages of one kind in sequence).
+      const limit = pool(cfg.concurrency ?? 6);
       const results = await Promise.all(
         planList.flatMap((p) =>
           OBJECT_KINDS.map((kind) =>

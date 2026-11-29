@@ -10,10 +10,14 @@
  *  - "unknown": the data needed is missing or incomplete. Never treated as clear.
  */
 import {
+  area,
+  clipRegions,
   contains,
   distanceBetween,
   intersectionArea,
+  regionOf,
   type Point,
+  type Region,
   type Polygon,
 } from "../geometry.ts";
 
@@ -27,6 +31,9 @@ export interface ZoningObjectFact {
   name: string;
   mainGroup: string | null;
   outlines: Polygon[];
+  /** Holes of each outline (same order), where the zone is not: a road zone around a block of
+   *  houses, a ring-shaped safety or radar zone. Absent: no holes known. */
+  holes?: Polygon[][];
 }
 
 export interface MonumentFact {
@@ -125,11 +132,62 @@ const PROTECTED_VIEW = /beschermd (stads|dorps)gezicht|rijksbeschermd/i;
 
 const overlaps = (a: Polygon, b: Polygon) => intersectionArea(a, b) > 0.05;
 
+/**
+ * Whether a zoning area really lies on the plot. The cadastral map and the zoning plans were drawn
+ * separately and differ by centimetres to decimetres along shared lines, which leaves slivers: a
+ * neighbour's zoning seeming to lie a few square metres "on" the plot, in a strip a few cm wide.
+ * A piece counts only if it is at least 0.5 m wide on average (2 × area / perimeter) and 0.25 m².
+ */
+export const ON_PLOT_MIN_WIDTH_M = 0.5;
+
+const perimeter = (r: Polygon) =>
+  r.reduce(
+    (t, q, i) => t + Math.hypot(r[(i + 1) % r.length]![0] - q[0], r[(i + 1) % r.length]![1] - q[1]),
+    0,
+  );
+
+/**
+ * The parts of a zoning object that really lie on the plot: its true shape (holes cut out) within
+ * the plot, without slivers. The cadastral map and the zoning plans were drawn separately and
+ * differ by centimetres to decimetres along shared lines, which leaves a neighbour's zoning
+ * seeming to lie on the plot in a strip a few cm wide. A piece counts only if it is at least
+ * 0.5 m wide on average (2 × area / perimeter) and 0.25 m².
+ */
+export function zoningOnPlot(
+  o: Pick<ZoningObjectFact, "outlines" | "holes">,
+  plot: Polygon,
+): Region {
+  const out: Region = [];
+  o.outlines.forEach((outline, i) => {
+    if (intersectionArea(outline, plot) <= 0.05) return;
+    try {
+      const shape: Region = [{ outer: outline, holes: o.holes?.[i] ?? [] }];
+      for (const part of clipRegions(shape, regionOf(plot), "intersection")) {
+        const a = area(part.outer) - part.holes.reduce((t, h) => t + area(h), 0);
+        const per = perimeter(part.outer) + part.holes.reduce((t, h) => t + perimeter(h), 0);
+        if (a >= 0.25 && per > 0 && (2 * a) / per >= ON_PLOT_MIN_WIDTH_M) out.push(part);
+      }
+    } catch {
+      out.push({ outer: outline, holes: [] }); // geometry the clipper cannot handle: count it
+    }
+  });
+  return out;
+}
+
+/** Whether a zone outline really lies on the plot (see zoningOnPlot). */
+export function zoneOnPlot(zone: Polygon, plot: Polygon, holes: Polygon[] = []): boolean {
+  return zoningOnPlot({ outlines: [zone], holes: [holes] }, plot).length > 0;
+}
+
 /** Evaluates the exclusions of the carport rule set for a plot, from the gathered facts. */
 export function assessExclusions(plot: Polygon, facts: LegalFacts): ExclusionResult[] {
   const out: ExclusionResult[] = [];
   const zoningKnown = facts.zoning.status === "complete";
-  const atPlot = facts.zoning.objects.filter((o) => o.outlines.some((p) => overlaps(p, plot)));
+  // What really lies on the plot, per object: the pieces within it (holes cut out, no slivers).
+  const onPlot = new Map(facts.zoning.objects.map((o) => [o, zoningOnPlot(o, plot)]));
+  const atPlot = facts.zoning.objects.filter((o) => onPlot.get(o)!.length > 0);
+  const zonesOf = (list: ZoningObjectFact[]) =>
+    list.flatMap((o) => onPlot.get(o)!.map((p) => p.outer));
 
   // Monuments (22.28 first/second paragraph, 22.38 a).
   const monumentState = (): ExclusionResult => {
@@ -215,7 +273,7 @@ export function assessExclusions(plot: Polygon, facts: LegalFacts): ExclusionRes
             ruleId: "ex-archaeology-2227",
             state: "depends-on-placement",
             reason: `The zoning plan has archaeology rules here (${[...new Set(zones.map((z) => `"${z.name}" in ${z.planName}`))].join(", ")}). A carport smaller than 50 m² is not affected; a larger one inside this zone is not permit-free.`,
-            zones: zones.flatMap((z) => z.outlines),
+            zones: zonesOf(zones),
           }
         : {
             ruleId: "ex-archaeology-2227",
@@ -238,7 +296,7 @@ export function assessExclusions(plot: Polygon, facts: LegalFacts): ExclusionRes
     // zone has one. A zone without any building block is measured whole (conservative).
     const blocks = facts.zoning.objects.filter((o) => o.kind === "bouwvlakken");
     const sources = facts.zoning.objects
-      .filter((o) => o.kind === "bestemmingsvlakken" && !o.outlines.some((p) => overlaps(p, plot)))
+      .filter((o) => o.kind === "bestemmingsvlakken" && !onPlot.get(o)!.length)
       .flatMap((o) => {
         const src = RISK_SOURCES.find((r) => r.test.test(o.name) || r.test.test(o.mainGroup ?? ""));
         if (!src) return [];
@@ -278,7 +336,7 @@ export function assessExclusions(plot: Polygon, facts: LegalFacts): ExclusionRes
         ruleId: "ex-safety-2236",
         state: "depends-on-placement",
         reason: `Safety zone or pipeline strip on this plot (${[...new Set(zones.map((z) => z.name))].join(", ")}): where it lies, a carport is not allowed by law and the zoning plan decides.`,
-        zones: zones.flatMap((z) => z.outlines),
+        zones: zonesOf(zones),
       });
     else if (sources.length)
       out.push({
