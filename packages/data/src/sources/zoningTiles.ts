@@ -35,7 +35,8 @@ export interface ZoningTileObject {
 }
 
 export interface ZoningTile {
-  plans: { id: string; name: string; date: string | null }[];
+  /** z: the plan has zoning areas (bestemmingsvlakken), which together make up its area. */
+  plans: { id: string; name: string; date: string | null; z?: boolean }[];
   objects: ZoningTileObject[];
 }
 
@@ -114,13 +115,21 @@ export function zoningFromTiles(
   const boxShape: Region = regionOf(ring);
   const objects: ZoningObjectFact[] = [];
   const used = new Set<string>();
+  // The service only answers for plans whose area reaches the box. A plan's area is the sum of
+  // its zoning areas; small plans (one street) repeat municipality-wide designations such as the
+  // airfield zones, which reach everywhere but do not make the plan apply here.
+  const hasZones = new Set<string>();
+  for (const t of tiles) for (const p of t.plans) if (p.z) hasZones.add(p.id);
+  const reaching = (r: Region) => regionArea(safeClip(r, boxShape, "intersection")) > 1e-6;
+  const planHere = new Set<string>();
+  for (const { o, parts } of byObject.values())
+    if (o.k === "bestemmingsvlakken" && [...parts.values()].some(reaching)) planHere.add(o.p);
   for (const { o, parts } of byObject.values()) {
+    if (hasZones.has(o.p) && !planHere.has(o.p)) continue;
     const shapes = [...parts.values()];
     // The true shape (with holes) decides whether the object is in the answer, as the service's
     // search does; the outlines handed on are the outer rings, as from the service.
-    const hits = shapes.length
-      ? shapes.some((r) => regionArea(safeClip(r, boxShape, "intersection")) > 1e-6)
-      : true;
+    const hits = shapes.length ? shapes.some(reaching) : true;
     const outlines: Polygon[] = shapes.flatMap((r) => r.map((x) => x.outer));
     const holes: Polygon[][] = shapes.flatMap((r) => r.map((x) => x.holes));
     if (!hits) continue;

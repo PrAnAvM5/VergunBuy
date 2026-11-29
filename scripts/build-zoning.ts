@@ -306,11 +306,17 @@ for (const o of answer.objects as unknown as {
     tileObjects.set(key, list);
   }
 }
+const plansWithZones = new Set(
+  (answer.objects as unknown as { planId: string; kind: string }[])
+    .filter((o) => o.kind === "bestemmingsvlakken")
+    .map((o) => o.planId),
+);
 const tileFiles = new Map<string, ZoningTile>();
 for (const [key, objects] of tileObjects) {
-  const plans = [...new Set(objects.map((o) => o.p))].map(
-    (id) => planById.get(id) ?? { id, name: id, date: null },
-  );
+  const plans = [...new Set(objects.map((o) => o.p))].map((id) => ({
+    ...(planById.get(id) ?? { id, name: id, date: null }),
+    ...(plansWithZones.has(id) ? { z: true } : {}),
+  }));
   tileFiles.set(key, { plans, objects });
 }
 const sizes = [...tileFiles.values()].map((t) => JSON.stringify(t).length).sort((a, b) => a - b);
@@ -330,6 +336,7 @@ summary(
   const dir = "apps/web/public/validation";
   let n = 0;
   let same = 0;
+  let planDiffs = 0;
   const diffs: string[] = [];
   for (const run of readdirSync(dir).filter((d) => !d.endsWith(".json")))
     for (const f of readdirSync(`${dir}/${run}`).filter((x) => x.endsWith(".json.gz.bin"))) {
@@ -381,6 +388,12 @@ summary(
         n++;
         const a = live.map((e) => `${e.ruleId}=${e.state}`).join(" ");
         const b = fromFile.map((e) => `${e.ruleId}=${e.state}`).join(" ");
+        const plansOf = (zz: typeof z) =>
+          zz.plans
+            .map((p) => p.id)
+            .sort()
+            .join(",");
+        if (plansOf(z) !== plansOf(ctx.legal.zoning)) planDiffs++;
         if (a === b && atPlot(z) === atPlot(ctx.legal.zoning)) same++;
         else
           diffs.push(
@@ -393,6 +406,7 @@ summary(
   summary("");
   summary(`## Check against the recorded answers`);
   summary(`- ${same} of ${n} homes: the same exclusions and the same plan objects on the plot`);
+  summary(`- ${n - planDiffs} of ${n} homes: the same list of binding plans`);
   for (const d of diffs.slice(0, 15)) summary(`  - ${d}`);
 }
 
