@@ -1,0 +1,43 @@
+name: Demo search (manual)
+
+# Draws random homes, runs the live pipeline and the carport planner in four variants, and commits a
+# ranked report to reports/demo-search-s<seed>/ (to pick homes for the live demo).
+on:
+  workflow_dispatch:
+    inputs:
+      per_village:
+        description: Homes per village
+        default: "40"
+      seed:
+        description: Random seed
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Zoning tiles (same as the site)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apps/web/public/zoning/woensdrecht
+          gh release download zoning-woensdrecht -p zoning-woensdrecht.tar.gz -D /tmp && tar -xzf /tmp/zoning-woensdrecht.tar.gz -C apps/web/public/zoning/woensdrecht || true
+      - run: pnpm exec tsx scripts/demo-search.ts "${{ inputs.per_village }}" "${{ inputs.seed }}"
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git commit -m "Demo search ${{ inputs.seed }}" || echo "nothing to commit"
+          git pull --rebase && git push
