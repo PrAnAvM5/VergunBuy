@@ -1,0 +1,31 @@
+{
+  "address": "Het Hoefke 42, 4641EG Ossendrecht",
+  "query": {
+    "postcode": "4641EG",
+    "number": 42
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Het Hoefke 42, 4641EG Ossendrecht",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Ossendrecht D 5203, 435 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 32 nearby; ignored 11 demolished or invalid",
+    "ok 3dbag-heights: Heights for 31 buildings, height scan of 2024",
+    "ok bgt-trees: 3 registered trees, 2 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 13 current public areas; ignored 24 historical records",
+    "ok classify-edges: 13 edge runs",
+    "ok nwb: 8 road segments, 6 of Het Hoefke (1 with house number 42)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 5 tall (67.3 m²), 4 medium (6.8 m²), 2 overhanging from next door (2.3 m²) in 348 m² of garden",
+    "ok plot-line: street side: 0 m exit, 9.5 m open, 9 m hedge, 0 m fence or wall, 0.5 m unknown; echoes AHN5, 23947 points, infrared photo loaded",
+    "ok street-objects: 3 lamp post",
+    "ok zoning-plans: 7 binding plan(s); on the plot: Wonen - 3, bouwvlak, luchtvaartverkeerzone - 1, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 16 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2014-09-24"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT",
+    "NO_EXIT_FOUND"
+  ]
+}

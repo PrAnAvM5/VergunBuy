@@ -1,0 +1,33 @@
+{
+  "address": "Oostlaan 101, 4631GN Hoogerheide",
+  "query": {
+    "postcode": "4631GN",
+    "number": 101
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Oostlaan 101, 4631GN Hoogerheide",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Woensdrecht C 2381, 235 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 25 nearby; ignored 1 demolished or invalid",
+    "degraded 3dbag-heights: Heights for 26 buildings, height scan of 2024 (1 building(s) on the plot have no height)",
+    "ok bgt-trees: 6 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 26 current public areas; ignored 32 historical records",
+    "ok classify-edges: 11 edge runs",
+    "ok nwb: 7 road segments, 3 of Oostlaan (1 with house number 101)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 1 tall (3.8 m²), 5 medium (8.3 m²), 0 overhanging from next door (0 m²) in 127.8 m² of garden",
+    "ok plot-line: street side: 0 m exit, 15.5 m open, 2.5 m hedge, 1.5 m fence or wall, 0.5 m unknown; echoes AHN5, 9808 points, infrared photo loaded",
+    "ok street-objects: 4 lamp post",
+    "ok zoning-plans: 7 binding plan(s); on the plot: Wonen - 3, bouwvlak, luchtvaartverkeerzone - 2, vrijwaringszone - radar 1",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2017-09-15"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT",
+    "HEIGHTS_PARTIAL",
+    "POSSIBLE_ACHTERPAD",
+    "PAVEMENT_CROSSING"
+  ]
+}

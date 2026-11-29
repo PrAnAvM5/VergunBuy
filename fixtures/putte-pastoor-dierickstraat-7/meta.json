@@ -1,0 +1,31 @@
+{
+  "address": "Pastoor Dierickstraat 7, 4645EK Putte",
+  "query": {
+    "postcode": "4645EK",
+    "number": 7
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Pastoor Dierickstraat 7, 4645EK Putte",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Putte B 4052, 217 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 44 nearby; ignored 2 demolished or invalid",
+    "ok 3dbag-heights: Heights for 46 buildings, height scan of 2024",
+    "ok bgt-trees: 0 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 13 current public areas; ignored 14 historical records",
+    "ok classify-edges: 10 edge runs",
+    "ok nwb: 10 road segments, 3 of Pastoor Dierickstraat (1 with house number 7)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 3 medium (2.5 m²), 0 overhanging from next door (0 m²) in 130 m² of garden",
+    "ok plot-line: street side: 0 m exit, 27 m open, 6 m hedge, 0.5 m fence or wall, 2.5 m unknown; echoes AHN5, 15456 points, infrared photo loaded",
+    "ok street-objects: 4 lamp post",
+    "ok zoning-plans: 10 binding plan(s); on the plot: Wonen - 3, bouwvlak, vrijwaringszone - radar, maximale goot- en bouwhoogte (m)",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 3 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2022-09-07"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT",
+    "POSSIBLE_EXIT"
+  ]
+}

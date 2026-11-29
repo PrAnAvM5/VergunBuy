@@ -1,0 +1,32 @@
+{
+  "address": "Moriaansdreef 128, 4645GL Putte",
+  "query": {
+    "postcode": "4645GL",
+    "number": 128
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Moriaansdreef 128, 4645GL Putte",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Putte B 2660, 184 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 34 nearby; ignored 3 demolished or invalid",
+    "ok 3dbag-heights: Heights for 36 buildings, height scan of 2024",
+    "ok bgt-trees: 13 registered trees, 5 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 29 current public areas; ignored 47 historical records",
+    "ok classify-edges: 10 edge runs",
+    "ok nwb: 11 road segments, 8 of Moriaansdreef (1 with house number 128)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 2 medium (2.5 m²), 2 overhanging from next door (12.5 m²) in 82.5 m² of garden",
+    "ok plot-line: street side: 0 m exit, 6 m open, 7 m hedge, 0 m fence or wall, 0 m unknown; echoes AHN5, 28606 points, infrared photo loaded",
+    "ok street-objects: 8 lamp post",
+    "ok zoning-plans: 9 binding plan(s); on the plot: Wonen - 3, bouwvlak, vrijwaringszone - radar",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 1 publication(s) for this home: 2018 applied; source reaches back to 2018-05-02"
+  ],
+  "flags": [
+    "BUILDING_ON_BOUNDARY",
+    "OUTBUILDINGS_ON_PLOT",
+    "PAVEMENT_CROSSING"
+  ]
+}

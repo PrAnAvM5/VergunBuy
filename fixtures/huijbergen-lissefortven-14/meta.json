@@ -1,0 +1,33 @@
+{
+  "address": "Lissefortven 14, 4635DA Huijbergen",
+  "query": {
+    "postcode": "4635DA",
+    "number": 14
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Lissefortven 14, 4635DA Huijbergen",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Huijbergen C 2311, 275 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 45 nearby; ignored 1 demolished or invalid",
+    "ok 3dbag-heights: Heights for 47 buildings, height scan of 2024",
+    "ok bgt-trees: 16 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 33 current public areas; ignored 58 historical records",
+    "ok classify-edges: 21 edge runs",
+    "ok nwb: 11 road segments, 2 of Lissefortven (1 with house number 14)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 5 medium (4.8 m²), 0 overhanging from next door (0 m²) in 118.5 m² of garden",
+    "ok plot-line: street side: 0 m exit, 13.5 m open, 12.5 m hedge, 0 m fence or wall, 11.5 m unknown; echoes AHN5, 24342 points, infrared photo loaded",
+    "ok street-objects: 5 lamp post",
+    "ok zoning-plans: 10 binding plan(s); on the plot: Waarde - Archeologie, Wonen - 3, bouwvlak, luchtvaartverkeerzone - 2, vrijwaringszone - molenbiotoop, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 1 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2017-07-20"
+  ],
+  "flags": [
+    "PLOT_AREA_MISMATCH",
+    "OUTBUILDINGS_ON_PLOT",
+    "POSSIBLE_ACHTERPAD",
+    "PAVEMENT_CROSSING"
+  ]
+}
