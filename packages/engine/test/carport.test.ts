@@ -478,6 +478,20 @@ describe("the street side of the plot (fences, hedges, exits)", () => {
     expect(v.access.via).toBe("through-barrier");
   });
 
+  it("reaches the road across the pavement where the registered exit's paving stops short", () => {
+    // Exit paving from the plot to y = -4, pavement -4 to -6, road from -6 (real case: Rijzendeweg 26).
+    const v = evaluate(
+      prepare(
+        site({
+          road: { drivable: [box(-10, -4, -6.5, 0), box(-40, -12, 40, -6)], objects: [] },
+        }),
+      ),
+      spot,
+    );
+    expect(v.access.via).toBe("existing");
+    expect(outcome(v, "car-route")).toBe("pass");
+  });
+
   it("a new exit keeps 1.5 m from a street-tree trunk", () => {
     // No registered exit; the whole street side is open, a street tree stands 1 m out at x = 0.
     const open = site({

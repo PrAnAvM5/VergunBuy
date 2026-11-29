@@ -265,13 +265,19 @@ export function buildWorld(input: WorldInput): World {
       depth = 0;
       for (const t of [0.15, 0.5, 0.85]) {
         const p: Point = [g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t];
-        let d = 0;
-        while (
-          d <= APRON_MAX_M &&
-          !drivable.some((r) => contains(r, [p[0] - n[0] * d, p[1] - n[1] * d]))
-        )
-          d += 0.25;
-        depth = Math.max(depth, d > APRON_MAX_M ? CORRIDOR_M : d + 0.75);
+        const on = (d: number) =>
+          drivable.some((r) => contains(r, [p[0] - n[0] * d, p[1] - n[1] * d]));
+        // Where the outermost stretch of drivable surface starts within reach: a registered
+        // exit often stops at the pavement, with the road a couple of metres further on, so the
+        // crossing must reach past the exit's paving to the road itself.
+        let start = -1;
+        let prev = false;
+        for (let d = 0; d <= APRON_MAX_M; d += 0.25) {
+          const now = on(d);
+          if (now && !prev) start = d;
+          prev = now;
+        }
+        depth = Math.max(depth, start < 0 ? CORRIDOR_M : start + 0.75);
       }
     }
     apron.push(depth);

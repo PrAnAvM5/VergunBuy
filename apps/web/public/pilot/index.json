@@ -79,6 +79,16 @@
    "dirty": true,
    "label": "Back-yard check: a carport flush against the plot line is not failed by cm",
    "homes": 60
+  },
+  {
+   "id": "202611290216-fa1d194",
+   "at": "2026-11-29T02:16:21.750Z",
+   "commitAt": "2026-11-29T02:06:23+00:00",
+   "sha": "fa1d194",
+   "subject": "Record addresses: 4634TX:26",
+   "dirty": true,
+   "label": "Crossing reaches the road past short exit paving; zoning holes and slivers",
+   "homes": 60
   }
  ]
 }

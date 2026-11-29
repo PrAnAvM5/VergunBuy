@@ -885,7 +885,7 @@ export function evaluate(
   add({
     id: "no-tree",
     group: "feasible",
-    label: "No tree in the way",
+    label: "No trees or tall plants in the way",
     outcome: !site.obstacles
       ? "unknown"
       : treeCells.length
@@ -896,7 +896,7 @@ export function evaluate(
     detail: !site.obstacles
       ? "The height scan could not be loaded, so trees on the spot are not known."
       : treeCells.length
-        ? `${fmt(treeCells.length * cellM2)} m² of tree crown (2.5 m or higher, up to ${fmt(Math.max(...treeCells.map((c) => c.heightM)))} m)${scanNote} is where the carport would stand. It would have to be felled${treeCells.some((c) => c.kind === "overhang") ? " or cut back (a neighbour's tree)" : ""}; such spots are not offered.`
+        ? `${fmt(treeCells.length * cellM2)} m² of trees or tall plants (2.5 m or higher, up to ${fmt(Math.max(...treeCells.map((c) => c.heightM)))} m, counted as trees)${scanNote} is where the carport would stand. They would have to be felled${treeCells.some((c) => c.kind === "overhang") ? " or cut back (a neighbour's tree)" : ""}; such spots are not offered.`
         : lowCells.length
           ? [
               shrubCells.length
@@ -986,7 +986,7 @@ export function evaluate(
                       ? `A car can drive in from the street, but no exit is registered here, so a new exit needs an exit permit (uitwegvergunning) unless an older one already exists: ${site.access.note}`
                       : access.via === "through-barrier"
                         ? "A car can only get in through a hedge, fence or wall on the street side."
-                        : `A car cannot get there: ${blockers.some((b) => b.blocker === "car") ? "the other bay's car is in the way" : blockers.some((b) => b.blocker === "post") ? "a carport post is in the way" : `the house, buildings or trees leave no path with ${fmt(car.clr)} m clearance and a ${fmt(car.rt)} m turning radius`}.`,
+                        : `A car cannot get there: ${blockers.some((b) => b.blocker === "car") ? "the other bay's car is in the way" : blockers.some((b) => b.blocker === "post") ? "a carport post is in the way" : `the house, buildings, trees or tall plants (2.5 m or higher) leave no path with ${fmt(car.clr)} m clearance and a ${fmt(car.rt)} m turning radius`}.`,
       ...conditions,
     ].join(" "),
   });
