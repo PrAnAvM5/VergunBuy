@@ -22,6 +22,11 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* One type scale for the whole app: every text uses one of these. */
+  --fs-xs: 13px; /* badges, code, footnotes */
+  --fs-sm: 14px; /* secondary text, labels, legends */
+  --fs-md: 15px; /* body, buttons, inputs, menus, nav */
+  --fs-lg: 17px; /* card titles */
 }
 * {
   box-sizing: border-box;
@@ -30,7 +35,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 15px/1.6 var(--sans);
+  font: var(--fs-md)/1.6 var(--sans);
 }
 a {
   color: var(--accent);
@@ -52,20 +57,25 @@ h2 {
   margin: 0 0 10px;
 }
 h3 {
-  font-size: 16px;
+  font-size: var(--fs-md);
   margin: 0 0 6px;
   font-family: var(--sans);
 }
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 14px 28px;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
   position: sticky;
   top: 0;
   z-index: 5;
+}
+.topbar-inner {
+  max-width: 1184px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 .brand {
   display: flex;
@@ -93,7 +103,7 @@ nav {
 nav a {
   color: var(--ink-2);
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--fs-md);
   padding: 4px 0;
   border-bottom: 2px solid transparent;
 }
@@ -111,7 +121,7 @@ main {
   margin: 0 auto;
   padding: 18px 28px 40px;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -127,16 +137,16 @@ main {
   color: var(--ink-2);
 }
 .small {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .mono {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 button,
 .btn {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-md);
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--card);
@@ -162,7 +172,7 @@ button:hover,
 }
 input[type="text"] {
   font: inherit;
-  font-size: 16px;
+  font-size: var(--fs-md);
   padding: 11px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -176,13 +186,13 @@ input[type="text"]:focus {
 }
 .field-error {
   color: var(--bad);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   min-height: 20px;
   margin-top: 6px;
 }
 .pill {
   display: inline-block;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -215,7 +225,7 @@ input[type="text"]:focus {
   margin-top: 12px;
 }
 .hero p.lead {
-  font-size: 18px;
+  font-size: var(--fs-lg);
   color: var(--ink-2);
   margin: 0 0 26px;
   max-width: 520px;
@@ -227,7 +237,7 @@ input[type="text"]:focus {
   max-width: 560px;
 }
 .search label {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
   display: block;
   margin-bottom: 4px;
@@ -256,13 +266,13 @@ input[type="text"]:focus {
   display: grid;
   place-items: center;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 .note {
   border-left: 3px solid var(--accent);
   padding: 4px 0 4px 14px;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--fs-md);
   margin-top: 26px;
   max-width: 560px;
 }
@@ -304,7 +314,7 @@ input[type="text"]:focus {
   flex-wrap: wrap;
   padding: 10px 14px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
   align-items: center;
 }
@@ -320,7 +330,7 @@ input[type="text"]:focus {
   gap: 10px 16px;
   padding: 10px 14px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 .legend i {
@@ -339,7 +349,7 @@ input[type="text"]:focus {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 14px;
-  font-size: 14px;
+  font-size: var(--fs-md);
   margin: 0;
 }
 .facts dt {
@@ -352,7 +362,7 @@ input[type="text"]:focus {
   display: grid;
   grid-template-columns: 18px 1fr;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   padding: 8px 0;
   border-top: 1px solid var(--line);
 }
@@ -368,10 +378,10 @@ input[type="text"]:focus {
 }
 .inspector-empty {
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 .cert {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: lowercase;
 }
 .raw {
@@ -450,7 +460,7 @@ input[type="text"]:focus {
 .calls {
   margin-top: 6px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
 }
 .grid2 {
@@ -462,7 +472,7 @@ input[type="text"]:focus {
 table.src {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 table.src td,
 table.src th {
@@ -521,7 +531,7 @@ table.src th {
 }
 select {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   padding: 4px 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -541,7 +551,7 @@ select {
   margin-top: 8px;
 }
 .chip {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   padding: 4px 10px;
   border-radius: 999px;
 }
@@ -577,7 +587,7 @@ select {
   position: absolute;
   left: 12px;
   bottom: 10px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--ink-2);
   background: rgba(255, 255, 255, 0.8);
   padding: 3px 8px;
@@ -590,7 +600,7 @@ select {
   align-items: flex-start;
   padding: 8px 0;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 .qrow:first-of-type {
   border-top: 0;
@@ -673,7 +683,7 @@ select {
 }
 .look h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-md);
 }
 .look .btn {
   margin-top: auto;
@@ -690,7 +700,7 @@ select {
 }
 .cp-tools .btn.small {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .cp-stage svg {
   width: 100%;
@@ -715,7 +725,7 @@ select {
   background: #fff;
 }
 .cp-headline b {
-  font-size: 17px;
+  font-size: var(--fs-lg);
 }
 .cp-warn {
   margin-top: 4px;
@@ -723,7 +733,7 @@ select {
 }
 .cp-group h4 {
   margin: 12px 0 4px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   text-transform: none;
   color: #555;
 }
@@ -760,7 +770,7 @@ select {
 
 /* Carport 2D / 3D planner */
 .cp-lbl {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--ink-2);
   min-width: 74px;
@@ -776,7 +786,7 @@ select {
   gap: 6px;
   padding: 5px 10px;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
@@ -789,7 +799,7 @@ select {
   flex: none;
 }
 .cp-car {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .cp-car summary {
   cursor: pointer;
@@ -805,7 +815,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .cp-car-grid input {
   width: 90px;
@@ -881,7 +891,7 @@ select {
   gap: 4px 6px;
 }
 .cp-needs li {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   padding: 2px 8px;
   border-radius: 999px;
   background: #fbefd9;
@@ -897,13 +907,13 @@ details.cp-group {
 }
 details.cp-group > summary {
   cursor: pointer;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: #444;
 }
 .cp-t {
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   margin-left: 6px;
 }
 .cp-t.pass {
@@ -944,7 +954,7 @@ details.card[open] > summary::after {
 }
 details.card > summary .sumnote {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--muted, #777);
   font-weight: 400;
 }
@@ -999,7 +1009,7 @@ details.card > summary .sumnote {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fs-md);
 }
 .progress-steps li {
   display: flex;
@@ -1027,11 +1037,11 @@ details.card > summary .sumnote {
 
 /* System view: step timing */
 .timeline {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .tl-row {
   display: grid;
-  grid-template-columns: 11rem 1fr 3rem;
+  grid-template-columns: 15rem 1fr 3rem;
   gap: 8px;
   align-items: center;
   margin: 2px 0;
@@ -1064,4 +1074,18 @@ details.card > summary .sumnote {
 .tl-ms {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.status-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 10px 0 4px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.status-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

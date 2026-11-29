@@ -508,7 +508,7 @@ export async function buildPlotContext(
   // 1. Address object → the BAG building(s) it is in. Critical.
   const housePandUuids = await tracer.step(
     "bag-address",
-    "Find the building for this address (BAG)",
+    "Building of the address (BAG)",
     async (ctx) => {
       const { features } = await ogcItems(OGC.bag, "verblijfsobject", near, ctx, fetchFn);
       const vbo = features.find((f) => f.properties.identificatie === address.bagVerblijfsobjectId);
@@ -527,7 +527,7 @@ export async function buildPlotContext(
   // 2. Plot outline: the valid parcel containing the address point. Critical.
   const { plot, parcels } = await tracer.step(
     "brk-plot",
-    "Find the plot (BRK cadastral map)",
+    "Plot outline (BRK cadastral map)",
     async (ctx) => {
       const res = await ogcItems(
         OGC.brk,
@@ -650,7 +650,7 @@ export async function buildPlotContext(
   const rearPathCandidates = new Set<string>();
   const openGround: { id: string; outline: Polygon; label: string; kind: string }[] = [];
   try {
-    await tracer.step("bag-buildings", "Buildings on and around the plot (BAG)", async (ctx) => {
+    await tracer.step("bag-buildings", "Buildings nearby (BAG)", async (ctx) => {
       const res = await ogcItems(OGC.bag, "pand", work, ctx, fetchFn);
       if (!res.complete) truncated("buildings", "building");
       const current = res.features.filter((f) => IN_USE.has(str(f.properties.status) ?? ""));
@@ -851,7 +851,7 @@ export async function buildPlotContext(
   try {
     await tracer.step(
       "bgt-trees",
-      "Registered trees, hedges and other vegetation (BGT)",
+      "Registered vegetation (BGT)",
       async (ctx) => {
         const [points, areas] = await Promise.all([
           ogcItems(OGC.bgt, "vegetatieobject_punt", work, ctx, fetchFn),
@@ -905,7 +905,7 @@ export async function buildPlotContext(
   try {
     publicAreas = await tracer.step(
       "bgt-public",
-      "Streets, paths, green and water (BGT)",
+      "Streets and public space (BGT)",
       async (ctx) => {
         const [roads, green, water] = await Promise.all([
           ogcItems(OGC.bgt, "wegdeel", work, ctx, fetchFn),
@@ -1066,7 +1066,7 @@ export async function buildPlotContext(
 
   // 5. Classify plot edges (engine).
   const mainHouse = [...house].sort((a, b) => area(b.outline) - area(a.outline))[0];
-  const edges = await tracer.step("classify-edges", "Classify every plot edge", (ctx) => {
+  const edges = await tracer.step("classify-edges", "Plot edges", (ctx) => {
     const runs = classifyEdges({
       plot: plot.outline,
       house: mainHouse?.outline ?? [],
@@ -1239,7 +1239,7 @@ export async function buildPlotContext(
   try {
     roadPoints = await tracer.step(
       "nwb",
-      "The own street in the national road register (NWB)",
+      "Own street (NWB road register)",
       async (ctx) => {
         const res = await ogcItems(
           OGC.nwb,
@@ -1398,7 +1398,7 @@ export async function buildPlotContext(
   try {
     await tracer.step(
       "bgt-structures",
-      "Canopies, pools and other structures (BGT)",
+      "Other structures (BGT)",
       async (ctx) => {
         const res = await ogcItems(OGC.bgt, "overigbouwwerk", work, ctx, fetchFn);
         if (!res.complete) truncated("obstacles", "structure");
@@ -1442,7 +1442,7 @@ export async function buildPlotContext(
   if (noCheck) {
     await tracer.step(
       "ahn-obstacles",
-      "Trees and other obstacles in the garden (laser height scan)",
+      "Garden obstacles (AHN laser heights)",
       (ctx) => {
         ctx.summarize(
           `not analysed: a ${Math.round(plot.areaM2 / 10000)} ha plot shared with other homes gets no carport check`,
@@ -1460,7 +1460,7 @@ export async function buildPlotContext(
     try {
       obstacles = await tracer.step(
         "ahn-obstacles",
-        "Trees and other obstacles in the garden (laser height scan)",
+        "Garden obstacles (AHN laser heights)",
         async (ctx) => {
           const xs = plot.outline.map((p) => p[0]);
           const ys = plot.outline.map((p) => p[1]);
@@ -1511,7 +1511,7 @@ export async function buildPlotContext(
     try {
       boundary = await tracer.step(
         "plot-line",
-        "What stands on the plot line, and plants vs solid objects (laser echoes, infrared photo)",
+        "Plot line materials (laser echoes, infrared photo)",
         async (ctx) => {
           const xs = plot.outline.map((p) => p[0]);
           const ys = plot.outline.map((p) => p[1]);
@@ -1618,7 +1618,7 @@ export async function buildPlotContext(
   try {
     streetObjects = await tracer.step(
       "street-objects",
-      "Lamp posts, poles and cabinets in the street (BGT)",
+      "Street furniture (BGT)",
       async (ctx) => {
         const objs = await fetchStreetObjects(work, ctx, fetchFn).catch(() => null);
         if (!objs) {
@@ -1657,7 +1657,7 @@ export async function buildPlotContext(
     try {
       zoning = await tracer.step(
         "zoning-plans",
-        "Old zoning plans at and around the plot (Ruimtelijke Plannen)",
+        "Zoning plans (Ruimtelijke Plannen)",
         async (ctx) => {
           const z = await fetchZoning(plot.outline, ctx, fetchFn);
           const at = z.objects.filter((o) => zoningOnPlot(o, plot.outline).length > 0);
@@ -1679,7 +1679,7 @@ export async function buildPlotContext(
     try {
       const h = await tracer.step(
         "heritage",
-        "Monuments and protected views (RCE register, municipal register)",
+        "Monuments and views (RCE, municipal register)",
         async (ctx) => {
           const neighbourParcels = parcels.flatMap((f) => outerRings(f.geometry));
           const national = await fetchHeritage(plot.outline, neighbourParcels, ctx, fetchFn);
@@ -1711,7 +1711,7 @@ export async function buildPlotContext(
     try {
       businessUnits = await tracer.step(
         "business-units",
-        "Shops and businesses within 50 m (BAG)",
+        "Businesses within 50 m (BAG)",
         async (ctx) => {
           const xs = plot.outline.map((p) => p[0]);
           const ys = plot.outline.map((p) => p[1]);
@@ -1768,7 +1768,7 @@ export async function buildPlotContext(
   try {
     permits = await tracer.step(
       "permit-history",
-      "Permit history (official publications of the municipality)",
+      "Permit history (municipal publications)",
       async (ctx) => {
         const h = await fetchPermitHistory(address, plot.outline, ctx, fetchFn);
         ctx.summarize(

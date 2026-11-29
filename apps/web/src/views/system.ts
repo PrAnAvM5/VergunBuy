@@ -39,6 +39,11 @@ export function renderSystem(root: HTMLElement): void {
       <div class="card">
         <h2>Pipeline</h2>
         <p class="small muted">${run.trace.length} steps, ${calls} calls to public data services, ${run.totalMs} ms in total.</p>
+        <div class="status-key">
+          <span><span class="pill ok">OK</span> the step worked</span>
+          <span><span class="pill warn">Finished with gaps</span> some data was missing: later checks treat that part as unknown</span>
+          <span><span class="pill bad">Failed</span> only its own part is lost; a missing address or plot stops the run</span>
+        </div>
         ${run.mode === "demo" ? `<p class="small" style="background:var(--warn-soft);color:var(--warn);padding:8px 12px;border-radius:8px">Recorded example: these calls were replayed from real responses recorded on 24-11-2026, through the same code. No live requests were made.</p>` : ""}
         ${timeline(run)}
         <div class="pipeline">
@@ -72,16 +77,7 @@ export function renderSystem(root: HTMLElement): void {
         ${run.context ? `<div class="card">${qualityCard(run.context.quality)}</div>` : ""}
         <div class="card">
           <h2>Data sources used</h2>
-          ${
-            run.context?.sources.length
-              ? `<table class="src"><tr><th>Source</th><th>Objects</th><th>Licence</th></tr>${run.context.sources
-                  .map(
-                    (s) =>
-                      `<tr><td>${esc(s.name)}</td><td>${s.objects}</td><td>${esc(s.licence)}</td></tr>`,
-                  )
-                  .join("")}</table>`
-              : `<p class="small muted">No sources were reached.</p>`
-          }
+          ${sourcesTable(run)}
         </div>
         <div class="card">
           <h2>Flags raised</h2>
@@ -90,16 +86,13 @@ export function renderSystem(root: HTMLElement): void {
               ? run.context.flags
                   .map(
                     (f) =>
-                      `<div class="flag"><span class="dot"></span><span><span class="mono">${esc(f.code)}</span><br/>${esc(f.detail)}</span></div>`,
+                      `<div class="flag"><span class="dot"></span><span><strong title="${esc(f.code)}">${esc(flagName(f.code))}</strong><br/><span class="muted">${esc(f.detail)}</span></span></div>`,
                   )
                   .join("")
               : `<p class="small muted" style="margin:0">None.</p>`
           }
         </div>
-        <div class="card">
-          <h2>How to read this</h2>
-          <p class="small muted" style="margin:0">Green: the step worked. Amber: it finished, but some data was missing, so later checks treat that part as unknown. Red: the step failed. If the address or plot cannot be found the run stops; any other failure only affects its own part.</p>
-        </div>
+</div>
       </div>
     </div>`;
 }
@@ -117,5 +110,102 @@ function timeline(run: RunResult): string {
           `<div class="tl-row"><span class="tl-lab">${esc(s.label.replace(/ \(.*\)$/, ""))}</span><span class="tl-track"><span class="tl-bar ${esc(s.status)}" style="left:${pct(s.startMs!)}%;width:${Math.max(0.6, Number(pct(s.endMs! - s.startMs!)))}%" title="${(s.startMs! / 1000).toFixed(2)}–${(s.endMs! / 1000).toFixed(2)} s"></span></span><span class="tl-ms">${(s.endMs! / 1000).toFixed(1)} s</span></div>`,
       )
       .join("")}</div>
-    <p class="small muted">Bars: from when a step started to when it had its answer. Requests that only need the plot start together as soon as it is found, so bars overlap; the number is when the step was done.</p>`;
+    <p class="small muted">Each bar runs from when a step started to when it had its answer. Requests that only need the plot all start as soon as the plot is found, so bars overlap; the time on the right is when the step was done.</p>`;
+}
+
+/** "OUTBUILDINGS_ON_PLOT" → "Outbuildings on plot". */
+function flagName(code: string): string {
+  const w = code.toLowerCase().split("_").join(" ");
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
+
+/** Every source this run actually called, recognised from the calls in the trace. */
+const SOURCES: { match: RegExp; name: string; use: string; licence: string }[] = [
+  { match: /locatieserver/, name: "PDOK Locatieserver", use: "Address search", licence: "CC0" },
+  {
+    match: /brk-kadastrale-kaart/,
+    name: "BRK cadastral map",
+    use: "Plot outline",
+    licence: "CC BY 4.0",
+  },
+  { match: /\/bag\//, name: "BAG", use: "Buildings, addresses, use, build year", licence: "CC0" },
+  { match: /3dbag/, name: "3D BAG", use: "Building heights and roofs", licence: "CC BY 4.0" },
+  {
+    match: /\/bgt\//,
+    name: "BGT",
+    use: "Streets, green, water, fences, structures, street furniture",
+    licence: "CC0",
+  },
+  {
+    match: /wegenbestand/,
+    name: "NWB road register",
+    use: "Street names and the front of the plot",
+    licence: "CC0",
+  },
+  {
+    match: /ahn\/wcs/,
+    name: "AHN height grid",
+    use: "Trees and obstacles in the garden",
+    licence: "CC0",
+  },
+  {
+    match: /api\/ahn/,
+    name: "AHN point cloud (our server)",
+    use: "Laser echoes: plants vs solid objects",
+    licence: "CC0",
+  },
+  {
+    match: /luchtfoto/,
+    name: "Infrared aerial photo",
+    use: "Plant index (living vegetation)",
+    licence: "CC BY 4.0",
+  },
+  {
+    match: /zoning|ruimtelijke|\/api\/rp/,
+    name: "Ruimtelijke Plannen",
+    use: "Zoning plans, safety and archaeology areas",
+    licence: "Open data",
+  },
+  {
+    match: /rce|cultuurhistorie/,
+    name: "RCE heritage registers",
+    use: "Monuments and protected views",
+    licence: "Open data",
+  },
+  {
+    match: /monument/,
+    name: "Woensdrecht monument list",
+    use: "Municipal monuments",
+    licence: "Open data",
+  },
+  {
+    match: /permits|repository\.overheid/,
+    name: "Municipal publications (our server)",
+    use: "Permit history",
+    licence: "Public domain",
+  },
+  {
+    match: /dso|omgevingswet/,
+    name: "DSO rule documents",
+    use: "Are the rules up to date",
+    licence: "Open data",
+  },
+];
+
+function sourcesTable(run: RunResult): string {
+  const counts = new Map<(typeof SOURCES)[number], number>();
+  for (const step of run.trace)
+    for (const c of step.calls) {
+      const src = SOURCES.find((x) => x.match.test(`${c.host}${c.path}`));
+      if (src) counts.set(src, (counts.get(src) ?? 0) + 1);
+    }
+  if (!counts.size) return `<p class="small muted">No sources were reached.</p>`;
+  return `<table class="src"><tr><th>Source</th><th>Used for</th><th>Calls</th><th>Licence</th></tr>${SOURCES.filter(
+    (x) => counts.has(x),
+  )
+    .map(
+      (x) =>
+        `<tr><td>${esc(x.name)}</td><td class="muted">${esc(x.use)}</td><td>${counts.get(x)}</td><td>${esc(x.licence)}</td></tr>`,
+    )
+    .join("")}</table>`;
 }
