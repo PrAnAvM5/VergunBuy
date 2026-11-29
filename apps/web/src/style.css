@@ -1092,3 +1092,197 @@ details.card > summary .sumnote {
   align-items: center;
   gap: 6px;
 }
+
+/* How it works: the data-flow diagram */
+.flow-page {
+  max-width: 1216px;
+  margin: 0 auto;
+}
+.flow-lead {
+  max-width: 760px;
+  margin: 0 0 18px;
+}
+.flow-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.flow-stage {
+  min-width: 260px;
+}
+.flow-gap {
+  flex: 1 1 20px;
+}
+.flow-tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+}
+.flow-tog input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.flow-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.flow-host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.flow-svg {
+  position: absolute;
+  inset: 0;
+}
+.flow-line {
+  stroke: #a9a293;
+  stroke-width: 2;
+  fill: none;
+}
+.flow-dot {
+  fill: var(--accent);
+  stroke: rgba(31, 78, 140, 0.18);
+  stroke-width: 6;
+}
+.flow-svg g {
+  transition: opacity 0.3s;
+}
+.flow-svg g.dim {
+  opacity: 0.2;
+}
+.flow-svg g.dim .flow-dot,
+.flow-host.still .flow-dot {
+  display: none;
+}
+.flow-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  text-align: left;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.flow-node small {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+.flow-node:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(31, 78, 140, 0.12);
+}
+.flow-node.k-srv {
+  background: #eef3fa;
+}
+.flow-node.k-pre {
+  background: #f6f1e6;
+}
+.flow-node.lit {
+  border-color: #8fb0db;
+}
+.flow-node.sel {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.flow-colh {
+  position: absolute;
+  top: 56px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.flow-result {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.flow-res-head {
+  display: block;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 12px 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+.flow-res-head small {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+.flow-verdict {
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+.flow-result p {
+  margin: 0;
+}
+.flow-mini {
+  align-self: center;
+}
+.flow-host.no-result .res-part {
+  display: none;
+}
+.flow-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 12px;
+}
+.flow-info > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.flow-info h2 {
+  margin: 2px 0 6px;
+}
+.flow-info p {
+  margin: 0;
+}
+.flow-kind {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.flow-found {
+  background: var(--ok-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.flow-found p {
+  color: #2f5e3d;
+  margin-top: 4px;
+}
+.flow-result .flow-tog {
+  border-radius: 8px;
+  align-items: flex-start;
+  font-size: var(--fs-xs);
+  padding: 6px 10px;
+}

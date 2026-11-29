@@ -122,14 +122,16 @@ export async function runCheck(
     useZoningTiles(mode === "live" ? siteZoning : null);
     const parsed = AddressQuery.safeParse(query);
     if (!parsed.success) {
-      tracer.skip("find-address", "Address (PDOK Locatieserver)", "Input was not valid.");
+      tracer.skip("find-address", "Find the address (PDOK Locatieserver)", "Input was not valid.");
       result.error = {
         code: "INVALID_INPUT",
         message: parsed.error.issues[0]?.message ?? "Check the postcode and number.",
       };
     } else {
-      const address = await tracer.step("find-address", "Address (PDOK Locatieserver)", (ctx) =>
-        findAddress(parsed.data, ctx, fetchFn),
+      const address = await tracer.step(
+        "find-address",
+        "Find the address (PDOK Locatieserver)",
+        (ctx) => findAddress(parsed.data, ctx, fetchFn),
       );
       result.context = await buildPlotContext(address, tracer, fetchFn, (e) => {
         early = e;
