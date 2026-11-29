@@ -167,15 +167,9 @@ const SOURCES: { match: RegExp; name: string; use: string; licence: string }[] =
     licence: "Open data",
   },
   {
-    match: /rce|cultuurhistorie/,
+    match: /\/rce\/|cultuurhistorie/,
     name: "RCE heritage registers",
     use: "Monuments and protected views",
-    licence: "Open data",
-  },
-  {
-    match: /monument/,
-    name: "Woensdrecht monument list",
-    use: "Municipal monuments",
     licence: "Open data",
   },
   {
@@ -183,12 +177,6 @@ const SOURCES: { match: RegExp; name: string; use: string; licence: string }[] =
     name: "Municipal publications (our server)",
     use: "Permit history",
     licence: "Public domain",
-  },
-  {
-    match: /dso|omgevingswet/,
-    name: "DSO rule documents",
-    use: "Are the rules up to date",
-    licence: "Open data",
   },
 ];
 
@@ -207,5 +195,18 @@ function sourcesTable(run: RunResult): string {
       (x) =>
         `<tr><td>${esc(x.name)}</td><td class="muted">${esc(x.use)}</td><td>${counts.get(x)}</td><td>${esc(x.licence)}</td></tr>`,
     )
-    .join("")}</table>`;
+    .join("")}${FILES.map(
+    (f) =>
+      `<tr><td>${esc(f.name)}</td><td class="muted">${esc(f.use)}</td><td class="muted">file</td><td>${esc(f.licence)}</td></tr>`,
+  ).join("")}</table>`;
 }
+
+/** Read from files that ship with the site (prepared ahead), so they make no call per lookup. */
+const FILES = [
+  { name: "Woensdrecht monument list", use: "Municipal monuments", licence: "Open data" },
+  {
+    name: "DSO rule snapshot (daily)",
+    use: "Are the rules still the verified ones",
+    licence: "Open data",
+  },
+];

@@ -563,6 +563,7 @@ select {
 .tabs {
   display: flex;
   gap: 0;
+  overflow-x: auto;
   border-bottom: 1px solid var(--line);
   padding: 0 14px;
   background: var(--card);
@@ -574,6 +575,8 @@ select {
   background: none;
   padding: 12px 14px;
   color: var(--ink-2);
+  white-space: nowrap;
+  flex: none;
 }
 .tabs button.on {
   color: var(--ink);
