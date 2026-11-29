@@ -121,11 +121,22 @@ export function zoningFromTiles(
   const hasZones = new Set<string>();
   for (const t of tiles) for (const p of t.plans) if (p.z) hasZones.add(p.id);
   const reaching = (r: Region) => regionArea(safeClip(r, boxShape, "intersection")) > 1e-6;
+  // Best: the plans' own areas (objects of kind "_plan"), exactly what the service tests. Older
+  // tiles without them: a plan's zoning areas stand in for its area.
+  const withAreas = new Set<string>();
   const planHere = new Set<string>();
   for (const { o, parts } of byObject.values())
-    if (o.k === "bestemmingsvlakken" && [...parts.values()].some(reaching)) planHere.add(o.p);
+    if (o.k === "_plan") {
+      withAreas.add(o.p);
+      if ([...parts.values()].some(reaching)) planHere.add(o.p);
+    }
+  for (const { o, parts } of byObject.values())
+    if (!withAreas.has(o.p) && o.k === "bestemmingsvlakken" && [...parts.values()].some(reaching))
+      planHere.add(o.p);
+  for (const p of planHere) used.add(p);
   for (const { o, parts } of byObject.values()) {
-    if (hasZones.has(o.p) && !planHere.has(o.p)) continue;
+    if (o.k === "_plan") continue;
+    if ((withAreas.has(o.p) || hasZones.has(o.p)) && !planHere.has(o.p)) continue;
     const shapes = [...parts.values()];
     // The true shape (with holes) decides whether the object is in the answer, as the service's
     // search does; the outlines handed on are the outer rings, as from the service.

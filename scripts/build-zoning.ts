@@ -252,15 +252,60 @@ const planById = new Map(
     { id: p.id, name: p.name, date: (p as { date?: string | null }).date ?? null },
   ]),
 );
-for (const o of answer.objects as unknown as {
+// Each plan's own area: the service answers for plans whose area reaches the plot, also when
+// none of their objects do (an umbrella plan with rules only). Stored as objects of kind "_plan".
+const planAreas: {
   planId: string;
   id: string;
   kind: string;
-  type: string | null;
+  type: null;
   name: string;
-  mainGroup: string | null;
+  mainGroup: null;
   geometry: Geo;
-}[]) {
+}[] = [];
+{
+  const BASE = "https://ruimte.omgevingswet.overheid.nl/ruimtelijke-plannen/api/opvragen/v4";
+  let failed = 0;
+  for (const p of answer.plans) {
+    const res = await fetch(`${BASE}/plannen/${encodeURIComponent(p.id)}?expand=geometrie`, {
+      headers: {
+        "x-api-key": key!,
+        accept: "application/hal+json, application/json",
+        "accept-crs": "epsg:28992",
+      },
+      signal: AbortSignal.timeout(60_000),
+    }).catch(() => null);
+    const body = res?.ok
+      ? ((await res.json().catch(() => null)) as { geometrie?: Geo } | null)
+      : null;
+    if (body?.geometrie)
+      planAreas.push({
+        planId: p.id,
+        id: p.id,
+        kind: "_plan",
+        type: null,
+        name: p.name,
+        mainGroup: null,
+        geometry: body.geometrie,
+      });
+    else failed++;
+  }
+  summary(
+    `Plan areas: ${planAreas.length} of ${answer.plans.length}${failed ? ` (${failed} without an area)` : ""}.`,
+  );
+}
+for (const o of [
+  ...(answer.objects as unknown as {
+    planId: string;
+    id: string;
+    kind: string;
+    type: string | null;
+    name: string;
+    mainGroup: string | null;
+    geometry: Geo;
+  }[]),
+  ...planAreas,
+]) {
   const pts = allCoords(o.geometry?.coordinates);
   if (!pts.length) continue;
   const bx = [
