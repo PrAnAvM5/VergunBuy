@@ -227,6 +227,8 @@ export interface PlotContext {
   otherHomesOnPlot: number;
   /** Addresses in the house's building; more than 1 means this home is a unit (flat). */
   unitsInHouse: number;
+  /** Unvegetated public terrain (paved verges, open paving, sand; not yards): a car may cross it. */
+  openGround?: { id: string; outline: Polygon; label: string }[];
   /** Registered structures on or at the plot (BGT "overig bouwwerk"): canopies, pools, ... */
   structures: Structure[];
   /** Trees and other obstacles in the garden from the laser height scan; absent if unavailable. */
@@ -1853,6 +1855,7 @@ export async function buildPlotContext(
     frontageRuns,
     otherHomesOnPlot,
     unitsInHouse,
+    openGround: openGround.map(({ id, outline, label }) => ({ id, outline, label })),
     structures,
     ...(obstacles ? { obstacles } : {}),
     ...(boundary ? { boundary } : {}),

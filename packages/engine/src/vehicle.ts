@@ -197,6 +197,8 @@ const ROAD_ALONG_M = 10;
 const ROAD_MARGIN_M = 20;
 /** Road mode: the farthest the road surface may lie beyond a gate (pavement, verge, parking). */
 const APRON_MAX_M = 12;
+/** Road mode: how far a way to the road may run off public ground (map slivers, m). */
+const OFF_GROUND_M = 1;
 /** Road mode: how much wider a crossing is at the road than at the gate, each side (m). */
 const APRON_FLARE_M = 2.5;
 /** Road mode: how far along the street from a gate a car may swing over a cycle path to turn in. */
@@ -281,11 +283,14 @@ export function buildWorld(input: WorldInput): World {
       // known, the way out stops at anything else (a yard, a field, a building, water).
       let start = -1;
       let prev = false;
+      let off = 0;
       for (let d = 0.25; d <= APRON_MAX_M; d += 0.25) {
         const q = at(d);
         const now = onRoad(q);
+        // Off public ground: allowed for a short stretch only (the plot and street maps differ
+        // by a sliver here and there), not across a yard, a field or a building.
         if (!now && approach && !contains(input.plot, q) && !approach.some((r) => contains(r, q)))
-          break;
+          if ((off += 0.25) > OFF_GROUND_M) break;
         if (now && !prev) start = d;
         prev = now;
       }
@@ -293,12 +298,16 @@ export function buildWorld(input: WorldInput): World {
     }
     return depth;
   };
-  // Road mode with the public ground known: a gate behind which no road can be reached is no way
-  // in (a back garden on a footpath or a green strip). Without it, the old fallback: a straight
-  // strip, where the data may simply have a gap.
+  // Road mode with the public ground known: a new way in behind which no road can be reached is
+  // no way in (a back garden on a footpath or a green strip). Without it, the old fallback: a
+  // straight strip, where the data may simply have a gap.
+  // A way in that exists (a registered crossing, road contact, a pavement crossing) keeps the
+  // fallback: it was found with the road data, and a gap there is a gap in the data.
   const depths = input.gates.map((g) => (roadMode ? roadDepth(g) : CORRIDOR_M));
-  const gates = input.gates.filter((_, i) => depths[i] !== null || !approach);
-  const gateDepth = depths.filter((_, i) => depths[i] !== null || !approach);
+  const keep = (i: number) =>
+    depths[i] !== null || !approach || input.gates[i]!.kind === "existing";
+  const gates = input.gates.filter((_, i) => keep(i));
+  const gateDepth = depths.filter((_, i) => keep(i));
   gates.forEach((g, gi) => {
     const n = inwardNormal(input.plot, g.a, g.b);
     const depth = gateDepth[gi] ?? CORRIDOR_M;

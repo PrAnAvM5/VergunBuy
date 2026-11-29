@@ -271,9 +271,10 @@ export function carportSite(
               .filter((a) => a.label === "fietspad")
               .map((a) => L(a.outline)),
             objects: (ctx.streetObjects ?? []).map((o) => ({ at: toLocal(f, o.at), kind: o.kind })),
-            approach: ctx.publicAreas
-              .filter((a) => a.kind !== "water" && a.kind !== "rear-path")
-              .map((a) => L(a.outline)),
+            approach: [
+              ...ctx.publicAreas.filter((a) => a.kind !== "water" && a.kind !== "rear-path"),
+              ...(ctx.openGround ?? []),
+            ].map((a) => L(a.outline)),
           }
         : null,
       boundary: ctx.boundary
