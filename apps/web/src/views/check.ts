@@ -19,6 +19,13 @@ export type View = "map" | "2d" | "3d" | "street" | "carport2d" | "carport3d";
 
 let scene: SceneHandle | undefined;
 let mapView: MapHandle | undefined;
+/** Counts page visits: a lookup that finishes after the person left its page draws nothing. */
+let visit = 0;
+export const pageVisit = () => {
+  visit += 1;
+};
+/** The mounted carport planner, released when the page changes (its session outlives the page). */
+let carportHandle: { dispose(): void } | undefined;
 const disposeMap = () => {
   mapView?.dispose();
   mapView = undefined;
@@ -27,6 +34,8 @@ const disposeMap = () => {
 export const disposeScene = () => {
   scene?.dispose();
   scene = undefined;
+  carportHandle?.dispose();
+  carportHandle = undefined;
   disposeMap();
 };
 
@@ -286,6 +295,8 @@ export async function renderCheck(
 ): Promise<void> {
   disposeScene();
   lastRunDone = false;
+  const myVisit = visit;
+  const here = () => visit === myVisit;
   let result = lastRun();
   if (
     !result ||
@@ -304,10 +315,12 @@ export async function renderCheck(
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
-        if (latest && !lastRunDone) root.innerHTML = progressHtml(who, latest);
+        if (latest && !lastRunDone && here()) root.innerHTML = progressHtml(who, latest);
       });
     });
     lastRunDone = true;
+    // Left for another page while the registers were read: the result waits in lastRun().
+    if (!here()) return;
   }
 
   if (!result.context) {
@@ -543,6 +556,7 @@ export async function renderCheck(
           const mount = "mountCarport2D" in mod ? mod.mountCarport2D : mod.mountCarport3D;
           if (view === kind) {
             carportView = await mount(viewEl, ctx);
+            carportHandle = carportView;
             carportKind = kind;
           }
         } catch (err) {
