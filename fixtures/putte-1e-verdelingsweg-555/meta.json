@@ -1,0 +1,36 @@
+{
+  "address": "1e Verdelingsweg 555, 4645RT Putte",
+  "query": {
+    "postcode": "4645RT",
+    "number": 555
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found 1e Verdelingsweg 555, 4645RT Putte",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Putte A 1108, 117891 m² drawn",
+    "ok bag-buildings: 1 house, 14 other homes and 280 other buildings on plot, 162 nearby; ignored 174 demolished or invalid",
+    "degraded 3dbag-heights: Heights for 354 buildings, height scan of 2024 (78 building(s) on the plot have no height)",
+    "ok bgt-trees: 82 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 50 current public areas; ignored 75 historical records",
+    "ok classify-edges: 111 edge runs",
+    "ok nwb: 14 road segments, 4 of 1e Verdelingsweg",
+    "ok bgt-structures: canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport), canopy (roof without walls, e.g. a carport)",
+    "ok ahn-obstacles: 2378 tall (39026 m²), 1001 medium (3283.8 m²), 66 overhanging from next door (506 m²) in 96142 m² of garden",
+    "degraded plot-line: street side: 0 m exit, 44 m open, 85 m hedge, 0 m fence or wall, 3 m unknown; echoes missing, infrared photo loaded (laser echoes missing)",
+    "ok street-objects: 5 lamp post, 1 pole",
+    "ok zoning-plans: 7 binding plan(s); on the plot: Recreatie - Recreatiecentrum hazeduinen, bouwvlak, overige zone - archeologische verwachtingswaarde, overige zone - beperkingen veehouderij, overige zone - groenblauwe mantel, maximum aantal wooneenheden, maximum bebouwd oppervlak (m2), Waarde - Archeologie 3, Recreatie - Recreatiecentrum Hazeduinen, other: reserveringsgebied - waterberging, other: archeologische verwachtingswaarde, vrijwaringszone - radar",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 233 non-residential unit(s) within 50 m",
+    "ok permit-history: 4 publication(s) for this home: 2024 granted; 2024 applied; 2023 applied; 2023 applied; source reaches back to 2015-04-29"
+  ],
+  "flags": [
+    "PLOT_AREA_MISMATCH",
+    "BUILDING_ON_BOUNDARY",
+    "SHARED_PLOT",
+    "OUTBUILDINGS_ON_PLOT",
+    "HEIGHTS_PARTIAL",
+    "WATER_NEARBY",
+    "POSSIBLE_EXIT"
+  ]
+}

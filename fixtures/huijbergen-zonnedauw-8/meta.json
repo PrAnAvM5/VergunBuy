@@ -1,0 +1,30 @@
+{
+  "address": "Zonnedauw 8, 4635BM Huijbergen",
+  "query": {
+    "postcode": "4635BM",
+    "number": 8
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Zonnedauw 8, 4635BM Huijbergen",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Huijbergen B 881, 833 m² drawn",
+    "ok bag-buildings: 1 house, 3 other buildings on plot, 13 nearby; ignored 4 demolished or invalid",
+    "ok 3dbag-heights: Heights for 16 buildings, height scan of 2024",
+    "ok bgt-trees: 7 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 36 current public areas; ignored 71 historical records",
+    "ok classify-edges: 10 edge runs",
+    "ok nwb: 6 road segments, 2 of Zonnedauw (1 with house number 8)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 7 tall (19.8 m²), 20 medium (112.8 m²), 0 overhanging from next door (0 m²) in 519.3 m² of garden",
+    "ok plot-line: street side: 4.5 m exit, 31.5 m open, 14 m hedge, 0.5 m fence or wall, 6 m unknown; echoes AHN5, 69793 points, infrared photo loaded",
+    "ok street-objects: 8 lamp post",
+    "ok zoning-plans: 9 binding plan(s); on the plot: Waarde - Archeologie, Wonen - 1, bouwvlak, luchtvaartverkeerzone - 2, vrijwaringszone - molenbiotoop, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2018-01-03"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "address": "Berkenlaan 21, 4645JE Putte",
+  "query": {
+    "postcode": "4645JE",
+    "number": 21
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Berkenlaan 21, 4645JE Putte",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Putte C 1564, 1147 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 6 nearby; ignored 0 demolished or invalid",
+    "ok 3dbag-heights: Heights for 8 buildings, height scan of 2024",
+    "ok bgt-trees: 0 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 15 current public areas; ignored 33 historical records",
+    "ok classify-edges: 8 edge runs",
+    "ok nwb: 3 road segments, 1 of Berkenlaan (1 with house number 21)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 20 tall (308.8 m²), 9 medium (71 m²), 4 overhanging from next door (35.3 m²) in 881 m² of garden",
+    "ok plot-line: street side: 7.5 m exit, 0 m open, 9 m hedge, 0 m fence or wall, 1 m unknown; echoes AHN5, 77786 points, infrared photo loaded",
+    "ok street-objects: 2 lamp post",
+    "ok zoning-plans: 7 binding plan(s); on the plot: Wonen - 1, bouwvlak, vrijwaringszone - radar, maximale goot- en bouwhoogte (m)",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 3 publication(s) for this home: 2024 granted (tree); 2024 applied (tree); 2024 applied (tree); source reaches back to 2017-08-09"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT"
+  ]
+}

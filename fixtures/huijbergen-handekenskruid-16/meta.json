@@ -1,0 +1,31 @@
+{
+  "address": "Handekenskruid 16, 4635BJ Huijbergen",
+  "query": {
+    "postcode": "4635BJ",
+    "number": 16
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Handekenskruid 16, 4635BJ Huijbergen",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Huijbergen B 981, 305 m² drawn",
+    "ok bag-buildings: 1 house, 2 other buildings on plot, 31 nearby; ignored 7 demolished or invalid",
+    "ok 3dbag-heights: Heights for 34 buildings, height scan of 2024",
+    "ok bgt-trees: 11 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 16 current public areas; ignored 10 historical records",
+    "ok classify-edges: 8 edge runs",
+    "ok nwb: 9 road segments, 2 of Handekenskruid (1 with house number 16)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 6 tall (19.5 m²), 10 medium (23.5 m²), 0 overhanging from next door (0 m²) in 180 m² of garden",
+    "ok plot-line: street side: 0 m exit, 8.5 m open, 0 m hedge, 0 m fence or wall, 0.5 m unknown; echoes AHN5, 17450 points, infrared photo loaded",
+    "ok street-objects: 3 lamp post",
+    "ok zoning-plans: 10 binding plan(s); on the plot: Waarde - Archeologie, Wonen - 3, bouwvlak, luchtvaartverkeerzone - 2, vrijwaringszone - molenbiotoop, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: rijksmonument 69143.00 (adjacent-parcel)",
+    "ok business-units: 2 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2019-03-13"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT",
+    "PAVEMENT_CROSSING"
+  ]
+}
