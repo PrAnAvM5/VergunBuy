@@ -27,6 +27,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      # The pre-built Woensdrecht zoning tiles live in a release, not in the repository (40 MB).
+      # Without them the check asks the zoning service, as before.
+      - name: Zoning tiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apps/web/public/zoning/woensdrecht
+          if gh release download zoning-woensdrecht -p zoning-woensdrecht.tar.gz -D /tmp; then
+            tar -xzf /tmp/zoning-woensdrecht.tar.gz -C apps/web/public/zoning/woensdrecht
+            echo "zoning tiles: $(ls apps/web/public/zoning/woensdrecht | wc -l) files"
+          else
+            echo "no zoning tiles release: the check will ask the zoning service"
+          fi
       - name: Build site
         run: pnpm --filter @vergunbuy/web build
         env:

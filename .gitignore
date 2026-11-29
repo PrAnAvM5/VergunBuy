@@ -9,3 +9,4 @@ coverage
 dist-types
 apps/web/public/validation
 .vercel
+apps/web/public/zoning
