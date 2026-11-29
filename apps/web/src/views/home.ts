@@ -29,13 +29,12 @@ export function renderHome(root: HTMLElement): void {
         <a class="btn" href="#/examples">Browse the validation homes</a>
       </div>
       <div class="demo-homes card" id="demo-homes" hidden>
-        <div class="demo-head"><h2>Live demo homes</h2><span class="small muted">Looked up live each time. Open one, then go to <b>Carport 2D</b>.</span></div>
+        <div class="demo-head"><h2>Live demo homes</h2><span class="small muted">Looked up live each time.</span></div>
         <ol class="demo-list">
           ${DEMO_HOMES.map(
             (h) => `<li><a href="${demoHref(h)}">
               <span class="demo-addr"><b>${esc(h.street)}</b> <span class="muted">${esc(h.village)}</span></span>
-              <span class="pill ${ACCESS_TEXT[h.access]!.cls}">${esc(ACCESS_TEXT[h.access]!.label)}</span>
-              <span class="demo-hint">${esc(h.hint)}</span></a></li>`,
+              <span class="pill ${ACCESS_TEXT[h.access]!.cls}">${esc(ACCESS_TEXT[h.access]!.label)}</span></a></li>`,
           ).join("")}
         </ol>
       </div>

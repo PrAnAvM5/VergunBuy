@@ -280,6 +280,60 @@ export function mountScene(
     if (v.outline && inRange(v.outline))
       scene.add(groundShape(ctx, v.outline, KERB_Y + 0.008, mats.green));
   scene.add(groundShape(ctx, ctx.plot.outline, KERB_Y + 0.006, mats.plot));
+  // Registered structures: a pool as water with a low rim, a canopy as a thin roof on four posts.
+  {
+    const water = new THREE.MeshLambertMaterial({ color: "#4fb3d9", side: THREE.DoubleSide });
+    const rim = new THREE.MeshLambertMaterial({ color: "#e8e4dc", side: THREE.DoubleSide });
+    const roof = new THREE.MeshLambertMaterial({
+      color: "#b9b4aa",
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.85,
+    });
+    for (const st of ctx.structures) {
+      if (!inRange(st.outline)) continue;
+      const local = polyToLocal(ctx.frame, st.outline);
+      if (st.type === "overkapping") {
+        const H = 2.4;
+        const shape = new THREE.Shape(local.map(([x, y]) => new THREE.Vector2(x, y)));
+        const slab = new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: false });
+        slab.rotateX(-Math.PI / 2);
+        const m = new THREE.Mesh(slab, roof);
+        m.position.y = KERB_Y + H;
+        scene.add(m);
+        const xs = local.map((p) => p[0]);
+        const ys = local.map((p) => p[1]);
+        // Posts at the corners of the outline (the four outermost points).
+        const corners = [
+          local.reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a)),
+          local.reduce((a, b) => (b[0] - b[1] > a[0] - a[1] ? b : a)),
+          local.reduce((a, b) => (b[0] + b[1] > a[0] + a[1] ? b : a)),
+          local.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a)),
+        ];
+        if (Math.max(...xs) - Math.min(...xs) > 0.5 && Math.max(...ys) - Math.min(...ys) > 0.5)
+          for (const [x, y] of corners) {
+            const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, H, 0.1), roof);
+            post.position.copy(v3(x, y, KERB_Y + H / 2));
+            scene.add(post);
+          }
+      } else {
+        // Pool or other structure: a low rim, water (or a flat top) just below it.
+        const shape = new THREE.Shape(local.map(([x, y]) => new THREE.Vector2(x, y)));
+        const edge = new THREE.ExtrudeGeometry(shape, { depth: 0.15, bevelEnabled: false });
+        edge.rotateX(-Math.PI / 2);
+        const e = new THREE.Mesh(edge, rim);
+        e.position.y = KERB_Y;
+        scene.add(e);
+        const top = groundShape(
+          ctx,
+          st.outline,
+          KERB_Y + 0.152,
+          st.type === "bassin" ? water : rim,
+        );
+        scene.add(top);
+      }
+    }
+  }
   const plotLocal = polyToLocal(ctx.frame, ctx.plot.outline);
   const groundAt = (x: number, y: number) =>
     !insideRing(plotLocal, x, y) && roads.some((r) => insideRing(r, x, y)) ? 0 : KERB_Y;

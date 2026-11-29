@@ -504,6 +504,13 @@ function gatesFrom(
   return out;
 }
 
+/** Registered pools and basins (unroofed structures): nothing is built on them or driven through
+ *  them. Canopies (roofed, no walls) are not in the way: a car drives under one, and a carport on
+ *  one replaces it (a warning says so). */
+function pools(site: CarportSite) {
+  return site.structures.filter((s) => !s.roofed);
+}
+
 /** The car's worlds for a site: obstacles, gates, lattices. */
 export function vehicleWorlds(
   site: CarportSite,
@@ -513,6 +520,8 @@ export function vehicleWorlds(
   const solids = [
     ...site.house.map((h) => h.outline),
     ...site.buildings.map((b) => b.outline),
+    // A registered pool or basin: the car does not drive through it.
+    ...pools(site).map((p) => p.outline),
     // A street tree's trunk (assumed TRUNK_R; the car keeps its normal clearance).
     ...site.streetTrees.map((t) => segBox(t, TRUNK_R)),
   ];
@@ -712,7 +721,11 @@ function screening(
   const obstacle = new Uint8Array(n);
   const pub = new Uint8Array(n);
   rasterize(site.plot, g, onPlot);
-  for (const x of [...site.house.map((h) => h.outline), ...site.buildings.map((b) => b.outline)])
+  for (const x of [
+    ...site.house.map((h) => h.outline),
+    ...site.buildings.map((b) => b.outline),
+    ...pools(site).map((p) => p.outline),
+  ])
     rasterize(x, g, solid);
   for (const part of yard.region) {
     rasterize(part.outer, g, inYard);
@@ -854,11 +867,12 @@ export function evaluate(
   const hits = [
     ...site.house.map((h) => ({ label: "the house", outline: h.outline })),
     ...site.buildings.map((b) => ({ label: b.label, outline: b.outline })),
+    ...pools(site).map((p) => ({ label: p.label, outline: p.outline })),
   ].filter((b) => overlapM2(b.outline, r) > 0.05);
   add({
     id: "no-building",
     group: "feasible",
-    label: "Clear of buildings",
+    label: "Clear of buildings and pools",
     // Buildings that only cross the plot line (plot and building maps differ by a sliver, or a
     // shed on the line) are drawn where they are, so whether the carport hits one is known.
     outcome: hits.length
@@ -868,7 +882,7 @@ export function evaluate(
         : "unknown",
     detail: hits.length
       ? `Overlaps ${[...new Set(hits.map((h) => h.label))].join(", ")}.`
-      : "No registered building stands where the carport would go.",
+      : "No registered building or pool stands where the carport would go.",
   });
   // Trees and shrubs where the carport would stand (laser scan). A tree would have to be felled:
   // not offered (red). Shrubs and low objects can be cleared: amber with a warning.
@@ -990,7 +1004,7 @@ export function evaluate(
       ...conditions,
     ].join(" "),
   });
-  const struct = site.structures.filter((s) => overlapM2(s.outline, r) > 0.05);
+  const struct = site.structures.filter((s) => s.roofed && overlapM2(s.outline, r) > 0.05);
   if (struct.length)
     warnings.push({
       id: "structure",
@@ -1252,7 +1266,7 @@ function verdictFrom(
     colour = "red";
     const failed = (id: string) => checks.some((c) => c.id === id && c.outcome === "fail");
     headline = failed("no-building")
-      ? "Not possible here: a building is in the way"
+      ? "Not possible here: a building or pool is in the way"
       : failed("no-tree")
         ? "Not possible here: a tree would have to be felled"
         : failed("car-fit")

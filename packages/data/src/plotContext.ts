@@ -282,6 +282,10 @@ const ROAD_SEARCH_M = 60;
 /** How far around the plot street-name labels are looked for (m). */
 const LABEL_SEARCH_M = 150;
 
+/** Laser cells this close to a registered lamp post are the post itself (pole and arm, m). */
+const LAMP_SCAN_M = 1.5;
+/** … and this close to another street object (pole, bollard, cabinet). */
+const OBJECT_SCAN_M = 0.8;
 /** How far outside the plot the verge and public green are scanned (m). */
 const OUTSIDE_M = 8;
 
@@ -1645,6 +1649,18 @@ export async function buildPlotContext(
       "access",
       "Lamp posts and other street objects could not be loaded; the car route may pass through one.",
     );
+  // The laser scan sees a lamp post (pole and arm) or a cabinet as a tall thing on the verge;
+  // those are known from the register, so the scan cells around them are dropped (else they
+  // read as planting, and as a tree in the way of a new exit).
+  if (boundary?.outside && streetObjects?.length) {
+    const near = (p: Point) =>
+      streetObjects!.some(
+        (o) =>
+          Math.hypot(o.at[0] - p[0], o.at[1] - p[1]) <=
+          (o.kind === "lamp post" ? LAMP_SCAN_M : OBJECT_SCAN_M),
+      );
+    boundary.outside = boundary.outside.filter((c) => !near(c.at));
+  }
 
   // Kerb height is not measured: whether the kerb is lowered is left to the user's own look
   // (Street View) and the "kerb is lowered" tick box.
