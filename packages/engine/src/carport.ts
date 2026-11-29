@@ -1670,8 +1670,14 @@ export function options(
             if (zoneMask[k]) inZone = true;
           }
         if (!ok) continue;
-        const reach = Math.min(reachE, reachA);
-        if (hasWorld && reach === Infinity) continue;
+        let reach = Math.min(reachE, reachA);
+        // The quick reach screen only knows a car driving north-south or east-west. A turned
+        // spot can be reachable by a car arriving at its own angle where neither is: keep it,
+        // behind the spots the screen knows are reachable, and let the full check decide.
+        if (hasWorld && reach === Infinity) {
+          if (square) continue;
+          reach = 400;
+        }
         const zone: CarportZone = allYard
           ? "back"
           : yard.frontLineY !== null
@@ -1711,17 +1717,37 @@ export function options(
   let budget = 240;
   // One pick for a zone: among the next spots a car can reach (up to 8 that are not red), a green
   // one if there is any, else the best-scoring. Spots looked at but not picked go back in line.
+  const dead: Placement[] = [];
   const next = (z: CarportZone): void => {
     const q = queues[z];
     let turn = 40;
     const seen: { c: Cand; v: CarportVerdict }[] = [];
+    let wantTurned = false;
     while (q.length && budget > 0 && turn-- > 0 && seen.length < 8) {
-      // Stop early once a spot through an existing way in is found.
-      const c = q.shift()!;
+      // Square and turned spots take turns, so a zone where only a turned carport works (a
+      // longer car that must come in at an angle) is not used up by square spots that fail.
+      let idx = q.findIndex((x) => (x.pl.rotation % 90 !== 0) === wantTurned);
+      if (idx < 0) idx = 0;
+      wantTurned = !wantTurned;
+      const c = q.splice(idx, 1)[0]!;
       if (clash(c.pl)) continue;
+      // A turned spot right next to one the car could not reach at the same angle is skipped
+      // (there are many turned spots; square ones are all tried as before).
+      const turned = c.pl.rotation % 90 !== 0;
+      if (
+        turned &&
+        dead.some(
+          (d) => d.rotation === c.pl.rotation && Math.hypot(d.x - c.pl.x, d.y - c.pl.y) < 1.1,
+        )
+      )
+        continue;
       budget--;
       const v = evaluate(prep, c.pl, opts);
-      if (v.colour === "red") continue;
+      if (v.colour === "red") {
+        if (turned && v.checks.some((k) => k.id === "car-route" && k.outcome === "fail"))
+          dead.push(c.pl);
+        continue;
+      }
       seen.push({ c, v });
       if (v.colour === "green" || (v.access.via && VIA_RANK[v.access.via] <= 1)) break;
     }

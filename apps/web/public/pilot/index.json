@@ -89,6 +89,16 @@
    "dirty": true,
    "label": "Crossing reaches the road past short exit paving; zoning holes and slivers",
    "homes": 60
+  },
+  {
+   "id": "202611290327-47d7b6a",
+   "at": "2026-11-29T03:27:07.319Z",
+   "commitAt": "2026-11-29T03:33:48+01:00",
+   "sha": "47d7b6a",
+   "subject": "Faster computing on big plots: bounding-box shortcuts in point-in-polygon and distances",
+   "dirty": true,
+   "label": "Spot search: turned spots kept and tried in turn with square ones; faster big plots",
+   "homes": 60
   }
  ]
 }
