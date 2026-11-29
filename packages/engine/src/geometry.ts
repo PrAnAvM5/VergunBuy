@@ -52,7 +52,42 @@ export function outwardNormal(poly: Polygon, a: Point, b: Point): Point {
 }
 
 /** Ray-casting point-in-polygon test. Points exactly on the boundary may go either way. */
+/** Bounding boxes of polygons, worked out once: most points tested lie nowhere near. */
+const boxCache = new WeakMap<
+  Polygon,
+  { n: number; x0: number; y0: number; x1: number; y1: number }
+>();
+function boxOf(poly: Polygon) {
+  let b = boxCache.get(poly);
+  if (!b || b.n !== poly.length) {
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const q of poly) {
+      if (q[0] < x0) x0 = q[0];
+      if (q[0] > x1) x1 = q[0];
+      if (q[1] < y0) y0 = q[1];
+      if (q[1] > y1) y1 = q[1];
+    }
+    b = { n: poly.length, x0, y0, x1, y1 };
+    boxCache.set(poly, b);
+  }
+  return b;
+}
+
+/** The smallest possible distance between two polygons from their bounding boxes (0 if they overlap). */
+export function boxGap(a: Polygon, b: Polygon): number {
+  const p = boxOf(a);
+  const q = boxOf(b);
+  const dx = Math.max(0, q.x0 - p.x1, p.x0 - q.x1);
+  const dy = Math.max(0, q.y0 - p.y1, p.y0 - q.y1);
+  return Math.hypot(dx, dy);
+}
+
 export function contains(poly: Polygon, p: Point): boolean {
+  const b = boxOf(poly);
+  if (p[0] < b.x0 || p[0] > b.x1 || p[1] < b.y0 || p[1] > b.y1) return false;
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const [xi, yi] = at(poly, i);
@@ -74,7 +109,12 @@ export function distanceToSegment(p: Point, a: Point, b: Point): number {
 }
 
 export function distanceToBoundary(poly: Polygon, p: Point): number {
-  return Math.min(...edges(poly).map(([a, b]) => distanceToSegment(p, a, b)));
+  let min = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const d = distanceToSegment(p, poly[i]!, poly[(i + 1) % poly.length]!);
+    if (d < min) min = d;
+  }
+  return min;
 }
 
 /**

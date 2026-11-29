@@ -77,9 +77,9 @@ function sideAt(
       area.kind === "water" ? "water" : area.kind === "rear-path" ? "rear-path" : "public";
     return { kind, otherSide: area.id };
   }
-  const nearHouse = distanceToBoundary(input.house, onEdge) <= EDGE_SETTINGS.wallToleranceM;
   const building = input.neighbourBuildings.find((b) => contains(b.outline, outside));
-  if (nearHouse && building) return { kind: "shared-wall", otherSide: building.id };
+  if (building && distanceToBoundary(input.house, onEdge) <= EDGE_SETTINGS.wallToleranceM)
+    return { kind: "shared-wall", otherSide: building.id };
   if (input.publicAreas === null) return { kind: "unknown" };
   return { kind: "neighbour" };
 }

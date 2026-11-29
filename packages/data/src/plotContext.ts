@@ -25,6 +25,7 @@ import {
   kerbStrips,
   outwardNormal,
   zoningOnPlot,
+  boxGap,
   type KerbWindow,
   area,
   assessAccess,
@@ -1028,7 +1029,10 @@ export async function buildPlotContext(
           (f) => str(f.properties.type) ?? "water",
         );
         const badAreas = out.filter(
-          (a) => !validatePolygon(a.outline).valid && distanceBetween(a.outline, plot.outline) <= 1,
+          (a) =>
+            boxGap(a.outline, plot.outline) <= 1 &&
+            distanceBetween(a.outline, plot.outline) <= 1 &&
+            !validatePolygon(a.outline).valid,
         ).length;
         if (badAreas > 0) {
           downgrade(
@@ -1053,7 +1057,12 @@ export async function buildPlotContext(
         const cars = out.filter((a) => isCarSurface(a.label));
         for (const a of out) {
           if (a.label !== "voetpad" || widthM(a.outline) >= 2.5) continue;
-          if (!cars.some((c) => distanceBetween(c.outline, a.outline) <= 0.3))
+          if (
+            !cars.some(
+              (c) =>
+                boxGap(c.outline, a.outline) <= 0.3 && distanceBetween(c.outline, a.outline) <= 0.3,
+            )
+          )
             rearPathCandidates.add(a.id);
         }
         return out;
