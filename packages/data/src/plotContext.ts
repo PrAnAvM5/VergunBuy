@@ -1243,8 +1243,19 @@ export async function buildPlotContext(
         const lerp = (t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
         return { a: lerp(r.from), b: lerp(r.to) };
       });
-  // The kerb lines in front of the plot whose laser ground points the kerb step reads.
-  const kerbLinesFor = (pieces: { a: Point; b: Point }[]) => {
+  // The kerb lines in front of the plot whose laser ground points the kerb step reads. Chosen
+  // from the public edge runs alone (sampled every 4 m), not from the finer street pieces the
+  // plot-line step makes later: the early request and the step's request must be identical, or
+  // the step asks again and waits for the slowest answer of the whole check.
+  const kerbLinesFor = () => {
+    const near: Point[] = streetRunsOf().flatMap((r) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]) / 4));
+      return Array.from(
+        { length: n + 1 },
+        (_, i) =>
+          [r.a[0] + ((r.b[0] - r.a[0]) * i) / n, r.a[1] + ((r.b[1] - r.a[1]) * i) / n] as Point,
+      );
+    });
     const areas = publicAreas ?? [];
     const roads = areas
       .filter((a) => a.kind === "road" && KERB_ROADS.has(a.label))
@@ -1255,7 +1266,6 @@ export async function buildPlotContext(
       ),
       ...openGround,
     ].map((a) => a.outline);
-    const near = pieces.map((p) => [(p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2] as Point);
     return [...kerbLines(roads, beside, near, KERB_NEAR_M)]
       .sort(
         (p, q) =>
@@ -1265,20 +1275,9 @@ export async function buildPlotContext(
       .slice(0, 20);
   };
   // The kerb's laser points are the slowest answer; ask for them now rather than after the
-  // plot-line step (the same street pieces, so the same request).
+  // plot-line step (the same kerb lines, so the same request).
   if (publicAreas) {
-    const sidePieces = boundaryPieces({
-      plot: plot.outline,
-      streetRuns: streetRunsOf(),
-      exits: exits.map((e) => e.outline),
-      grid: null,
-      buildings: [],
-      echo: null,
-      ndvi: null,
-      mapBarriers: [],
-      mapHedges: [],
-    }).filter((p) => p.side === "street");
-    const kl = sidePieces.length ? kerbLinesFor(sidePieces) : [];
+    const kl = kerbLinesFor();
     if (kl.length)
       pre.warm((f) =>
         fetchGround(
@@ -1688,7 +1687,7 @@ export async function buildPlotContext(
         "kerb",
         "Kerb height in front of the plot: raised or lowered for a driveway (laser scan)",
         async (ctx) => {
-          const kl = kerbLinesFor(streetPieces);
+          const kl = kerbLinesFor();
           if (!kl.length) {
             ctx.summarize("no kerb between road and pavement near the plot");
             return { version: "", windows: [] };
