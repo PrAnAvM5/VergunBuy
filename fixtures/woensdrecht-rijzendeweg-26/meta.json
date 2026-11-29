@@ -1,0 +1,31 @@
+{
+  "address": "Rijzendeweg 26, 4634TX Woensdrecht",
+  "query": {
+    "postcode": "4634TX",
+    "number": 26
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Rijzendeweg 26, 4634TX Woensdrecht",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Woensdrecht G 3357, 668 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 14 nearby; ignored 3 demolished or invalid",
+    "ok 3dbag-heights: Heights for 15 buildings, height scan of 2024",
+    "ok bgt-trees: 5 registered trees, 1 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 19 current public areas; ignored 42 historical records",
+    "ok classify-edges: 9 edge runs",
+    "ok nwb: 2 road segments, 1 of Rijzendeweg (1 with house number 26)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 16 medium (43 m²), 0 overhanging from next door (0 m²) in 390.5 m² of garden",
+    "ok plot-line: street side: 9.5 m exit, 0 m open, 0 m hedge, 0 m fence or wall, 0 m unknown; echoes AHN5, 27419 points, infrared photo loaded",
+    "ok street-objects: 6 lamp post",
+    "ok kerb: 3 kerb lines, 867 ground points (AHN5): 17.5 m raised, 5 m lowered, 11 m unclear",
+    "ok zoning-plans: 9 binding plan(s); on the plot: Waarde - Archeologie, Wonen - 2, bouwvlak, milieuzone - geluidsgevoelige functie, luchtvaartverkeerzone - 2, luchtvaartverkeerzone - 8, other: ohter: aardkundig waardevol gebied, vrijwaringszone - radar 2",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2015-07-22"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT"
+  ]
+}
