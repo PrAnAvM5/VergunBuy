@@ -849,45 +849,34 @@ export async function buildPlotContext(
   let hedges: { id: string; outline: Polygon }[] = [];
   const otherVegetation: OtherVegetation[] = [];
   try {
-    await tracer.step(
-      "bgt-trees",
-      "Registered vegetation (BGT)",
-      async (ctx) => {
-        const [points, areas] = await Promise.all([
-          ogcItems(OGC.bgt, "vegetatieobject_punt", work, ctx, fetchFn),
-          ogcItems(OGC.bgt, "vegetatieobject_vlak", work, ctx, fetchFn),
-        ]);
-        if (!points.complete || !areas.complete) truncated("vegetation", "vegetation");
-        const t: Tree[] = [];
-        for (const f of points.features) {
-          if (!isCurrentBgt(f) || f.geometry?.type !== "Point") continue;
-          const c = f.geometry.coordinates as number[];
-          const at: Point = [Number(c[0]), Number(c[1])];
-          const type = str(f.properties.plus_type) ?? "unknown";
-          if (type === "boom") t.push({ id: bgtId(f), at, crownM: 4, ...registered(f) });
-          else otherVegetation.push({ id: bgtId(f), kind: type, at });
-        }
-        trees = t;
-        for (const f of areas.features) {
-          if (!isCurrentBgt(f)) continue;
-          const type = str(f.properties.plus_type) ?? "unknown";
-          outerRings(f.geometry).forEach((outline, i) => {
-            if (type === "haag") hedges.push({ id: bgtId(f, i), outline });
-            else otherVegetation.push({ id: bgtId(f, i), kind: type, outline });
-          });
-        }
-        ctx.summarize(
-          `${t.length} registered trees, ${hedges.length} hedges, ${otherVegetation.length} other vegetation nearby`,
-        );
-      },
-    );
-    // True for every plot: only municipal trees are registered.
-    downgrade(
-      quality,
-      "vegetation",
-      "partial",
-      "Trees and plants in gardens are not registered anywhere; only street trees and some hedges are known.",
-    );
+    await tracer.step("bgt-trees", "Registered vegetation (BGT)", async (ctx) => {
+      const [points, areas] = await Promise.all([
+        ogcItems(OGC.bgt, "vegetatieobject_punt", work, ctx, fetchFn),
+        ogcItems(OGC.bgt, "vegetatieobject_vlak", work, ctx, fetchFn),
+      ]);
+      if (!points.complete || !areas.complete) truncated("vegetation", "vegetation");
+      const t: Tree[] = [];
+      for (const f of points.features) {
+        if (!isCurrentBgt(f) || f.geometry?.type !== "Point") continue;
+        const c = f.geometry.coordinates as number[];
+        const at: Point = [Number(c[0]), Number(c[1])];
+        const type = str(f.properties.plus_type) ?? "unknown";
+        if (type === "boom") t.push({ id: bgtId(f), at, crownM: 4, ...registered(f) });
+        else otherVegetation.push({ id: bgtId(f), kind: type, at });
+      }
+      trees = t;
+      for (const f of areas.features) {
+        if (!isCurrentBgt(f)) continue;
+        const type = str(f.properties.plus_type) ?? "unknown";
+        outerRings(f.geometry).forEach((outline, i) => {
+          if (type === "haag") hedges.push({ id: bgtId(f, i), outline });
+          else otherVegetation.push({ id: bgtId(f, i), kind: type, outline });
+        });
+      }
+      ctx.summarize(
+        `${t.length} registered trees, ${hedges.length} hedges, ${otherVegetation.length} other vegetation nearby`,
+      );
+    });
   } catch {
     trees = null;
     hedges = [];
@@ -903,159 +892,151 @@ export async function buildPlotContext(
   let publicAreas:
     (PublicArea & { label: string; registeredAt?: string; streetName?: string })[] | null = null;
   try {
-    publicAreas = await tracer.step(
-      "bgt-public",
-      "Streets and public space (BGT)",
-      async (ctx) => {
-        const [roads, green, water] = await Promise.all([
-          ogcItems(OGC.bgt, "wegdeel", work, ctx, fetchFn),
-          ogcItems(OGC.bgt, "begroeidterreindeel", work, ctx, fetchFn),
-          ogcItems(OGC.bgt, "waterdeel", work, ctx, fetchFn),
-        ]);
-        if (!roads.complete || !green.complete || !water.complete)
-          truncated("publicArea", "street and public area");
-        try {
-          // Unvegetated terrain that is not a private yard (paved verges, open paving, sand).
-          // Used only as ground a car may cross to reach the road (see pavementCrossings).
-          const open = await ogcItems(OGC.bgt, "onbegroeidterreindeel", work, ctx, fetchFn);
-          for (const f of open.features) {
-            const look = str(f.properties.fysiek_voorkomen) ?? "";
-            if (!isCurrentBgt(f) || look === "erf" || look === "") continue;
-            outerRings(f.geometry).forEach((ring, i) =>
-              openGround.push({ id: bgtId(f, i), outline: ring, label: look, kind: "terrain" }),
-            );
+    publicAreas = await tracer.step("bgt-public", "Streets and public space (BGT)", async (ctx) => {
+      const [roads, green, water] = await Promise.all([
+        ogcItems(OGC.bgt, "wegdeel", work, ctx, fetchFn),
+        ogcItems(OGC.bgt, "begroeidterreindeel", work, ctx, fetchFn),
+        ogcItems(OGC.bgt, "waterdeel", work, ctx, fetchFn),
+      ]);
+      if (!roads.complete || !green.complete || !water.complete)
+        truncated("publicArea", "street and public area");
+      try {
+        // Unvegetated terrain that is not a private yard (paved verges, open paving, sand).
+        // Used only as ground a car may cross to reach the road (see pavementCrossings).
+        const open = await ogcItems(OGC.bgt, "onbegroeidterreindeel", work, ctx, fetchFn);
+        for (const f of open.features) {
+          const look = str(f.properties.fysiek_voorkomen) ?? "";
+          if (!isCurrentBgt(f) || look === "erf" || look === "") continue;
+          outerRings(f.geometry).forEach((ring, i) =>
+            openGround.push({ id: bgtId(f, i), outline: ring, label: look, kind: "terrain" }),
+          );
+        }
+      } catch {
+        note(
+          quality,
+          "access",
+          "Unpaved and paved terrain could not be loaded; verges may be missed.",
+        );
+      }
+      try {
+        // Street-name labels are sparse (often one or two per street): look 150 m around, so
+        // the own street's label is found also when it is printed further along.
+        const labels = await ogcItems(
+          OGC.bgt,
+          "openbareruimtelabel",
+          bboxOf(plot.outline, LABEL_SEARCH_M),
+          ctx,
+          fetchFn,
+        );
+        labelsRead = true;
+        allLabels = labels.features
+          .filter((f) => isCurrentBgt(f) && f.geometry?.type === "Point")
+          .map((f) => {
+            const c = f.geometry?.coordinates as number[];
+            return {
+              at: [Number(c[0]), Number(c[1])] as Point,
+              name: str(f.properties.openbareruimtenaam) ?? "",
+            };
+          })
+          .filter((l) => l.name !== "");
+        // Nearest first, so a drawn street name is the one next to the plot.
+        const [cx0, cy0] = address.pointRd;
+        allLabels.sort(
+          (p, q) =>
+            Math.hypot(p.at[0] - cx0, p.at[1] - cy0) - Math.hypot(q.at[0] - cx0, q.at[1] - cy0),
+        );
+        const own = allLabels.filter((l) => l.name.toLowerCase() === address.street.toLowerCase());
+        const inWork = (l: { at: Point }) =>
+          l.at[0] >= work[0] && l.at[0] <= work[2] && l.at[1] >= work[1] && l.at[1] <= work[3];
+        streetLabels = own.filter(inWork);
+        farStreetLabels = own.filter((l) => !inWork(l));
+      } catch {
+        labelsRead = false;
+      }
+      const out: (PublicArea & { label: string; registeredAt?: string })[] = [];
+      let history = 0;
+      const add = (
+        fs: Feature[],
+        kindOf: (f: Feature, ring: Polygon) => PublicAreaKind | null,
+        labelOf: (f: Feature) => string,
+      ) => {
+        for (const f of fs) {
+          if (!isCurrentBgt(f)) {
+            history++;
+            continue;
           }
-        } catch {
-          note(
-            quality,
-            "access",
-            "Unpaved and paved terrain could not be loaded; verges may be missed.",
-          );
+          outerRings(f.geometry).forEach((ring, i) => {
+            const kind = kindOf(f, ring);
+            if (kind)
+              out.push({
+                id: bgtId(f, i),
+                kind,
+                outline: ring,
+                label: labelOf(f),
+                ...registered(f),
+              });
+          });
         }
-        try {
-          // Street-name labels are sparse (often one or two per street): look 150 m around, so
-          // the own street's label is found also when it is printed further along.
-          const labels = await ogcItems(
-            OGC.bgt,
-            "openbareruimtelabel",
-            bboxOf(plot.outline, LABEL_SEARCH_M),
-            ctx,
-            fetchFn,
-          );
-          labelsRead = true;
-          allLabels = labels.features
-            .filter((f) => isCurrentBgt(f) && f.geometry?.type === "Point")
-            .map((f) => {
-              const c = f.geometry?.coordinates as number[];
-              return {
-                at: [Number(c[0]), Number(c[1])] as Point,
-                name: str(f.properties.openbareruimtenaam) ?? "",
-              };
-            })
-            .filter((l) => l.name !== "");
-          // Nearest first, so a drawn street name is the one next to the plot.
-          const [cx0, cy0] = address.pointRd;
-          allLabels.sort(
-            (p, q) =>
-              Math.hypot(p.at[0] - cx0, p.at[1] - cy0) - Math.hypot(q.at[0] - cx0, q.at[1] - cy0),
-          );
-          const own = allLabels.filter(
-            (l) => l.name.toLowerCase() === address.street.toLowerCase(),
-          );
-          const inWork = (l: { at: Point }) =>
-            l.at[0] >= work[0] && l.at[0] <= work[2] && l.at[1] >= work[1] && l.at[1] <= work[3];
-          streetLabels = own.filter(inWork);
-          farStreetLabels = own.filter((l) => !inWork(l));
-        } catch {
-          labelsRead = false;
-        }
-        const out: (PublicArea & { label: string; registeredAt?: string })[] = [];
-        let history = 0;
-        const add = (
-          fs: Feature[],
-          kindOf: (f: Feature, ring: Polygon) => PublicAreaKind | null,
-          labelOf: (f: Feature) => string,
-        ) => {
-          for (const f of fs) {
-            if (!isCurrentBgt(f)) {
-              history++;
-              continue;
-            }
-            outerRings(f.geometry).forEach((ring, i) => {
-              const kind = kindOf(f, ring);
-              if (kind)
-                out.push({
-                  id: bgtId(f, i),
-                  kind,
-                  outline: ring,
-                  label: labelOf(f),
-                  ...registered(f),
-                });
-            });
-          }
-        };
-        add(
-          roads.features,
-          (f) => {
-            const functie = str(f.properties.functie) ?? "";
-            // Narrow footpaths may be rear paths, but pavements are narrow too: treat as public (safe).
-            return functie.includes("voetpad") || functie.includes("fietspad")
-              ? "footpath"
-              : "road";
-          },
-          (f) => str(f.properties.functie) ?? "road",
+      };
+      add(
+        roads.features,
+        (f) => {
+          const functie = str(f.properties.functie) ?? "";
+          // Narrow footpaths may be rear paths, but pavements are narrow too: treat as public (safe).
+          return functie.includes("voetpad") || functie.includes("fietspad") ? "footpath" : "road";
+        },
+        (f) => str(f.properties.functie) ?? "road",
+      );
+      // Public green (plantsoen etc.). Private gardens are "erf" in onbegroeidterreindeel, which we do not load.
+      add(
+        green.features,
+        (f) => (str(f.properties.fysiek_voorkomen) === "groenvoorziening" ? "green" : null),
+        (f) => str(f.properties.plus_fysiek_voorkomen) ?? "green",
+      );
+      add(
+        water.features,
+        () => "water",
+        (f) => str(f.properties.type) ?? "water",
+      );
+      const badAreas = out.filter(
+        (a) =>
+          boxGap(a.outline, plot.outline) <= 1 &&
+          distanceBetween(a.outline, plot.outline) <= 1 &&
+          !validatePolygon(a.outline).valid,
+      ).length;
+      if (badAreas > 0) {
+        downgrade(
+          quality,
+          "publicArea",
+          "partial",
+          `${badAreas} street or public-area shape(s) are not clean shapes.`,
         );
-        // Public green (plantsoen etc.). Private gardens are "erf" in onbegroeidterreindeel, which we do not load.
-        add(
-          green.features,
-          (f) => (str(f.properties.fysiek_voorkomen) === "groenvoorziening" ? "green" : null),
-          (f) => str(f.properties.plus_fysiek_voorkomen) ?? "green",
-        );
-        add(
-          water.features,
-          () => "water",
-          (f) => str(f.properties.type) ?? "water",
-        );
-        const badAreas = out.filter(
-          (a) =>
-            boxGap(a.outline, plot.outline) <= 1 &&
-            distanceBetween(a.outline, plot.outline) <= 1 &&
-            !validatePolygon(a.outline).valid,
-        ).length;
-        if (badAreas > 0) {
-          downgrade(
-            quality,
-            "publicArea",
-            "partial",
-            `${badAreas} street or public-area shape(s) are not clean shapes.`,
-          );
-          flag("INVALID_GEOMETRY", INVALID_TEXT);
-        }
-        sources.push({
-          name: "BGT",
-          licence: "CC0",
-          fetchedAt: now(),
-          objects: out.length,
-          complete: roads.complete && green.complete && water.complete,
-        });
-        ctx.summarize(`${out.length} current public areas; ignored ${history} historical records`);
-        // A narrow footpath that touches no road is a candidate rear path (achterpad); a pavement
-        // along a road is not. Either way it stays public (the safe choice); we only flag it
-        // when it borders this plot (see the edge step).
-        const cars = out.filter((a) => isCarSurface(a.label));
-        for (const a of out) {
-          if (a.label !== "voetpad" || widthM(a.outline) >= 2.5) continue;
-          if (
-            !cars.some(
-              (c) =>
-                boxGap(c.outline, a.outline) <= 0.3 && distanceBetween(c.outline, a.outline) <= 0.3,
-            )
+        flag("INVALID_GEOMETRY", INVALID_TEXT);
+      }
+      sources.push({
+        name: "BGT",
+        licence: "CC0",
+        fetchedAt: now(),
+        objects: out.length,
+        complete: roads.complete && green.complete && water.complete,
+      });
+      ctx.summarize(`${out.length} current public areas; ignored ${history} historical records`);
+      // A narrow footpath that touches no road is a candidate rear path (achterpad); a pavement
+      // along a road is not. Either way it stays public (the safe choice); we only flag it
+      // when it borders this plot (see the edge step).
+      const cars = out.filter((a) => isCarSurface(a.label));
+      for (const a of out) {
+        if (a.label !== "voetpad" || widthM(a.outline) >= 2.5) continue;
+        if (
+          !cars.some(
+            (c) =>
+              boxGap(c.outline, a.outline) <= 0.3 && distanceBetween(c.outline, a.outline) <= 0.3,
           )
-            rearPathCandidates.add(a.id);
-        }
-        return out;
-      },
-    );
+        )
+          rearPathCandidates.add(a.id);
+      }
+      return out;
+    });
   } catch {
     downgrade(quality, "publicArea", "missing", "Streets and public areas could not be loaded.");
     flag(
@@ -1237,61 +1218,57 @@ export async function buildPlotContext(
   let roadPoints: { at: Point; name: string }[] = [];
   let roadNote = "";
   try {
-    roadPoints = await tracer.step(
-      "nwb",
-      "Own street (NWB road register)",
-      async (ctx) => {
-        const res = await ogcItems(
-          OGC.nwb,
-          "wegvakken",
-          bboxOf(plot.outline, ROAD_SEARCH_M),
-          ctx,
-          fetchFn,
-        ).catch(() => null);
-        if (!res) {
-          ctx.degrade("road register could not be loaded");
-          return [];
-        }
-        const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
-        const want = norm(address.street);
-        const own = res.features.filter((f) => norm(str(f.properties.stt_naam) ?? "") === want);
-        // Segments whose house-number range (either side) holds this number come first.
-        const holds = (f: Feature) =>
-          (["lnks", "rhts"] as const).some((side) => {
-            const a = Number(f.properties[`e_hnr_${side}`]);
-            const b = Number(f.properties[`l_hnr_${side}`]);
-            const par = str(f.properties[`hnrstr${side}`]) ?? "";
-            const n = address.number;
-            if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return false;
-            if (n < Math.min(a, b) || n > Math.max(a, b)) return false;
-            return par === "O" ? n % 2 === 1 : par === "E" ? n % 2 === 0 : true;
-          });
-        const withNumber = own.filter(holds);
-        const use = withNumber.length ? withNumber : own;
-        const pts: { at: Point; name: string }[] = [];
-        for (const f of use)
-          for (const line of lines(f))
-            for (let i = 0; i + 1 < line.length; i++) {
-              const a = line[i]!;
-              const b = line[i + 1]!;
-              const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-              for (let k = 0; k <= n; k++)
-                pts.push({
-                  at: [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n],
-                  name: str(f.properties.stt_naam) ?? address.street,
-                });
-            }
-        roadNote = withNumber.length
-          ? "the road register's segment of this street that carries this house number"
-          : own.length
-            ? "the road register's centre line of this street"
-            : "";
-        ctx.summarize(
-          `${res.features.length} road segments, ${own.length} of ${address.street}${withNumber.length ? ` (${withNumber.length} with house number ${address.number})` : ""}`,
-        );
-        return pts;
-      },
-    );
+    roadPoints = await tracer.step("nwb", "Own street (NWB road register)", async (ctx) => {
+      const res = await ogcItems(
+        OGC.nwb,
+        "wegvakken",
+        bboxOf(plot.outline, ROAD_SEARCH_M),
+        ctx,
+        fetchFn,
+      ).catch(() => null);
+      if (!res) {
+        ctx.degrade("road register could not be loaded");
+        return [];
+      }
+      const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const want = norm(address.street);
+      const own = res.features.filter((f) => norm(str(f.properties.stt_naam) ?? "") === want);
+      // Segments whose house-number range (either side) holds this number come first.
+      const holds = (f: Feature) =>
+        (["lnks", "rhts"] as const).some((side) => {
+          const a = Number(f.properties[`e_hnr_${side}`]);
+          const b = Number(f.properties[`l_hnr_${side}`]);
+          const par = str(f.properties[`hnrstr${side}`]) ?? "";
+          const n = address.number;
+          if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return false;
+          if (n < Math.min(a, b) || n > Math.max(a, b)) return false;
+          return par === "O" ? n % 2 === 1 : par === "E" ? n % 2 === 0 : true;
+        });
+      const withNumber = own.filter(holds);
+      const use = withNumber.length ? withNumber : own;
+      const pts: { at: Point; name: string }[] = [];
+      for (const f of use)
+        for (const line of lines(f))
+          for (let i = 0; i + 1 < line.length; i++) {
+            const a = line[i]!;
+            const b = line[i + 1]!;
+            const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+            for (let k = 0; k <= n; k++)
+              pts.push({
+                at: [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n],
+                name: str(f.properties.stt_naam) ?? address.street,
+              });
+          }
+      roadNote = withNumber.length
+        ? "the road register's segment of this street that carries this house number"
+        : own.length
+          ? "the road register's centre line of this street"
+          : "";
+      ctx.summarize(
+        `${res.features.length} road segments, ${own.length} of ${address.street}${withNumber.length ? ` (${withNumber.length} with house number ${address.number})` : ""}`,
+      );
+      return pts;
+    });
   } catch {
     roadPoints = [];
   }
@@ -1396,37 +1373,33 @@ export async function buildPlotContext(
   // Neither is critical: missing data downgrades "obstacles", never stops the check.
   const structures: Structure[] = [];
   try {
-    await tracer.step(
-      "bgt-structures",
-      "Other structures (BGT)",
-      async (ctx) => {
-        const res = await ogcItems(OGC.bgt, "overigbouwwerk", work, ctx, fetchFn);
-        if (!res.complete) truncated("obstacles", "structure");
-        for (const f of res.features) {
-          if (!isCurrentBgt(f)) continue;
-          const type = str(f.properties.type) ?? str(f.properties.bgt_type) ?? "other";
-          // "niet-bgt": drawn by the municipality outside the national standard; type unknown.
-          if (type === "niet-bgt") continue;
-          outerRings(f.geometry).forEach((ring, i) => {
-            if (distanceBetween(ring, plot.outline) > 0.5) return;
-            structures.push({
-              id: bgtId(f, i),
-              type,
-              outline: ring,
-              onPlotShare:
-                Math.round(
-                  (intersectionArea(ring, plot.outline) / Math.max(area(ring), 0.01)) * 100,
-                ) / 100,
-            });
+    await tracer.step("bgt-structures", "Other structures (BGT)", async (ctx) => {
+      const res = await ogcItems(OGC.bgt, "overigbouwwerk", work, ctx, fetchFn);
+      if (!res.complete) truncated("obstacles", "structure");
+      for (const f of res.features) {
+        if (!isCurrentBgt(f)) continue;
+        const type = str(f.properties.type) ?? str(f.properties.bgt_type) ?? "other";
+        // "niet-bgt": drawn by the municipality outside the national standard; type unknown.
+        if (type === "niet-bgt") continue;
+        outerRings(f.geometry).forEach((ring, i) => {
+          if (distanceBetween(ring, plot.outline) > 0.5) return;
+          structures.push({
+            id: bgtId(f, i),
+            type,
+            outline: ring,
+            onPlotShare:
+              Math.round(
+                (intersectionArea(ring, plot.outline) / Math.max(area(ring), 0.01)) * 100,
+              ) / 100,
           });
-        }
-        ctx.summarize(
-          structures.length
-            ? structures.map((s) => STRUCTURE_TEXT[s.type] ?? s.type).join(", ")
-            : "none registered on or at the plot",
-        );
-      },
-    );
+        });
+      }
+      ctx.summarize(
+        structures.length
+          ? structures.map((s) => STRUCTURE_TEXT[s.type] ?? s.type).join(", ")
+          : "none registered on or at the plot",
+      );
+    });
   } catch {
     note(quality, "obstacles", "Registered structures (canopies, pools) could not be loaded.");
   }
@@ -1440,16 +1413,12 @@ export async function buildPlotContext(
     carportGate(houseTypeWithin(deriveHouseType(edges), house, otherHomes), otherHomesOnPlot) !==
       null;
   if (noCheck) {
-    await tracer.step(
-      "ahn-obstacles",
-      "Garden obstacles (AHN laser heights)",
-      (ctx) => {
-        ctx.summarize(
-          `not analysed: a ${Math.round(plot.areaM2 / 10000)} ha plot shared with other homes gets no carport check`,
-        );
-        return Promise.resolve(undefined);
-      },
-    );
+    await tracer.step("ahn-obstacles", "Garden obstacles (AHN laser heights)", (ctx) => {
+      ctx.summarize(
+        `not analysed: a ${Math.round(plot.areaM2 / 10000)} ha plot shared with other homes gets no carport check`,
+      );
+      return Promise.resolve(undefined);
+    });
     downgrade(
       quality,
       "obstacles",
@@ -1503,6 +1472,22 @@ export async function buildPlotContext(
         "The national laser height scan could not be loaded, so trees and other obstacles in the garden are unknown.",
       );
     }
+
+  // Garden trees and shrubs are in no register (only street trees are): the laser scan is what
+  // covers them, so vegetation is complete exactly when the scan came through.
+  if (obstacles)
+    note(
+      quality,
+      "vegetation",
+      "Garden trees and shrubs come from the laser scan and the infrared photo; the register adds street trees and hedges.",
+    );
+  else
+    downgrade(
+      quality,
+      "vegetation",
+      "partial",
+      "Without the laser scan only registered street trees and some hedges are known; garden trees and shrubs are not.",
+    );
 
   // 7a. What things are made of (laser echoes, infrared photo) and what stands on the plot line.
   let boundary: PlotContext["boundary"];
@@ -1616,25 +1601,21 @@ export async function buildPlotContext(
   // 7a. Fixed objects in the street (lamp posts, poles, cabinets): the car must drive round them.
   let streetObjects: StreetObject[] | null = null;
   try {
-    streetObjects = await tracer.step(
-      "street-objects",
-      "Street furniture (BGT)",
-      async (ctx) => {
-        const objs = await fetchStreetObjects(work, ctx, fetchFn).catch(() => null);
-        if (!objs) {
-          ctx.degrade("street objects could not be loaded");
-          return null;
-        }
-        const counts: Record<string, number> = {};
-        for (const o of objs) counts[o.kind] = (counts[o.kind] ?? 0) + 1;
-        ctx.summarize(
-          Object.entries(counts)
-            .map(([k, n]) => `${n} ${k}`)
-            .join(", ") || "none",
-        );
-        return objs;
-      },
-    );
+    streetObjects = await tracer.step("street-objects", "Street furniture (BGT)", async (ctx) => {
+      const objs = await fetchStreetObjects(work, ctx, fetchFn).catch(() => null);
+      if (!objs) {
+        ctx.degrade("street objects could not be loaded");
+        return null;
+      }
+      const counts: Record<string, number> = {};
+      for (const o of objs) counts[o.kind] = (counts[o.kind] ?? 0) + 1;
+      ctx.summarize(
+        Object.entries(counts)
+          .map(([k, n]) => `${n} ${k}`)
+          .join(", ") || "none",
+      );
+      return objs;
+    });
   } catch {
     streetObjects = null;
   }

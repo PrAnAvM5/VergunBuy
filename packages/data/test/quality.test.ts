@@ -135,13 +135,7 @@ describe("zero false greens, end to end", () => {
     "access",
     "front",
   ];
-  for (const key of [
-    "bgt/wegdeel",
-    "bag/pand",
-    "3dbag/pand",
-    "bgt/vegetatieobject_punt",
-    "bgt/openbareruimtelabel",
-  ]) {
+  for (const key of ["bgt/wegdeel", "bag/pand", "3dbag/pand", "bgt/vegetatieobject_punt"]) {
     it(`a pass on every domain becomes unknown when ${key} is missing`, async () => {
       const rec = clone(huijbergen());
       delete rec[key];
@@ -151,6 +145,12 @@ describe("zero false greens, end to end", () => {
       expect(gate("pass", ALL, context.quality).outcome).toBe("unknown");
     });
   }
+  it("without street-name labels the front is still found from other evidence", async () => {
+    const rec = clone(huijbergen());
+    delete rec["bgt/openbareruimtelabel"];
+    const { context } = await run(rec, "4635RN", "1");
+    expect(context.quality.front.status).toBe("complete");
+  });
   it("access without street data is unknown, never pass", async () => {
     const rec = clone(huijbergen());
     delete rec["bgt/wegdeel"];
