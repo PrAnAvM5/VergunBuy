@@ -589,20 +589,19 @@ export function vehicleWorlds(
         trees: site.streetTrees,
       }
     : undefined;
-  const world = (gates: Gate[]) =>
-    gates.length
-      ? buildLattice(
-          buildWorld({
-            plot: site.plot,
-            solids,
-            scan: [...scan, ...outsideScan(existingGates)],
-            scanCellM,
-            gates,
-            road,
-          }),
-          car,
-        )
-      : null;
+  const world = (gates: Gate[]) => {
+    if (!gates.length) return null;
+    const w = buildWorld({
+      plot: site.plot,
+      solids,
+      scan: [...scan, ...outsideScan(existingGates)],
+      scanCellM,
+      gates,
+      road,
+    });
+    // Every way in dropped (no road behind any of them): no world, as with no gates at all.
+    return w.gates.length ? buildLattice(w, car) : null;
+  };
   return {
     car,
     params,

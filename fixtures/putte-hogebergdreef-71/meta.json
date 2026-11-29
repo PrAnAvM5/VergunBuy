@@ -1,0 +1,30 @@
+{
+  "address": "Hogebergdreef 71, 4645EZ Putte",
+  "query": {
+    "postcode": "4645EZ",
+    "number": 71
+  },
+  "recordedAt": "2026-11-29",
+  "steps": [
+    "ok find-address: Found Hogebergdreef 71, 4645EZ Putte",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Putte B 2686, 288 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 28 nearby; ignored 1 demolished or invalid",
+    "ok 3dbag-heights: Heights for 29 buildings, height scan of 2024",
+    "ok bgt-trees: 10 registered trees, 2 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 23 current public areas; ignored 32 historical records",
+    "ok classify-edges: 6 edge runs",
+    "ok nwb: 7 road segments, 2 of Hogebergdreef (1 with house number 71)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 2 tall (25.3 m²), 1 medium (11.5 m²), 2 overhanging from next door (7.8 m²) in 151 m² of garden",
+    "ok plot-line: street side: 3 m exit, 0 m open, 16 m hedge, 0 m fence or wall, 0 m unknown; echoes AHN5, 39171 points, infrared photo loaded",
+    "ok street-objects: 5 lamp post",
+    "ok zoning-plans: 8 binding plan(s); on the plot: Wonen - 3, bouwvlak, vrijwaringszone - radar",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 1 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2013-05-08"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT"
+  ]
+}

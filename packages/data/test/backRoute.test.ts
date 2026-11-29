@@ -34,7 +34,13 @@ const freshness = {
 };
 
 describe("no car route through the back garden without a road behind it", () => {
-  for (const name of ["ossendrecht-molenstraat-50", "hoogerheide-oostlaan-91"])
+  for (const name of [
+    "ossendrecht-molenstraat-50",
+    "hoogerheide-oostlaan-91",
+    // Their spots all used to come in over the back edge (footpath, green), none over the front.
+    "woensdrecht-nederheide-31",
+    "putte-hogebergdreef-71",
+  ])
     it(
       name,
       async () => {
