@@ -55,7 +55,7 @@ export async function mountCarport3D(el: HTMLElement, ctx: PlotContext): Promise
   const s: Session = got;
   if (import.meta.env?.DEV) Object.assign(window, { __carport: s });
   el.innerHTML = `<div id="cp-controls"></div><div class="view3d" id="cp-3d"></div>
-    <div class="small muted cp-legend">Drag to rotate · scroll to zoom · right-drag to move. Move or resize the carport in “Carport 2D”; it stays the same here. Buildings from 3D BAG (CC BY 4.0); roads, pavements, verges, street trees and lamp posts from the BGT; objects from the AHN laser scan (plants green, solid things grey, unclear amber); the kerb in front as the laser measured it (lowered stretches yellow).</div>
+    <div class="small muted cp-legend">Drag to rotate · scroll to zoom · right-drag to move. Move or resize the carport in “Carport 2D”; it stays the same here. Buildings from 3D BAG (CC BY 4.0); roads, pavements, verges, street trees and lamp posts from the BGT; objects from the AHN laser scan (plants green, solid things grey, unclear amber).</div>
     <div id="cp-verdict"></div>`;
   const controls = el.querySelector<HTMLElement>("#cp-controls")!;
   const verdictEl = el.querySelector<HTMLElement>("#cp-verdict")!;

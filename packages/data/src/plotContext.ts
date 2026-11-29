@@ -19,11 +19,6 @@
  */
 import { prefetcher, silentCtx } from "./prefetch.ts";
 import {
-  kerbForPieces,
-  kerbLines,
-  kerbProfile,
-  kerbStrips,
-  outwardNormal,
   zoningOnPlot,
   boxGap,
   type KerbWindow,
@@ -87,7 +82,6 @@ import { fetchHeights, type BuildingHeights } from "./sources/threedbag.ts";
 import { fetchHeightGrid } from "./sources/ahn.ts";
 import {
   fetchEchoes,
-  fetchGround,
   fetchMapBarriers,
   fetchNdvi,
   fetchStreetObjects,
@@ -270,16 +264,6 @@ export interface PlotContext {
   /** Per-domain data status; checks that need a non-complete domain cannot pass. */
   quality: DataQuality;
 }
-
-/** BGT road functions with a kerb along their edge (carriageway and parking). */
-const KERB_ROADS = new Set([
-  "rijbaan lokale weg",
-  "rijbaan regionale weg",
-  "rijbaan autoweg",
-  "parkeervlak",
-]);
-/** How far from the plot's street side a kerb is looked for (m). */
-const KERB_NEAR_M = 12;
 
 const IN_USE = new Set([
   "Pand in gebruik",
@@ -1243,51 +1227,6 @@ export async function buildPlotContext(
         const lerp = (t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
         return { a: lerp(r.from), b: lerp(r.to) };
       });
-  // The kerb lines in front of the plot whose laser ground points the kerb step reads. Chosen
-  // from the public edge runs alone (sampled every 4 m), not from the finer street pieces the
-  // plot-line step makes later: the early request and the step's request must be identical, or
-  // the step asks again and waits for the slowest answer of the whole check.
-  const kerbLinesFor = () => {
-    const near: Point[] = streetRunsOf().flatMap((r) => {
-      const n = Math.max(1, Math.ceil(Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]) / 4));
-      return Array.from(
-        { length: n + 1 },
-        (_, i) =>
-          [r.a[0] + ((r.b[0] - r.a[0]) * i) / n, r.a[1] + ((r.b[1] - r.a[1]) * i) / n] as Point,
-      );
-    });
-    const areas = publicAreas ?? [];
-    const roads = areas
-      .filter((a) => a.kind === "road" && KERB_ROADS.has(a.label))
-      .map((a) => a.outline);
-    const beside = [
-      ...areas.filter(
-        (a) => a.kind !== "water" && !KERB_ROADS.has(a.label) && a.label !== "woonerf",
-      ),
-      ...openGround,
-    ].map((a) => a.outline);
-    return [...kerbLines(roads, beside, near, KERB_NEAR_M)]
-      .sort(
-        (p, q) =>
-          Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1]) -
-          Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]),
-      )
-      .slice(0, 20);
-  };
-  // The kerb's laser points are the slowest answer; ask for them now rather than after the
-  // plot-line step (the same kerb lines, so the same request).
-  if (publicAreas) {
-    const kl = kerbLinesFor();
-    if (kl.length)
-      pre.warm((f) =>
-        fetchGround(
-          kl.flatMap((k) => kerbStrips(k)),
-          silentCtx,
-          f,
-        ),
-      );
-  }
-
   // 6b. The own street's centre line from the national road register (NWB): it names every road
   // segment, with house-number ranges per side, so it finds the front also where no street-name
   // label is printed nearby. Never critical: without it the labels and clues are used.
@@ -1678,57 +1617,9 @@ export async function buildPlotContext(
       "Lamp posts and other street objects could not be loaded; the car route may pass through one.",
     );
 
-  // 7a. Kerb height in front of the plot: a lowered kerb is a driveway crossing (laser scan).
-  let kerb: PlotContext["kerb"];
-  const streetPieces = boundary?.pieces.filter((p) => p.side === "street") ?? [];
-  if (publicAreas && streetPieces.length) {
-    try {
-      kerb = await tracer.step(
-        "kerb",
-        "Kerb height in front of the plot: raised or lowered for a driveway (laser scan)",
-        async (ctx) => {
-          const kl = kerbLinesFor();
-          if (!kl.length) {
-            ctx.summarize("no kerb between road and pavement near the plot");
-            return { version: "", windows: [] };
-          }
-          const g = await fetchGround(
-            kl.flatMap((k) => kerbStrips(k)),
-            ctx,
-            fetchFn,
-          ).catch(() => null);
-          if (!g) {
-            ctx.degrade("laser ground points could not be loaded");
-            return undefined;
-          }
-          const windows = kerbProfile(kl, g.points);
-          const hits = kerbForPieces(
-            streetPieces.map((p) => ({
-              a: p.a,
-              b: p.b,
-              out: outwardNormal(plot.outline, p.a, p.b),
-            })),
-            windows,
-            KERB_NEAR_M,
-          );
-          streetPieces.forEach((p, i) => {
-            const h = hits[i];
-            if (!h) return;
-            p.kerb = h.state;
-            p.kerbStepM = h.stepM;
-            if (h.why) p.kerbWhy = h.why;
-          });
-          const n = (st: string) => windows.filter((w) => w.state === st).length * 0.5;
-          ctx.summarize(
-            `${kl.length} kerb lines, ${g.points.length} ground points (${g.version}): ${n("raised")} m raised, ${n("lowered")} m lowered, ${n("unclear")} m unclear`,
-          );
-          return { version: g.version, windows };
-        },
-      );
-    } catch {
-      kerb = undefined;
-    }
-  }
+  // Kerb height is not measured: whether the kerb is lowered is left to the user's own look
+  // (Street View) and the "kerb is lowered" tick box.
+  const kerb: PlotContext["kerb"] = undefined;
 
   // 7b. Legal facts: old zoning plans, monuments, protected views. Never critical: anything
   // missing makes the affected exclusions "unknown", which can never give a green result.

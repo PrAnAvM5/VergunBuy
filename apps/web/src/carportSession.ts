@@ -277,8 +277,8 @@ export function setKerb(s: Session, lowered: boolean): void {
   rechoose(s);
 }
 
-/** The kerb tick: shown for every way in that is not a registered driveway. It starts ticked
- *  where the laser measured a lowered kerb (no kerb, a very low or a sloped one). */
+/** The kerb tick: shown for every way in that is not a registered driveway. Unticked until the
+ *  user, having looked (Street View), says the kerb is lowered there. */
 export function kerbTick(s: Session): { show: boolean; checked: boolean } {
   const via = s.verdict?.access.via ?? null;
   const show = s.kerb !== null || (via !== null && via !== "existing" && via !== "through-barrier");
@@ -537,7 +537,7 @@ export function controlsHtml(s: Session): string {
       const k = kerbTick(s);
       const fronts = frontChoice(s);
       const kerbHtml = k.show
-        ? `<label class="small cp-kerb" title="Look at the kerb where the yellow crossing meets the road. Ticked = lowered to road level (a driveway crossing). ${s.kerb === null ? (k.checked ? "Ticked because the laser measured a lowered kerb here; untick if it is not." : "Not ticked: the laser did not measure a lowered kerb here.") : "Your choice."}"><input type="checkbox" data-act="kerb" ${k.checked ? "checked" : ""}> The kerb is lowered where the car crosses${s.kerb === null && k.checked ? " (laser)" : ""}</label>`
+        ? `<label class="small cp-kerb" title="Look at the kerb in Street View where the yellow crossing meets the road. Tick it if the kerb is lowered to road level there (a driveway crossing)."><input type="checkbox" data-act="kerb" ${k.checked ? "checked" : ""}> The kerb is lowered where the car crosses</label>`
         : "";
       const name = (f: FrontPick) =>
         f === "address-street" ? "Address street" : "Nearest street side";
