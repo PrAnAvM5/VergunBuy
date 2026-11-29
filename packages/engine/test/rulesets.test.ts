@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
@@ -36,8 +36,9 @@ function normalize(s: string): string {
 const asPath = (expressionId: string) => expressionId.replace(/[/@;.-]/g, "_");
 
 const files: string[] = [];
-for (const m of readdirSync(root))
-  for (const activity of readdirSync(join(root, m)))
+const dirs = (p: string) => readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory());
+for (const m of dirs(root))
+  for (const activity of dirs(join(root, m)))
     for (const f of readdirSync(join(root, m, activity))) files.push(join(m, activity, f));
 
 describe.each(files)("rule set %s", (file) => {
