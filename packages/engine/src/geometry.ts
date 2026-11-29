@@ -5,6 +5,9 @@ import polygonClipping from "polygon-clipping";
  * Polygons are open rings: the last point is NOT repeated.
  */
 export type Point = readonly [number, number];
+
+/** Rounds to a nanometre: removes float noise before polygon clipping (see backYardRule). */
+const nano = (v: number) => Math.round(v * 1e9) / 1e9;
 export type Polygon = readonly Point[];
 
 export function signedArea(poly: Polygon): number {
@@ -257,7 +260,8 @@ export function intersectionArea(a: Polygon, b: Polygon): number {
     Math.min(...a.map((p) => p[1]), ...b.map((p) => p[1])),
   ];
   const ring = (p: Polygon): [number, number][] => {
-    const r = p.map((q) => [q[0] - o[0], q[1] - o[1]] as [number, number]);
+    // Snapped to a nanometre: float noise can make the clipping library answer wrongly.
+    const r = p.map((q) => [nano(q[0] - o[0]), nano(q[1] - o[1])] as [number, number]);
     const f = r[0]!;
     r.push([f[0], f[1]]);
     return r;
@@ -357,8 +361,8 @@ export function clipRegions(
   const toGeom = (r: Region) =>
     r.map((part) =>
       [part.outer, ...part.holes].map((ring) => {
-        const rr = ring.map((q) => [q[0], q[1]] as [number, number]);
-        rr.push([ring[0]![0], ring[0]![1]]);
+        const rr = ring.map((q) => [nano(q[0]), nano(q[1])] as [number, number]);
+        rr.push([rr[0]![0], rr[0]![1]]);
         return rr;
       }),
     );

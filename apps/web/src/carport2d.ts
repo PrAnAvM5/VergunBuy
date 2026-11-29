@@ -275,6 +275,11 @@ export async function mountCarport2D(el: HTMLElement, ctx: PlotContext): Promise
       <span><i class="sw" style="background:${COLOUR.red}"></i>not possible</span>
       <span><i class="ln" style="border-color:#1f6fd1;background:#1f6fd122"></i>car's path</span>
       <span><i class="ln dash" style="border-color:#4c8a3a"></i>back yard</span>
+      ${
+        site.exclusions.some((e) => e.state === "depends-on-placement" && e.zones?.length)
+          ? `<span title="A zoning area (for example archaeology or a safety zone) lies on part or all of the plot; a carport inside it is checked against that rule."><i class="sw" style="background:repeating-linear-gradient(45deg,#9a5 0 1.5px,transparent 1.5px 5px);border:1px solid #9a5"></i>zoning area: depends on the spot</span>`
+          : ""
+      }
       <span><i class="sw" style="background:${LAMP_COLOR};border-radius:50%"></i>lamp post</span>
       <span class="muted">Drag to move · corner to resize · round handle turns it (5° steps) · click an object (not a tree) to remove it, even under the carport · plot line and garden colours as in the 2D plan</span>
     </div>

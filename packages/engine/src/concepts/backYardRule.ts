@@ -139,23 +139,28 @@ const ccw = (r: Polygon): Polygon => (signedArea(r) < 0 ? [...r].reverse() : r);
 // --- robust clipping (snap and retry: polygon-clipping can fail on near-touching edges) -----
 const ringOf = (p: Polygon): Ring => p.map((q) => [q[0], q[1]] as [number, number]);
 const poly = (p: Polygon): MP => [[ringOf(p)]];
-const snap = (g: MP): MP =>
+const snapTo = (g: MP, k: number): MP =>
   g.map((pl) =>
-    pl.map((r) => r.map((p) => [Math.round(p[0] * 1000) / 1000, Math.round(p[1] * 1000) / 1000])),
+    pl.map((r) => r.map((p) => [Math.round(p[0] * k) / k, Math.round(p[1] * k) / k])),
   ) as MP;
+const snap = (g: MP): MP => snapTo(g, 1000);
+/** Float noise (edges off straight by ~1e-13 m) can make polygon-clipping return an empty or
+ *  wrong answer without an error (a whole front-yard strip went missing that way). Snapping to
+ *  a nanometre first removes the noise and changes nothing that can be measured. */
+const clean = (g: MP): MP => snapTo(g, 1e9);
 function op(kind: "union" | "intersection" | "difference", a: MP, bs: MP[]): MP {
   const rest = bs.filter((b) => b.length);
   if (!a.length) return kind === "union" && rest.length ? op("union", rest[0]!, rest.slice(1)) : [];
   if (!rest.length) return kind === "intersection" ? [] : a;
   for (let t = 0; t < 3; t++) {
     try {
-      const A = t ? snap(a) : a;
+      const A = t ? snap(a) : clean(a);
       const B = rest.map((b) =>
         t === 2
           ? (snap(b).map((pl) => pl.map((r) => r.map((p) => [p[0] + 7e-4, p[1] + 5e-4]))) as MP)
           : t
             ? snap(b)
-            : b,
+            : clean(b),
       );
       return polygonClipping[kind](A as never, ...(B as never[])) as unknown as MP;
     } catch {

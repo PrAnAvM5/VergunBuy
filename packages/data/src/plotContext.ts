@@ -27,6 +27,7 @@ import {
   centroid,
   classifyEdges,
   contains,
+  carportGate,
   deriveHouseType,
   describeSides,
   sideOfEdge,
@@ -264,6 +265,9 @@ export interface PlotContext {
   /** Per-domain data status; checks that need a non-complete domain cannot pass. */
   quality: DataQuality;
 }
+
+/** Shared plots larger than this skip the garden analysis (no carport check is offered). */
+const BIG_SHARED_PLOT_M2 = 5000;
 
 const IN_USE = new Set([
   "Pand in gebruik",
@@ -1429,52 +1433,76 @@ export async function buildPlotContext(
 
   let obstacles: ObstacleResult | undefined;
   let heightGrid: HeightGrid | undefined;
-  try {
-    obstacles = await tracer.step(
+  // A large plot shared with other homes (a farm, a housing block) gets no carport check, and the
+  // garden and plot-line analysis over hectares took 15 s or more: skipped there.
+  const noCheck =
+    plot.areaM2 > BIG_SHARED_PLOT_M2 &&
+    carportGate(houseTypeWithin(deriveHouseType(edges), house, otherHomes), otherHomesOnPlot) !==
+      null;
+  if (noCheck) {
+    await tracer.step(
       "ahn-obstacles",
       "Trees and other obstacles in the garden (laser height scan)",
-      async (ctx) => {
-        const xs = plot.outline.map((p) => p[0]);
-        const ys = plot.outline.map((p) => p[1]);
-        const grid = await fetchHeightGrid(
-          // 8 m around the plot, so a tree standing next door is seen whole (overhang vs own).
-          [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) + 8, Math.max(...ys) + 8],
-          ctx,
-          fetchFn,
-        );
-        heightGrid = grid;
-        const result = detectObstacles(
-          grid,
-          plot.outline,
-          [...house, ...outbuildings, ...neighbours].map((b) => b.outline),
-        );
-        const n = (k: string) => result.obstacles.filter((o) => o.kind === k).length;
+      (ctx) => {
         ctx.summarize(
-          `${n("tall")} tall (${result.tallM2} m²), ${n("medium")} medium (${result.mediumM2} m²), ${n("overhang")} overhanging from next door (${result.overhangM2} m²) in ${result.yardM2} m² of garden`,
+          `not analysed: a ${Math.round(plot.areaM2 / 10000)} ha plot shared with other homes gets no carport check`,
         );
-        return result;
+        return Promise.resolve(undefined);
       },
     );
-    note(
-      quality,
-      "obstacles",
-      "From the national laser height scan: a snapshot of one date. Trees may have grown or gone since, and a parked car shows up as a medium obstacle.",
-    );
-    if (obstacles.groundFilledShare > 0.5)
-      downgrade(
-        quality,
-        "obstacles",
-        "assumed",
-        "Under most of the garden the scan saw no bare ground (dense trees), so ground height was filled in from around it.",
-      );
-  } catch {
     downgrade(
       quality,
       "obstacles",
       "missing",
-      "The national laser height scan could not be loaded, so trees and other obstacles in the garden are unknown.",
+      "Not analysed: this large plot is shared with other homes, so no carport check is offered.",
     );
-  }
+  } else
+    try {
+      obstacles = await tracer.step(
+        "ahn-obstacles",
+        "Trees and other obstacles in the garden (laser height scan)",
+        async (ctx) => {
+          const xs = plot.outline.map((p) => p[0]);
+          const ys = plot.outline.map((p) => p[1]);
+          const grid = await fetchHeightGrid(
+            // 8 m around the plot, so a tree standing next door is seen whole (overhang vs own).
+            [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) + 8, Math.max(...ys) + 8],
+            ctx,
+            fetchFn,
+          );
+          heightGrid = grid;
+          const result = detectObstacles(
+            grid,
+            plot.outline,
+            [...house, ...outbuildings, ...neighbours].map((b) => b.outline),
+          );
+          const n = (k: string) => result.obstacles.filter((o) => o.kind === k).length;
+          ctx.summarize(
+            `${n("tall")} tall (${result.tallM2} m²), ${n("medium")} medium (${result.mediumM2} m²), ${n("overhang")} overhanging from next door (${result.overhangM2} m²) in ${result.yardM2} m² of garden`,
+          );
+          return result;
+        },
+      );
+      note(
+        quality,
+        "obstacles",
+        "From the national laser height scan: a snapshot of one date. Trees may have grown or gone since, and a parked car shows up as a medium obstacle.",
+      );
+      if (obstacles.groundFilledShare > 0.5)
+        downgrade(
+          quality,
+          "obstacles",
+          "assumed",
+          "Under most of the garden the scan saw no bare ground (dense trees), so ground height was filled in from around it.",
+        );
+    } catch {
+      downgrade(
+        quality,
+        "obstacles",
+        "missing",
+        "The national laser height scan could not be loaded, so trees and other obstacles in the garden are unknown.",
+      );
+    }
 
   // 7a. What things are made of (laser echoes, infrared photo) and what stands on the plot line.
   let boundary: PlotContext["boundary"];

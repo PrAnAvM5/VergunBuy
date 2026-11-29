@@ -1593,6 +1593,9 @@ const ZONE_ORDER: CarportZone[] = ["back", "side", "front"];
  * front so the options differ. Never red: no spot that needs a tree felled or that a car cannot
  * reach. Green ones first, then those that need a permit, a new exit or a check.
  */
+/** In one pick, spots closer than this to one already looked at (same angle) wait. */
+const NEAR_SEEN_M = 1.5;
+
 export function options(
   prep: Prepared,
   size: { widthM: number; lengthM: number },
@@ -1722,6 +1725,7 @@ export function options(
     const q = queues[z];
     let turn = 40;
     const seen: { c: Cand; v: CarportVerdict }[] = [];
+    const later: Cand[] = [];
     let wantTurned = false;
     while (q.length && budget > 0 && turn-- > 0 && seen.length < 8) {
       // Square and turned spots take turns, so a zone where only a turned carport works (a
@@ -1731,6 +1735,19 @@ export function options(
       wantTurned = !wantTurned;
       const c = q.splice(idx, 1)[0]!;
       if (clash(c.pl)) continue;
+      // The spots looked at in one pick are spread out: a near copy of one already looked at
+      // (same angle, under NEAR_SEEN_M away) waits for a later pick, so eight looks are not spent
+      // nudging the same spot along one strip while a better one elsewhere waits.
+      if (
+        seen.some(
+          (x) =>
+            x.c.pl.rotation === c.pl.rotation &&
+            Math.hypot(x.c.pl.x - c.pl.x, x.c.pl.y - c.pl.y) < NEAR_SEEN_M,
+        )
+      ) {
+        later.push(c);
+        continue;
+      }
       // A turned spot right next to one the car could not reach at the same angle is skipped
       // (there are many turned spots; square ones are all tried as before).
       const turned = c.pl.rotation % 90 !== 0;
@@ -1749,14 +1766,19 @@ export function options(
         continue;
       }
       seen.push({ c, v });
-      if (v.colour === "green" || (v.access.via && VIA_RANK[v.access.via] <= 1)) break;
+      // Stop early only on a green spot: an amber one with a good way in can still hide a green
+      // spot right behind it, which the spacing rule would then keep out of later picks.
+      if (v.colour === "green") break;
     }
-    if (!seen.length) return;
+    if (!seen.length) {
+      q.unshift(...later);
+      return;
+    }
     const order = (v: CarportVerdict) =>
       (v.colour === "green" ? 0 : 10) + VIA_RANK[v.access.via ?? "through-barrier"];
     const pick = seen.reduce((b, x) => (order(x.v) < order(b.v) ? x : b));
     chosen.push(pick);
-    q.unshift(...seen.filter((x) => x !== pick).map((x) => x.c));
+    q.unshift(...seen.filter((x) => x !== pick).map((x) => x.c), ...later);
   };
   // Take turns between zones until enough options or nothing left.
   while (chosen.length < max && budget > 0 && ZONE_ORDER.some((z) => queues[z].length)) {
