@@ -75,8 +75,17 @@ describe("findAddress", () => {
     await expect(result).rejects.toMatchObject({ code: "ADDRESS_NOT_FOUND" });
   });
 
-  it("asks for the addition when a number has several addresses", async () => {
-    const { result } = await run(respond(solr([doc(), doc({ huisletter: "A" })])));
+  it("takes the plain number when it exists next to lettered ones (5 next to 5A)", async () => {
+    const { result } = await run(
+      respond(solr([doc({ huisletter: "A", adresseerbaarobject_id: "x" }), doc()])),
+    );
+    expect((await result).addition ?? "").toBe("");
+  });
+
+  it("asks for the addition when only lettered addresses have the number", async () => {
+    const { result } = await run(
+      respond(solr([doc({ huisletter: "A" }), doc({ huisletter: "B" })])),
+    );
     await expect(result).rejects.toMatchObject({ code: "ADDRESS_AMBIGUOUS" });
   });
 
