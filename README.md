@@ -1,81 +1,227 @@
 # VergunBuy
 
-Check where a renovation fits on a real Dutch plot, using public data and versioned municipal rules.
-v1: **carports** (single and double), **real addresses**, **one municipality (Woensdrecht)**.
+**See what fits on a Dutch plot before you buy or build.**
 
-Built to be transparent: every result can be traced back to the data, the definition and the rule
-that produced it.
+VergunBuy takes a real address and works out where a carport can stand on that plot, whether it
+needs a permit, and why. It reads only open government data, applies the municipality's own rules
+from a versioned file, and shows every step, source and rule behind each answer.
+
+[![CI](https://github.com/PrAnAvM5/VergunBuy/actions/workflows/ci.yml/badge.svg)](https://github.com/PrAnAvM5/VergunBuy/actions/workflows/ci.yml)
+[![Deploy site](https://github.com/PrAnAvM5/VergunBuy/actions/workflows/pages.yml/badge.svg)](https://github.com/PrAnAvM5/VergunBuy/actions/workflows/pages.yml)
+
+**Live site:** https://pranavm5.github.io/VergunBuy/
+
+> Pilot scope: the municipality of **Woensdrecht** (Hoogerheide, Huijbergen, Ossendrecht, Putte,
+> Woensdrecht) and one renovation type, **carports**. VergunBuy gives information, not legal advice.
+
+![Carport planner: numbered spots, car route, legend and rule checks](docs/images/carport-2d.png)
+
+---
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Principles](#principles)
+- [How it works](#how-it-works)
+- [Repository layout](#repository-layout)
+- [Data sources](#data-sources)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [Testing and validation](#testing-and-validation)
+- [Deployment and automation](#deployment-and-automation)
+- [Known limitations](#known-limitations)
+- [Further documentation](#further-documentation)
+
+## What it does
+
+| Feature            | Description                                                                                                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Address lookup     | Postcode + house number (and addition) → the house, its plot and its surroundings, live, in about 2 to 5 seconds.                                                                                    |
+| Plot views         | Aerial map, 2D plan with measured front yard and garden, and a 3D view built from 3D BAG and the national laser scan.                                                                                |
+| Carport planner    | Finds up to six spots for a single, double or custom carport, plans a real car route to each, and colours them green, amber or red. Drag, resize and turn a carport to test your own spot.           |
+| Rule checks        | About 18 checks per spot in six groups: fit and car access, permit-free (art. 22.27), allowed by law (art. 22.36), exceptions (22.28, 22.38, 22.39), building rules (Bbl 2.25) and rules up to date. |
+| Manual corrections | Remove shrubs, sheds and fences the owner could clear; confirm a lowered kerb from Street View; pick the front door on a corner house. The verdict updates at once.                                  |
+| Carport 3D         | Seven carport styles and six car types, with an animated drive in and out.                                                                                                                           |
+| System view        | Every pipeline step with its timing and status, data completeness per domain, every data source used and the flags raised.                                                                           |
+| How it works       | An animated data-flow diagram of the whole system, showing what each part found for the last address checked.                                                                                        |
+| Recorded examples  | 60 real homes stored with every data response, replayed offline with identical results.                                                                                                              |
+
+## Principles
+
+- **Zero false greens.** A spot is green only when every check passes on complete data. Missing
+  data makes a check _unknown_, shown as amber with the reason.
+- **Deterministic, no AI.** The same input always gives the same answer.
+- **Rules are data.** The law lives in a dated JSON ruleset. Each rule cites its document, article
+  and version, and a daily job checks that the rules in force have not changed.
+- **Everything is inspectable.** Every fact carries its source and certainty; every verdict links to
+  its rule and data; every lookup records a full trace.
+- **Data first, questions last.** The user is only asked what public data cannot answer.
 
 ## How it works
 
-```
-address ──▶ facts ──▶ legal concepts ──▶ rules ──▶ result per position
-            (data)    (Bbl definitions)  (versioned)  pass · fail · unknown
-```
+![How it works: the data-flow diagram in the app](docs/images/how-it-works.png)
 
-| Layer          | What it holds                                                                                                                           | Where                                           |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Facts          | Plot, house, neighbours, public area, trees, exits. Each fact has a **certainty**: measured, derived, assumed, user-answered or unknown | `packages/data`, `packages/engine/src/facts.ts` |
-| Legal concepts | Plot edge classes, hoofdgebouw, voorkant, achtererfgebied, bebouwingsgebied, 1 m buffer                                                 | `packages/engine/src/concepts`                  |
-| Rules          | Public-law rules (bruidsschat, local plan, Bbl) decide the verdict; civil-law checks are advisory only                                  | `rulesets/<municipality>/<date>.json`           |
-| Trace          | Every request records each pipeline step, its upstream calls, timing and status                                                         | `packages/engine/src/trace.ts`                  |
-
-Principles:
-
-- **Zero false greens.** A position is green only when every hard check passes on known data.
-  Missing data gives "unknown", shown as amber with the reason.
-- **Data first, questions last.** The user is only asked what public data cannot answer.
-- **Rules are data.** Each rule cites its source document, article and version.
-- **Everything is inspectable.** The API returns the trace with every response, including errors.
-
-## Repository
-
-```
-apps/api           HTTP API (Hono) – Vercel Functions in production, Node locally
-apps/web           Frontend (the MVP source is in apps/web/legacy until it is ported)
-packages/engine    Pure TypeScript engine, runs in the browser and on the server
-packages/data      Adapters for PDOK, BAG, BRK, BGT, 3D BAG and DSO
-rulesets           Versioned rule files per municipality
-fixtures           Recorded API responses for the hand-checked test plots
-docs/adr           Architecture decision records
-scripts            Live API contract check
-```
-
-## Run it
-
-Requires Node 22 and pnpm 10.
-
-```sh
-pnpm install
-pnpm check            # lint, formatting, typecheck, tests
-pnpm dev:api          # http://localhost:8787/api/health
-pnpm --filter @vergunbuy/web dev   # the web app on http://localhost:5173
-pnpm contract-check   # calls the real public APIs (needs internet)
+```mermaid
+flowchart LR
+  subgraph Public["Public data (open registers)"]
+    PDOK["PDOK: BAG · BRK · BGT · NWB"]
+    H["3D BAG · AHN height grid · infrared photo · RCE"]
+  end
+  subgraph Server["Our server (Vercel, Frankfurt)"]
+    L["Laser point reader"]
+    P["Permit search"]
+    R["Rule documents (DSO)"]
+  end
+  subgraph Prepared["Prepared files (GitHub Actions)"]
+    Z["Zoning tiles · rule snapshot"]
+  end
+  subgraph Browser["Your browser"]
+    D["Data layer<br/>parallel requests, buffered answers"]
+    M["Site model<br/>edges · back yard · objects · zones"]
+    S["Spot search<br/>positions · car routes"]
+    C["Rule checks<br/>dated ruleset"]
+    V["Verdict and views"]
+  end
+  PDOK --> D
+  H --> D
+  L --> D
+  P --> D
+  R --> D
+  Z --> D
+  D --> M --> S --> C --> V
 ```
 
-Try `/api/search?postcode=<postcode>&number=<house number>` with any Woensdrecht address.
+A lookup runs in six stages, all in the browser except for the few requests that need a key or
+heavy processing:
 
-## API
+1. **Address and plot.** The address, its building and the plot outline (Locatieserver, BAG, BRK).
+2. **Fetch everything.** As soon as the plot is known, every request that only needs the plot
+   starts at once. Answers are buffered on arrival; a public service that hangs is asked a second
+   time after 2.5 s.
+3. **Heavy reads.** Our server reads only the laser points near the plot, searches the municipal
+   publications for permits, and checks the rule register.
+4. **Site model.** Each plot edge is classified (street, neighbour, ditch), the front of the house is
+   found and the back yard is drawn as the municipality draws it. Garden objects come from the
+   laser scan and the infrared photo.
+5. **Spots and checks.** Carport positions and angles are tried across the plot (up to 240
+   evaluations), each with a planned car route and every rule check.
+6. **Verdict.** Green, amber or red per spot, with the reason, the article and the data behind
+   each check.
 
-| Endpoint                                      | Returns                                 |
-| --------------------------------------------- | --------------------------------------- |
-| `GET /api/health`                             | Status and version                      |
-| `GET /api/search?postcode=&number=&addition=` | Address with BAG ids and RD coordinates |
+## Repository layout
 
-Every response is `{ data?, error?, trace, requestId }`. Errors have a stable `code`
-(e.g. `ADDRESS_NOT_FOUND`, `OUTSIDE_PILOT`, `UPSTREAM_TIMEOUT`) and a message safe to show users.
+A TypeScript monorepo managed with pnpm workspaces.
+
+| Path                                     | What it holds                                                                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [`apps/web`](apps/web)                   | The web app (Vite, OpenLayers, Three.js), deployed to GitHub Pages.                                              |
+| [`apps/api`](apps/api)                   | A small HTTP API (Hono) on Vercel for what a browser cannot do: keyed APIs, laser point clouds, permit search.   |
+| [`packages/engine`](packages/engine)     | The rules engine: pure, browser-safe TypeScript. Facts, legal concepts, carport spot search, rule checks, trace. |
+| [`packages/data`](packages/data)         | Data adapters and the lookup pipeline: fetches, validates and assembles the plot context.                        |
+| [`rulesets`](rulesets)                   | Versioned rule files per municipality and activity.                                                              |
+| [`fixtures`](fixtures)                   | Recorded data responses for hand-checked homes, used by the tests.                                               |
+| [`reports`](reports)                     | Validation runs on random homes (results, aerial check images, recordings).                                      |
+| [`scripts`](scripts)                     | Recording, validation, zoning build, rule monitoring and diagnostic scripts.                                     |
+| [`docs`](docs)                           | Architecture decision records and images.                                                                        |
+| [`.github/workflows`](.github/workflows) | CI, deployment, scheduled checks and manual data jobs.                                                           |
 
 ## Data sources
 
-PDOK Locatieserver, BAG, BRK Kadastrale kaart, BGT (via PDOK), 3D BAG (CC BY 4.0), DSO
-Omgevingsdocumenten. Plot boundaries from the BRK are indicative, not legal boundaries.
+| Source                                 | Used for                                                                         | Licence       |
+| -------------------------------------- | -------------------------------------------------------------------------------- | ------------- |
+| PDOK Locatieserver                     | Address search                                                                   | CC0           |
+| BAG                                    | Buildings, addresses, use, build year                                            | CC0           |
+| BRK cadastral map                      | Plot outlines (indicative, not legal boundaries)                                 | CC BY 4.0     |
+| BGT                                    | Streets, pavements, green, water, fences, structures, street furniture           | CC0           |
+| NWB road register                      | Street names and the front of the plot                                           | CC0           |
+| 3D BAG                                 | Building heights and roof shapes                                                 | CC BY 4.0     |
+| AHN (height grid and point cloud)      | Trees, shrubs and unregistered objects; plants vs solid objects on the plot line | CC0           |
+| Infrared aerial photo (Beeldmateriaal) | Plant index: living vegetation vs paving                                         | CC BY 4.0     |
+| Ruimtelijke Plannen                    | Old zoning plans: zones, safety and archaeology areas                            | Open data     |
+| RCE heritage registers                 | National monuments and protected town and village views                          | Open data     |
+| Woensdrecht monument list              | Municipal monuments (versioned file in the repo)                                 | Open data     |
+| Municipal publications                 | Permit history on the plot, from 2015                                            | Public domain |
+| DSO (Omgevingsloket)                   | Which rule documents and drafts are in force                                     | Open data     |
 
-## Live site
+## Getting started
 
-https://pranavm5.github.io/VergunBuy/ (deployed from `main` by GitHub Actions). The site calls the
-public PDOK services directly from the browser (they allow it). A server is only needed once secret
-keys (DSO) are involved. Add `?demo` to a check URL to replay a recorded real response set.
+**Requirements:** Node 22 or later and pnpm 10.
 
-## Status
+```sh
+pnpm install
 
-Early development. Results are not legal advice.
+pnpm --filter @vergunbuy/web dev    # web app on http://localhost:5173
+pnpm dev:api                        # API on http://localhost:8787/api/health
+
+pnpm check                          # lint, formatting, typecheck and all tests
+pnpm contract-check                 # calls the real public APIs (needs internet)
+```
+
+Recorded example homes replay offline: open **Examples** in the app, or add
+`?rec=<batch>/<home>` to a check URL.
+
+## Configuration
+
+The web app needs no configuration. The API reads its settings from environment variables, set in
+the Vercel project (never in code):
+
+| Variable          | Purpose                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| `DSO_API_KEY`     | DSO (Omgevingsloket) API key, for the rule documents in force.                       |
+| `RP_API_KEY`      | Ruimtelijke Plannen API key, the fallback when the prebuilt zoning file has no tile. |
+| `ALLOWED_ORIGINS` | CORS allowlist. Defaults to the live site and local development ports.               |
+| `APP_VERSION`     | Version reported by `/api/health`.                                                   |
+
+Keys are only ever read on the server. Responses and logs never contain them.
+
+## Testing and validation
+
+| Layer                               | What it covers                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Unit and integration tests (Vitest) | 245 tests: geometry, back-yard rule, edges, kerb, zoning, address matching, car access, spot search, prefetching. Run on every push. |
+| Recorded fixtures                   | Hand-checked homes with every data response stored; the full pipeline runs offline in the tests.                                     |
+| Recorded example homes              | 60 homes from three validation runs, replayed in the app and by `scripts/carport-report.ts`.                                         |
+| Validation runs                     | Random homes across the five villages, with aerial check images (`reports/validation-*`).                                            |
+| Contract check                      | Weekly calls to the live public APIs to catch changes in their responses.                                                            |
+
+## Deployment and automation
+
+| Workflow                            | Trigger                      | What it does                                                                                                |
+| ----------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| CI                                  | Every push                   | Lint, formatting, typecheck, tests.                                                                         |
+| Deploy site                         | Push to `main`               | Builds the web app, adds the zoning tiles from the `zoning-woensdrecht` release, publishes to GitHub Pages. |
+| DSO daily snapshot                  | Daily                        | Records which rule documents and drafts are in force; flags rules that drifted.                             |
+| Weekly checks                       | Mondays                      | Contract check against the live public APIs.                                                                |
+| Check the live server               | After each Vercel deployment | Smoke test of the deployed API.                                                                             |
+| Build the zoning file               | Manual                       | Rebuilds the Woensdrecht zoning tiles and publishes them as a release.                                      |
+| Record address / Re-record examples | Manual                       | Records data responses for new or existing example homes.                                                   |
+| Validation run                      | Manual                       | Runs the live pipeline on random homes and writes a report.                                                 |
+| Probes                              | Manual                       | Diagnostic probes of the data services (DSO, Ruimtelijke Plannen, AHN).                                     |
+
+The API deploys to Vercel (region `fra1`) when `apps/api`, `packages` or the lockfile change.
+
+## Known limitations
+
+- **Laser data is from 2024 (AHN5).** Newer sheds, felled trees or new paving do not show. The API
+  switches to AHN6 automatically once it is published.
+- **Permit history starts in 2015.** Older extensions can look like part of the original house.
+- **Kerb height is not measured.** Whether a kerb is lowered is confirmed by the user.
+- **External safety** can show that a plot is near zoning that _could_ hold a risky installation,
+  not whether one is there.
+- **Old zoning plan rules are not read.** Inside a safety zone or pipeline strip, the old plan decides.
+- **One municipality, one renovation type.** The engine and pipeline are generic; each municipality
+  needs its zoning file, monument list and any local rules.
+
+## Further documentation
+
+- [Architecture decision records](docs/adr/README.md)
+- [Web app](apps/web/README.md) · [API](apps/api/README.md)
+- [Rules engine](packages/engine/README.md) · [Data pipeline](packages/data/README.md)
+- [Rulesets](rulesets/README.md) · [Fixtures](fixtures/README.md) · [Scripts](scripts/README.md) ·
+  [Validation reports](reports/README.md)
+
+---
+
+VergunBuy was built for the Data Intrapreneurship in Action course (JADS, 2026). Plot boundaries are
+indicative and results are not legal advice. For certainty, ask the municipality or use the official
+Vergunningcheck in the Omgevingsloket.
