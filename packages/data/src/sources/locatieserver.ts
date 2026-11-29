@@ -105,10 +105,13 @@ export async function findAddress(
     const extra = `${d.huisletter ?? ""}${d.huisnummertoevoeging ?? ""}`.toLowerCase();
     return wanted === undefined ? true : extra === wanted;
   });
-  const doc = matches[0];
+  // No letter or addition given and the plain number exists (next to 5a, 5b): that one is meant.
+  const plain = matches.filter((d) => !d.huisletter && !d.huisnummertoevoeging);
+  const doc = wanted === undefined && plain.length === 1 ? plain[0] : matches[0];
   if (!doc) throw new SafeError("ADDRESS_NOT_FOUND", "We could not find that address.");
   if (
     wanted === undefined &&
+    plain.length !== 1 &&
     matches.length > 1 &&
     matches.some((d) => d.huisletter || d.huisnummertoevoeging)
   ) {
