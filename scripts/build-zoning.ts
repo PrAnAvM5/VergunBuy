@@ -21,10 +21,10 @@ import {
 import { gunzipSync, gzipSync } from "node:zlib";
 import {
   assessExclusions,
-  intersectionArea,
   regionOf,
   safeClip,
   Tracer,
+  zoningOnPlot,
   type Region,
 } from "@vergunbuy/engine";
 import {
@@ -372,7 +372,7 @@ summary(
           [
             ...new Set(
               zz.objects
-                .filter((o) => o.outlines.some((p) => intersectionArea(p, ctx.plot.outline) > 0.05))
+                .filter((o) => zoningOnPlot(o, ctx.plot.outline).length > 0)
                 .map((o) => `${o.kind}:${o.name}`),
             ),
           ]

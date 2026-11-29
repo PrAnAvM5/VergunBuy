@@ -24,6 +24,7 @@ import {
   kerbProfile,
   kerbStrips,
   outwardNormal,
+  zoningOnPlot,
   type KerbWindow,
   area,
   assessAccess,
@@ -1732,9 +1733,7 @@ export async function buildPlotContext(
         "Old zoning plans at and around the plot (Ruimtelijke Plannen)",
         async (ctx) => {
           const z = await fetchZoning(plot.outline, ctx, fetchFn);
-          const at = z.objects.filter((o) =>
-            o.outlines.some((p) => intersectionArea(p, plot.outline) > 0.05),
-          );
+          const at = z.objects.filter((o) => zoningOnPlot(o, plot.outline).length > 0);
           ctx.summarize(
             `${z.plans.length} binding plan(s); on the plot: ${[...new Set(at.map((o) => o.name))].join(", ") || "nothing"}${z.status === "complete" ? "" : " (incomplete)"}`,
           );
