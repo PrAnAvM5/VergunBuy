@@ -278,6 +278,9 @@ input[type="text"]:focus {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
+.demo-list .pill {
+  align-self: start;
+}
 .demo-hint {
   grid-column: 1 / -1;
   font-size: var(--fs-sm);
