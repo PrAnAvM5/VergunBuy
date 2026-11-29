@@ -1,3 +1,5 @@
+import { esc } from "../format.ts";
+import { lastLive } from "../remember.ts";
 import { DEMO } from "../run.ts";
 
 export function renderHome(root: HTMLElement): void {
@@ -12,6 +14,13 @@ export function renderHome(root: HTMLElement): void {
         <div><label for="ad">Addition</label><input type="text" id="ad" placeholder="a" maxlength="6" /></div>
       </form>
       <div class="field-error" id="err" role="alert"></div>
+      ${(() => {
+        const back = lastLive();
+        const m = back?.match(/#\/(?:check|plot)\/([^/?]+)\/([^/?]+)(?:\/([^/?]+))?/);
+        return back && m
+          ? `<p><a class="btn" href="${esc(back)}">← Back to ${esc(decodeURIComponent(m[1]!))} ${esc(decodeURIComponent(m[2]!))}${m[3] ? esc(decodeURIComponent(m[3])) : ""}</a></p>`
+          : "";
+      })()}
       <div class="search-actions">
         <button class="btn-primary" form="search" type="submit">Check this address</button>
         <a class="btn" href="#/check/${DEMO.postcode}/${DEMO.number}?demo">Try a recorded example</a>
