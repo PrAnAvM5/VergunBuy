@@ -7,7 +7,7 @@
       "address": "Kooiweg 28, 4631SZ Hoogerheide",
       "postcode": "4631SZ",
       "number": 28,
-      "pipelineMs": 4402,
+      "pipelineMs": 3420,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 3992,
@@ -52,14 +52,14 @@
           ]
         }
       },
-      "planMs": 15026
+      "planMs": 11669
     },
     {
       "village": "Hoogerheide",
       "address": "Pr Hendrikstraat 21, 4631KA Hoogerheide",
       "postcode": "4631KA",
       "number": 21,
-      "pipelineMs": 3802,
+      "pipelineMs": 5562,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 761,
@@ -100,14 +100,14 @@
           "notPass": []
         }
       },
-      "planMs": 4107
+      "planMs": 3288
     },
     {
       "village": "Hoogerheide",
       "address": "St Lucasplein 104, 4631LR Hoogerheide",
       "postcode": "4631LR",
       "number": 104,
-      "pipelineMs": 5519,
+      "pipelineMs": 4947,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 3063,
@@ -119,7 +119,7 @@
       "address": "de Wilg 49, 4631DD Hoogerheide",
       "postcode": "4631DD",
       "number": 49,
-      "pipelineMs": 3393,
+      "pipelineMs": 2367,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 145,
@@ -164,14 +164,14 @@
           ]
         }
       },
-      "planMs": 3786
+      "planMs": 2979
     },
     {
       "village": "Hoogerheide",
       "address": "Maststraat 51, 4631EP Hoogerheide",
       "postcode": "4631EP",
       "number": 51,
-      "pipelineMs": 3345,
+      "pipelineMs": 3449,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 1303,
@@ -183,7 +183,7 @@
       "address": "Hugo de Grootstraat 16, 4631GJ Hoogerheide",
       "postcode": "4631GJ",
       "number": 16,
-      "pipelineMs": 3107,
+      "pipelineMs": 2941,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 436,
@@ -194,8 +194,8 @@
         "asIs": {
           "best": "amber",
           "greens": 0,
-          "ambers": 5,
-          "zones": "af ab ab ab ab",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "no-tree",
             "car-route",
@@ -206,8 +206,8 @@
         "cleared": {
           "best": "amber",
           "greens": 0,
-          "ambers": 5,
-          "zones": "af af ab ab ab",
+          "ambers": 2,
+          "zones": "af af",
           "notPass": [
             "car-route",
             "back-yard"
@@ -216,8 +216,8 @@
         "kerb": {
           "best": "amber",
           "greens": 0,
-          "ambers": 5,
-          "zones": "af ab ab ab ab",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "no-tree",
             "car-route",
@@ -228,21 +228,21 @@
         "both": {
           "best": "amber",
           "greens": 0,
-          "ambers": 5,
-          "zones": "af af ab ab ab",
+          "ambers": 2,
+          "zones": "af af",
           "notPass": [
             "back-yard"
           ]
         }
       },
-      "planMs": 3462
+      "planMs": 2476
     },
     {
       "village": "Hoogerheide",
       "address": "Meulenblock 14, 4631ZZ Hoogerheide",
       "postcode": "4631ZZ",
       "number": 14,
-      "pipelineMs": 3374,
+      "pipelineMs": 5403,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 1928,
@@ -254,7 +254,7 @@
       "address": "Huijgensstraat 85, 4631GM Hoogerheide",
       "postcode": "4631GM",
       "number": 85,
-      "pipelineMs": 1943,
+      "pipelineMs": 1990,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 140,
@@ -299,14 +299,14 @@
           ]
         }
       },
-      "planMs": 820
+      "planMs": 625
     },
     {
       "village": "Hoogerheide",
       "address": "Keesomstraat 3, 4631GX Hoogerheide",
       "postcode": "4631GX",
       "number": 3,
-      "pipelineMs": 1900,
+      "pipelineMs": 1902,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 144,
@@ -351,14 +351,14 @@
           ]
         }
       },
-      "planMs": 1899
+      "planMs": 1460
     },
     {
       "village": "Hoogerheide",
       "address": "Pr Hendrikstraat 36, 4631KC Hoogerheide",
       "postcode": "4631KC",
       "number": 36,
-      "pipelineMs": 2638,
+      "pipelineMs": 2539,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 306,
@@ -409,14 +409,14 @@
           ]
         }
       },
-      "planMs": 3693
+      "planMs": 2725
     },
     {
       "village": "Hoogerheide",
       "address": "Buys Ballotstraat 5, 4631GV Hoogerheide",
       "postcode": "4631GV",
       "number": 5,
-      "pipelineMs": 2329,
+      "pipelineMs": 2179,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 172,
@@ -425,47 +425,43 @@
       "clearable": 6,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "car-route",
-            "area"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "area"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "area"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "area"
+            "no spot"
           ]
         }
       },
-      "planMs": 6720
+      "planMs": 4010
     },
     {
       "village": "Hoogerheide",
@@ -473,7 +469,7 @@
       "postcode": "4631NE",
       "number": 16,
       "addition": "2A7",
-      "pipelineMs": 7050,
+      "pipelineMs": 6544,
       "access": "registered",
       "houseType": "unit",
       "plotM2": 519,
@@ -485,7 +481,7 @@
       "address": "Antwerpsestraatweg 105, 4631RA Hoogerheide",
       "postcode": "4631RA",
       "number": 105,
-      "pipelineMs": 3166,
+      "pipelineMs": 3058,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 902,
@@ -539,14 +535,14 @@
           ]
         }
       },
-      "planMs": 2879
+      "planMs": 2269
     },
     {
       "village": "Hoogerheide",
       "address": "Antwerpsestraatweg 92, 4631RB Hoogerheide",
       "postcode": "4631RB",
       "number": 92,
-      "pipelineMs": 5140,
+      "pipelineMs": 3072,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 485,
@@ -555,52 +551,50 @@
       "clearable": 7,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 1569
+      "planMs": 484
     },
     {
       "village": "Hoogerheide",
       "address": "Minckelersweg 90, 4631HL Hoogerheide",
       "postcode": "4631HL",
       "number": 90,
-      "pipelineMs": 3125,
+      "pipelineMs": 3951,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 132,
@@ -651,14 +645,14 @@
           ]
         }
       },
-      "planMs": 1752
+      "planMs": 1272
     },
     {
       "village": "Hoogerheide",
       "address": "Lammertiende 1, 4631ML Hoogerheide",
       "postcode": "4631ML",
       "number": 1,
-      "pipelineMs": 5255,
+      "pipelineMs": 4491,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 3682,
@@ -671,7 +665,7 @@
       "postcode": "4631NP",
       "number": 14,
       "addition": "d",
-      "pipelineMs": 2560,
+      "pipelineMs": 2621,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 899,
@@ -685,7 +679,7 @@
       "address": "de Wilg 38, 4631DC Hoogerheide",
       "postcode": "4631DC",
       "number": 38,
-      "pipelineMs": 4210,
+      "pipelineMs": 3691,
       "access": "registered",
       "houseType": "semi-or-end",
       "plotM2": 1717,
@@ -697,7 +691,7 @@
       "address": "Molenstraat 3, 4631EM Hoogerheide",
       "postcode": "4631EM",
       "number": 3,
-      "pipelineMs": 4699,
+      "pipelineMs": 4404,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 759,
@@ -710,7 +704,7 @@
       "postcode": "4631BB",
       "number": 75,
       "addition": "a",
-      "pipelineMs": 5687,
+      "pipelineMs": 4820,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 277,
@@ -755,14 +749,14 @@
           ]
         }
       },
-      "planMs": 2898
+      "planMs": 2446
     },
     {
       "village": "Hoogerheide",
       "address": "Edward Jennerstraat 35, 4631LA Hoogerheide",
       "postcode": "4631LA",
       "number": 35,
-      "pipelineMs": 4485,
+      "pipelineMs": 2409,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 168,
@@ -816,14 +810,14 @@
           ]
         }
       },
-      "planMs": 1658
+      "planMs": 1189
     },
     {
       "village": "Hoogerheide",
       "address": "Minckelersweg 61, 4631HH Hoogerheide",
       "postcode": "4631HH",
       "number": 61,
-      "pipelineMs": 3898,
+      "pipelineMs": 1981,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 596,
@@ -868,14 +862,14 @@
           ]
         }
       },
-      "planMs": 4227
+      "planMs": 2809
     },
     {
       "village": "Hoogerheide",
       "address": "de Berk 15, 4631AS Hoogerheide",
       "postcode": "4631AS",
       "number": 15,
-      "pipelineMs": 5009,
+      "pipelineMs": 4354,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 219,
@@ -922,14 +916,14 @@
           ]
         }
       },
-      "planMs": 1624
+      "planMs": 1245
     },
     {
       "village": "Hoogerheide",
       "address": "Hof van Holland 13, 4631VZ Hoogerheide",
       "postcode": "4631VZ",
       "number": 13,
-      "pipelineMs": 4937,
+      "pipelineMs": 3136,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 670,
@@ -942,7 +936,7 @@
       "postcode": "4631SZ",
       "number": 40,
       "addition": "d705",
-      "pipelineMs": 446,
+      "pipelineMs": 161,
       "error": "We could not find that address."
     },
     {
@@ -950,7 +944,7 @@
       "address": "Minckelersweg 35, 4631HG Hoogerheide",
       "postcode": "4631HG",
       "number": 35,
-      "pipelineMs": 2093,
+      "pipelineMs": 1737,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 304,
@@ -997,14 +991,14 @@
           ]
         }
       },
-      "planMs": 3582
+      "planMs": 2797
     },
     {
       "village": "Hoogerheide",
       "address": "Doelstraat 19, 4631RH Hoogerheide",
       "postcode": "4631RH",
       "number": 19,
-      "pipelineMs": 3981,
+      "pipelineMs": 3792,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 673,
@@ -1051,14 +1045,14 @@
           ]
         }
       },
-      "planMs": 5490
+      "planMs": 4367
     },
     {
       "village": "Hoogerheide",
       "address": "Canadalaan 5, 4631NT Hoogerheide",
       "postcode": "4631NT",
       "number": 5,
-      "pipelineMs": 5687,
+      "pipelineMs": 5392,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 1138,
@@ -1110,14 +1104,14 @@
           ]
         }
       },
-      "planMs": 3508
+      "planMs": 2772
     },
     {
       "village": "Hoogerheide",
       "address": "Arendsberg 5, 4631VA Hoogerheide",
       "postcode": "4631VA",
       "number": 5,
-      "pipelineMs": 4793,
+      "pipelineMs": 4125,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 636,
@@ -1129,7 +1123,7 @@
       "address": "Struikenlaan 4, 4631AN Hoogerheide",
       "postcode": "4631AN",
       "number": 4,
-      "pipelineMs": 4167,
+      "pipelineMs": 3789,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 3049,
@@ -1141,7 +1135,7 @@
       "address": "Oostlaan 113, 4631GN Hoogerheide",
       "postcode": "4631GN",
       "number": 113,
-      "pipelineMs": 1941,
+      "pipelineMs": 1069,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 220,
@@ -1186,14 +1180,14 @@
           ]
         }
       },
-      "planMs": 1637
+      "planMs": 1268
     },
     {
       "village": "Huijbergen",
       "address": "Binnenpad 24, 4635CJ Huijbergen",
       "postcode": "4635CJ",
       "number": 24,
-      "pipelineMs": 2180,
+      "pipelineMs": 2168,
       "access": "none-found",
       "houseType": "corner",
       "plotM2": 157,
@@ -1202,56 +1196,50 @@
       "clearable": 6,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         }
       },
-      "planMs": 1676
+      "planMs": 204
     },
     {
       "village": "Huijbergen",
       "address": "Kloosterdreef 12, 4635AC Huijbergen",
       "postcode": "4635AC",
       "number": 12,
-      "pipelineMs": 4448,
+      "pipelineMs": 4050,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 558,
@@ -1294,14 +1282,14 @@
           "notPass": []
         }
       },
-      "planMs": 2339
+      "planMs": 1871
     },
     {
       "village": "Huijbergen",
       "address": "Bergsestraat 33, 4635RD Huijbergen",
       "postcode": "4635RD",
       "number": 33,
-      "pipelineMs": 4794,
+      "pipelineMs": 3429,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 330,
@@ -1346,14 +1334,14 @@
           ]
         }
       },
-      "planMs": 1528
+      "planMs": 766
     },
     {
       "village": "Huijbergen",
       "address": "Staartsestraat 22, 4635RB Huijbergen",
       "postcode": "4635RB",
       "number": 22,
-      "pipelineMs": 7705,
+      "pipelineMs": 7303,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 2449,
@@ -1398,14 +1386,14 @@
           ]
         }
       },
-      "planMs": 1513
+      "planMs": 1146
     },
     {
       "village": "Huijbergen",
       "address": "Hollandseweg 23, 4635BD Huijbergen",
       "postcode": "4635BD",
       "number": 23,
-      "pipelineMs": 5688,
+      "pipelineMs": 5372,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 1026,
@@ -1426,8 +1414,8 @@
         "cleared": {
           "best": "amber",
           "greens": 0,
-          "ambers": 4,
-          "zones": "ab af af af",
+          "ambers": 5,
+          "zones": "ab af af af af",
           "notPass": [
             "car-route"
           ]
@@ -1445,21 +1433,21 @@
         "both": {
           "best": "amber",
           "greens": 0,
-          "ambers": 4,
-          "zones": "ab af af af",
+          "ambers": 5,
+          "zones": "ab af af af af",
           "notPass": [
             "car-route"
           ]
         }
       },
-      "planMs": 3242
+      "planMs": 2049
     },
     {
       "village": "Huijbergen",
       "address": "Buntven 11, 4635DD Huijbergen",
       "postcode": "4635DD",
       "number": 11,
-      "pipelineMs": 2243,
+      "pipelineMs": 2157,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 157,
@@ -1470,8 +1458,8 @@
         "asIs": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af as",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "car-route",
             "back-yard",
@@ -1482,8 +1470,8 @@
         "cleared": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af as",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "car-route",
             "back-yard",
@@ -1494,8 +1482,8 @@
         "kerb": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "as af",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "back-yard",
             "public-distance",
@@ -1505,8 +1493,8 @@
         "both": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "as af",
+          "ambers": 1,
+          "zones": "af",
           "notPass": [
             "back-yard",
             "public-distance",
@@ -1514,14 +1502,14 @@
           ]
         }
       },
-      "planMs": 4638
+      "planMs": 2005
     },
     {
       "village": "Huijbergen",
       "address": "Dorpsstraat 5, 4635BC Huijbergen",
       "postcode": "4635BC",
       "number": 5,
-      "pipelineMs": 2521,
+      "pipelineMs": 2147,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 379,
@@ -1576,14 +1564,14 @@
           ]
         }
       },
-      "planMs": 4449
+      "planMs": 3383
     },
     {
       "village": "Huijbergen",
       "address": "Westerstraat 10, 4635CV Huijbergen",
       "postcode": "4635CV",
       "number": 10,
-      "pipelineMs": 3001,
+      "pipelineMs": 3942,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 635,
@@ -1630,14 +1618,14 @@
           ]
         }
       },
-      "planMs": 6131
+      "planMs": 4786
     },
     {
       "village": "Huijbergen",
       "address": "G. Peetersstraat 30, 4635CB Huijbergen",
       "postcode": "4635CB",
       "number": 30,
-      "pipelineMs": 3297,
+      "pipelineMs": 3375,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 1421,
@@ -1650,7 +1638,7 @@
       "postcode": "4635BC",
       "number": 4,
       "addition": "h",
-      "pipelineMs": 2634,
+      "pipelineMs": 2472,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 150,
@@ -1695,14 +1683,14 @@
           ]
         }
       },
-      "planMs": 2292
+      "planMs": 1756
     },
     {
       "village": "Huijbergen",
       "address": "Bakkerstraat 10, 4635EB Huijbergen",
       "postcode": "4635EB",
       "number": 10,
-      "pipelineMs": 4688,
+      "pipelineMs": 4048,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 1913,
@@ -1712,41 +1700,41 @@
       "variants": {
         "asIs": {
           "best": "green",
-          "greens": 2,
-          "ambers": 4,
-          "zones": "gb gb as af af af",
+          "greens": 1,
+          "ambers": 5,
+          "zones": "gb as as as af af",
           "notPass": []
         },
         "cleared": {
           "best": "green",
-          "greens": 2,
-          "ambers": 4,
-          "zones": "gb gb as as af af",
+          "greens": 1,
+          "ambers": 5,
+          "zones": "gb as as as af af",
           "notPass": []
         },
         "kerb": {
           "best": "green",
-          "greens": 2,
-          "ambers": 4,
-          "zones": "gb gb as af af af",
+          "greens": 1,
+          "ambers": 5,
+          "zones": "gb as as as af af",
           "notPass": []
         },
         "both": {
           "best": "green",
-          "greens": 2,
-          "ambers": 4,
-          "zones": "gb gb as as af af",
+          "greens": 1,
+          "ambers": 5,
+          "zones": "gb as as as af af",
           "notPass": []
         }
       },
-      "planMs": 11275
+      "planMs": 8573
     },
     {
       "village": "Huijbergen",
       "address": "G. Peetersstraat 12, 4635CB Huijbergen",
       "postcode": "4635CB",
       "number": 12,
-      "pipelineMs": 5355,
+      "pipelineMs": 2578,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 1421,
@@ -1759,7 +1747,7 @@
       "postcode": "4635RT",
       "number": 10,
       "addition": "a",
-      "pipelineMs": 3008,
+      "pipelineMs": 2527,
       "access": "registered",
       "houseType": "corner",
       "plotM2": 1622,
@@ -1812,14 +1800,14 @@
           ]
         }
       },
-      "planMs": 10032
+      "planMs": 7544
     },
     {
       "village": "Huijbergen",
       "address": "Demerstraat 22, 4635BV Huijbergen",
       "postcode": "4635BV",
       "number": 22,
-      "pipelineMs": 2948,
+      "pipelineMs": 2990,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 345,
@@ -1864,14 +1852,14 @@
           ]
         }
       },
-      "planMs": 3311
+      "planMs": 2469
     },
     {
       "village": "Huijbergen",
       "address": "Handekenskruid 24, 4635BJ Huijbergen",
       "postcode": "4635BJ",
       "number": 24,
-      "pipelineMs": 3321,
+      "pipelineMs": 2302,
       "access": "registered",
       "houseType": "semi-or-end",
       "plotM2": 299,
@@ -1920,7 +1908,7 @@
           ]
         }
       },
-      "planMs": 2955
+      "planMs": 2331
     },
     {
       "village": "Huijbergen",
@@ -1928,7 +1916,7 @@
       "postcode": "4635CM",
       "number": 8,
       "addition": "k9",
-      "pipelineMs": 3839,
+      "pipelineMs": 2499,
       "access": "registered",
       "houseType": "unit",
       "plotM2": 5724,
@@ -1940,7 +1928,7 @@
       "address": "Vrouwenhof 18, 4635AD Huijbergen",
       "postcode": "4635AD",
       "number": 18,
-      "pipelineMs": 4108,
+      "pipelineMs": 4088,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 586,
@@ -1989,14 +1977,14 @@
           ]
         }
       },
-      "planMs": 8855
+      "planMs": 7302
     },
     {
       "village": "Huijbergen",
       "address": "Sainte Marielaan 3, 4635AA Huijbergen",
       "postcode": "4635AA",
       "number": 3,
-      "pipelineMs": 5085,
+      "pipelineMs": 4676,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 166,
@@ -2041,14 +2029,14 @@
           ]
         }
       },
-      "planMs": 4846
+      "planMs": 3729
     },
     {
       "village": "Huijbergen",
       "address": "Siardus Bogaertslaan 13, 4635CL Huijbergen",
       "postcode": "4635CL",
       "number": 13,
-      "pipelineMs": 2853,
+      "pipelineMs": 1967,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 393,
@@ -2099,14 +2087,14 @@
           ]
         }
       },
-      "planMs": 4394
+      "planMs": 3346
     },
     {
       "village": "Huijbergen",
       "address": "Waterdrieblad 2, 4635BP Huijbergen",
       "postcode": "4635BP",
       "number": 2,
-      "pipelineMs": 3396,
+      "pipelineMs": 3172,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 867,
@@ -2147,14 +2135,14 @@
           "notPass": []
         }
       },
-      "planMs": 14796
+      "planMs": 10692
     },
     {
       "village": "Huijbergen",
       "address": "Bergsebaan 7, 4635RP Huijbergen",
       "postcode": "4635RP",
       "number": 7,
-      "pipelineMs": 2713,
+      "pipelineMs": 2730,
       "access": "registered",
       "houseType": "corner",
       "plotM2": 1859,
@@ -2199,14 +2187,14 @@
           ]
         }
       },
-      "planMs": 3584
+      "planMs": 2637
     },
     {
       "village": "Huijbergen",
       "address": "Lissefortven 14, 4635DA Huijbergen",
       "postcode": "4635DA",
       "number": 14,
-      "pipelineMs": 2626,
+      "pipelineMs": 2415,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 275,
@@ -2215,58 +2203,50 @@
       "clearable": 6,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "ab ab af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "on-plot",
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "ab ab af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "on-plot",
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "ab ab af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "on-plot",
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "ab ab af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "on-plot",
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         }
       },
-      "planMs": 4150
+      "planMs": 3512
     },
     {
       "village": "Huijbergen",
       "address": "Vossenholstraat 10, 4635RR Huijbergen",
       "postcode": "4635RR",
       "number": 10,
-      "pipelineMs": 3473,
+      "pipelineMs": 3394,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 2243,
@@ -2311,14 +2291,14 @@
           ]
         }
       },
-      "planMs": 4056
+      "planMs": 3012
     },
     {
       "village": "Huijbergen",
       "address": "Staartsestraat 1, 4635BA Huijbergen",
       "postcode": "4635BA",
       "number": 1,
-      "pipelineMs": 4884,
+      "pipelineMs": 4710,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 926,
@@ -2361,14 +2341,14 @@
           "notPass": []
         }
       },
-      "planMs": 5493
+      "planMs": 4194
     },
     {
       "village": "Huijbergen",
       "address": "Henri Dunantstraat 5, 4635CA Huijbergen",
       "postcode": "4635CA",
       "number": 5,
-      "pipelineMs": 3789,
+      "pipelineMs": 3413,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 166,
@@ -2413,14 +2393,14 @@
           ]
         }
       },
-      "planMs": 1247
+      "planMs": 951
     },
     {
       "village": "Huijbergen",
       "address": "Kapeldreef 11, 4635AB Huijbergen",
       "postcode": "4635AB",
       "number": 11,
-      "pipelineMs": 3139,
+      "pipelineMs": 4270,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 217,
@@ -2474,7 +2454,7 @@
           ]
         }
       },
-      "planMs": 983
+      "planMs": 1150
     },
     {
       "village": "Huijbergen",
@@ -2482,7 +2462,7 @@
       "postcode": "4635AD",
       "number": 15,
       "addition": "a",
-      "pipelineMs": 4118,
+      "pipelineMs": 4978,
       "access": "registered",
       "houseType": "unit",
       "plotM2": 1390,
@@ -2494,7 +2474,7 @@
       "address": "Zonnedauw 12, 4635BM Huijbergen",
       "postcode": "4635BM",
       "number": 12,
-      "pipelineMs": 2850,
+      "pipelineMs": 3409,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 822,
@@ -2503,54 +2483,50 @@
       "clearable": 17,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "as af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "as af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "as af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "as af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 2573
+      "planMs": 1913
     },
     {
       "village": "Huijbergen",
       "address": "Baroniestraat 4, 4635BZ Huijbergen",
       "postcode": "4635BZ",
       "number": 4,
-      "pipelineMs": 2330,
+      "pipelineMs": 1962,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 900,
@@ -2562,7 +2538,7 @@
       "address": "Vossenholstraat 22, 4635RR Huijbergen",
       "postcode": "4635RR",
       "number": 22,
-      "pipelineMs": 5405,
+      "pipelineMs": 4899,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 4818,
@@ -2607,7 +2583,7 @@
           ]
         }
       },
-      "planMs": 4925
+      "planMs": 3335
     },
     {
       "village": "Ossendrecht",
@@ -2615,7 +2591,7 @@
       "postcode": "4641HW",
       "number": 12,
       "addition": "j",
-      "pipelineMs": 4653,
+      "pipelineMs": 4793,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 2970,
@@ -2627,7 +2603,7 @@
       "address": "Slingerstraat 17, 4641GK Ossendrecht",
       "postcode": "4641GK",
       "number": 17,
-      "pipelineMs": 3508,
+      "pipelineMs": 5545,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 475,
@@ -2668,14 +2644,14 @@
           "notPass": []
         }
       },
-      "planMs": 5028
+      "planMs": 3762
     },
     {
       "village": "Ossendrecht",
       "address": "Paus Joanneslaan 52, 4641BT Ossendrecht",
       "postcode": "4641BT",
       "number": 52,
-      "pipelineMs": 2467,
+      "pipelineMs": 2536,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 143,
@@ -2729,14 +2705,14 @@
           ]
         }
       },
-      "planMs": 1011
+      "planMs": 1178
     },
     {
       "village": "Ossendrecht",
       "address": "Augustijnenstraat 28, 4641KN Ossendrecht",
       "postcode": "4641KN",
       "number": 28,
-      "pipelineMs": 1978,
+      "pipelineMs": 1825,
       "access": "registered",
       "houseType": "terraced",
       "plotM2": 237,
@@ -2785,14 +2761,14 @@
           ]
         }
       },
-      "planMs": 4367
+      "planMs": 3322
     },
     {
       "village": "Ossendrecht",
       "address": "Dwarsstraat 9, 4641EA Ossendrecht",
       "postcode": "4641EA",
       "number": 9,
-      "pipelineMs": 4539,
+      "pipelineMs": 4141,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 481,
@@ -2837,14 +2813,14 @@
           ]
         }
       },
-      "planMs": 2613
+      "planMs": 1927
     },
     {
       "village": "Ossendrecht",
       "address": "Molenstraat 31, 4641BA Ossendrecht",
       "postcode": "4641BA",
       "number": 31,
-      "pipelineMs": 4704,
+      "pipelineMs": 3666,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 187,
@@ -2853,54 +2829,50 @@
       "clearable": 2,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "public-distance"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "public-distance"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "public-distance"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "public-distance"
+            "no spot"
           ]
         }
       },
-      "planMs": 1871
+      "planMs": 1387
     },
     {
       "village": "Ossendrecht",
       "address": "Peeberg 30, 4641LA Ossendrecht",
       "postcode": "4641LA",
       "number": 30,
-      "pipelineMs": 3198,
+      "pipelineMs": 4433,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 165,
@@ -2951,14 +2923,14 @@
           ]
         }
       },
-      "planMs": 2757
+      "planMs": 2048
     },
     {
       "village": "Ossendrecht",
       "address": "Leemberg 8, 4641TB Ossendrecht",
       "postcode": "4641TB",
       "number": 8,
-      "pipelineMs": 3236,
+      "pipelineMs": 3491,
       "access": "registered",
       "houseType": "unit",
       "plotM2": 1076,
@@ -2970,7 +2942,7 @@
       "address": "Hageland 64, 4641SX Ossendrecht",
       "postcode": "4641SX",
       "number": 64,
-      "pipelineMs": 4099,
+      "pipelineMs": 2268,
       "access": "none-found",
       "houseType": "detached",
       "plotM2": 833,
@@ -3027,14 +2999,14 @@
           ]
         }
       },
-      "planMs": 686
+      "planMs": 530
     },
     {
       "village": "Ossendrecht",
       "address": "Peeberg 75, 4641LC Ossendrecht",
       "postcode": "4641LC",
       "number": 75,
-      "pipelineMs": 3248,
+      "pipelineMs": 2301,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 260,
@@ -3085,14 +3057,14 @@
           ]
         }
       },
-      "planMs": 5621
+      "planMs": 4440
     },
     {
       "village": "Ossendrecht",
       "address": "Schaepmanlaan 6, 4641BX Ossendrecht",
       "postcode": "4641BX",
       "number": 6,
-      "pipelineMs": 2225,
+      "pipelineMs": 2195,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 150,
@@ -3101,56 +3073,50 @@
       "clearable": 2,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         }
       },
-      "planMs": 2201
+      "planMs": 394
     },
     {
       "village": "Ossendrecht",
       "address": "Slingerstraat 5, 4641GJ Ossendrecht",
       "postcode": "4641GJ",
       "number": 5,
-      "pipelineMs": 3778,
+      "pipelineMs": 3210,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 815,
@@ -3171,34 +3137,36 @@
           "best": "amber",
           "greens": 0,
           "ambers": 6,
-          "zones": "ab ab as as af af",
+          "zones": "ab ab ab as as af",
           "notPass": [
             "car-route"
           ]
         },
         "kerb": {
-          "best": "green",
-          "greens": 2,
-          "ambers": 4,
-          "zones": "gb gb ab as af af",
-          "notPass": []
+          "best": "amber",
+          "greens": 0,
+          "ambers": 6,
+          "zones": "ab ab ab as as af",
+          "notPass": [
+            "car-route"
+          ]
         },
         "both": {
           "best": "green",
           "greens": 3,
           "ambers": 3,
-          "zones": "gb gb gs as af af",
+          "zones": "gb gb gb as as af",
           "notPass": []
         }
       },
-      "planMs": 7906
+      "planMs": 4370
     },
     {
       "village": "Ossendrecht",
       "address": "Boomgaard 18, 4641PR Ossendrecht",
       "postcode": "4641PR",
       "number": 18,
-      "pipelineMs": 4490,
+      "pipelineMs": 2836,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 939,
@@ -3210,7 +3178,7 @@
       "address": "Het Hoefke 30, 4641EG Ossendrecht",
       "postcode": "4641EG",
       "number": 30,
-      "pipelineMs": 2147,
+      "pipelineMs": 2000,
       "access": "none-found",
       "houseType": "corner",
       "plotM2": 248,
@@ -3222,7 +3190,7 @@
           "best": "amber",
           "greens": 0,
           "ambers": 5,
-          "zones": "ab ab as af as",
+          "zones": "ab ab as as af",
           "notPass": [
             "car-route"
           ]
@@ -3240,7 +3208,7 @@
           "best": "amber",
           "greens": 0,
           "ambers": 5,
-          "zones": "ab ab as af as",
+          "zones": "ab ab as as af",
           "notPass": [
             "car-route"
           ]
@@ -3253,14 +3221,14 @@
           "notPass": []
         }
       },
-      "planMs": 5594
+      "planMs": 4090
     },
     {
       "village": "Ossendrecht",
       "address": "Aanwas 52, 4641JJ Ossendrecht",
       "postcode": "4641JJ",
       "number": 52,
-      "pipelineMs": 2113,
+      "pipelineMs": 2351,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 297,
@@ -3305,14 +3273,14 @@
           ]
         }
       },
-      "planMs": 342
+      "planMs": 37
     },
     {
       "village": "Ossendrecht",
       "address": "Wassevendreef 30, 4641DB Ossendrecht",
       "postcode": "4641DB",
       "number": 30,
-      "pipelineMs": 2567,
+      "pipelineMs": 2471,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 291,
@@ -3366,14 +3334,14 @@
           ]
         }
       },
-      "planMs": 5014
+      "planMs": 3777
     },
     {
       "village": "Ossendrecht",
       "address": "Kleine Dorpsstraat 16, 4641EJ Ossendrecht",
       "postcode": "4641EJ",
       "number": 16,
-      "pipelineMs": 3909,
+      "pipelineMs": 3453,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 761,
@@ -3424,14 +3392,14 @@
           ]
         }
       },
-      "planMs": 5519
+      "planMs": 4124
     },
     {
       "village": "Ossendrecht",
       "address": "Het Hoefke 42, 4641EG Ossendrecht",
       "postcode": "4641EG",
       "number": 42,
-      "pipelineMs": 3792,
+      "pipelineMs": 3716,
       "access": "none-found",
       "houseType": "corner",
       "plotM2": 435,
@@ -3440,52 +3408,50 @@
       "clearable": 4,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 3574
+      "planMs": 2684
     },
     {
       "village": "Ossendrecht",
       "address": "Meiduinweg 18, 4641RW Ossendrecht",
       "postcode": "4641RW",
       "number": 18,
-      "pipelineMs": 3518,
+      "pipelineMs": 3133,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 595,
@@ -3534,14 +3500,14 @@
           ]
         }
       },
-      "planMs": 6457
+      "planMs": 5063
     },
     {
       "village": "Ossendrecht",
       "address": "Bevrijdingstraat 10, 4641BJ Ossendrecht",
       "postcode": "4641BJ",
       "number": 10,
-      "pipelineMs": 4352,
+      "pipelineMs": 3951,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 300,
@@ -3588,14 +3554,14 @@
           ]
         }
       },
-      "planMs": 2223
+      "planMs": 1706
     },
     {
       "village": "Ossendrecht",
       "address": "Pottenbergen 8, 4641HK Ossendrecht",
       "postcode": "4641HK",
       "number": 8,
-      "pipelineMs": 3950,
+      "pipelineMs": 2505,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 262,
@@ -3604,46 +3570,50 @@
       "clearable": 6,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "ab ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 3,
-          "zones": "ab ab af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "green",
-          "greens": 2,
+          "best": "none",
+          "greens": 0,
           "ambers": 0,
-          "zones": "gb gb",
-          "notPass": []
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         },
         "both": {
-          "best": "green",
-          "greens": 2,
-          "ambers": 1,
-          "zones": "gb gb af",
-          "notPass": []
+          "best": "none",
+          "greens": 0,
+          "ambers": 0,
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         }
       },
-      "planMs": 3744
+      "planMs": 1685
     },
     {
       "village": "Ossendrecht",
       "address": "Bevrijdingstraat 34, 4641BJ Ossendrecht",
       "postcode": "4641BJ",
       "number": 34,
-      "pipelineMs": 3497,
+      "pipelineMs": 2987,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 133,
@@ -3652,46 +3622,50 @@
       "clearable": 1,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "green",
-          "greens": 1,
+          "best": "none",
+          "greens": 0,
           "ambers": 0,
-          "zones": "gb",
-          "notPass": []
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         },
         "both": {
-          "best": "green",
-          "greens": 1,
+          "best": "none",
+          "greens": 0,
           "ambers": 0,
-          "zones": "gb",
-          "notPass": []
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         }
       },
-      "planMs": 1638
+      "planMs": 1326
     },
     {
       "village": "Ossendrecht",
       "address": "Duinstraat 37, 4641GG Ossendrecht",
       "postcode": "4641GG",
       "number": 37,
-      "pipelineMs": 2944,
+      "pipelineMs": 4165,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 325,
@@ -3736,14 +3710,14 @@
           "notPass": []
         }
       },
-      "planMs": 5593
+      "planMs": 4456
     },
     {
       "village": "Ossendrecht",
       "address": "De Kuil 8, 4641GP Ossendrecht",
       "postcode": "4641GP",
       "number": 8,
-      "pipelineMs": 4441,
+      "pipelineMs": 4358,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 674,
@@ -3789,14 +3763,14 @@
           ]
         }
       },
-      "planMs": 3664
+      "planMs": 2771
     },
     {
       "village": "Ossendrecht",
       "address": "Meulenberg 14, 4641CL Ossendrecht",
       "postcode": "4641CL",
       "number": 14,
-      "pipelineMs": 3623,
+      "pipelineMs": 3209,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 366,
@@ -3843,14 +3817,14 @@
           ]
         }
       },
-      "planMs": 2088
+      "planMs": 1610
     },
     {
       "village": "Ossendrecht",
       "address": "Don Boscostraat 7, 4641JN Ossendrecht",
       "postcode": "4641JN",
       "number": 7,
-      "pipelineMs": 3394,
+      "pipelineMs": 4097,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 479,
@@ -3897,14 +3871,14 @@
           ]
         }
       },
-      "planMs": 4442
+      "planMs": 3897
     },
     {
       "village": "Ossendrecht",
       "address": "Stenenhoef 17, 4641CG Ossendrecht",
       "postcode": "4641CG",
       "number": 17,
-      "pipelineMs": 3095,
+      "pipelineMs": 2761,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 161,
@@ -3958,14 +3932,14 @@
           ]
         }
       },
-      "planMs": 474
+      "planMs": 366
     },
     {
       "village": "Ossendrecht",
       "address": "Eikenlaan 2, 4641GB Ossendrecht",
       "postcode": "4641GB",
       "number": 2,
-      "pipelineMs": 8448,
+      "pipelineMs": 7636,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 1457,
@@ -4010,14 +3984,14 @@
           ]
         }
       },
-      "planMs": 5500
+      "planMs": 4330
     },
     {
       "village": "Ossendrecht",
       "address": "Kapucijnenstraat 19, 4641KH Ossendrecht",
       "postcode": "4641KH",
       "number": 19,
-      "pipelineMs": 2190,
+      "pipelineMs": 2136,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 131,
@@ -4062,14 +4036,14 @@
           ]
         }
       },
-      "planMs": 1188
+      "planMs": 910
     },
     {
       "village": "Ossendrecht",
       "address": "Burgemeester Voetenstr 19, 4641JA Ossendrecht",
       "postcode": "4641JA",
       "number": 19,
-      "pipelineMs": 3563,
+      "pipelineMs": 3451,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 602,
@@ -4078,54 +4052,50 @@
       "clearable": 21,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 6,
-          "zones": "ab ab ab ab ab ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 6,
-          "zones": "ab ab ab ab ab ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 6,
-          "zones": "ab ab ab ab ab ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 6,
-          "zones": "ab ab ab ab ab ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "ex-safety-2236"
+            "no spot"
           ]
         }
       },
-      "planMs": 3682
+      "planMs": 3509
     },
     {
       "village": "Putte",
       "address": "Ligusterstraat 23, 4645BW Putte",
       "postcode": "4645BW",
       "number": 23,
-      "pipelineMs": 2284,
+      "pipelineMs": 2924,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 161,
@@ -4170,14 +4140,14 @@
           ]
         }
       },
-      "planMs": 2825
+      "planMs": 2112
     },
     {
       "village": "Putte",
       "address": "Anjerstraat 24, 4645EH Putte",
       "postcode": "4645EH",
       "number": 24,
-      "pipelineMs": 3147,
+      "pipelineMs": 3320,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 196,
@@ -4222,14 +4192,14 @@
           ]
         }
       },
-      "planMs": 4517
+      "planMs": 3226
     },
     {
       "village": "Putte",
       "address": "Nieuwstraat 15, 4645ER Putte",
       "postcode": "4645ER",
       "number": 15,
-      "pipelineMs": 3152,
+      "pipelineMs": 3020,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 192,
@@ -4238,49 +4208,43 @@
       "clearable": 2,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         }
       },
-      "planMs": 951
+      "planMs": 83
     },
     {
       "village": "Putte",
@@ -4288,7 +4252,7 @@
       "postcode": "4645GN",
       "number": 31,
       "addition": "b",
-      "pipelineMs": 3790,
+      "pipelineMs": 3957,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 276,
@@ -4333,14 +4297,14 @@
           ]
         }
       },
-      "planMs": 1890
+      "planMs": 843
     },
     {
       "village": "Putte",
       "address": "Moriaansdreef 110, 4645GL Putte",
       "postcode": "4645GL",
       "number": 110,
-      "pipelineMs": 2896,
+      "pipelineMs": 3036,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 181,
@@ -4351,8 +4315,8 @@
         "asIs": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "ab af",
+          "ambers": 1,
+          "zones": "ab",
           "notPass": [
             "car-route"
           ]
@@ -4360,8 +4324,8 @@
         "cleared": {
           "best": "amber",
           "greens": 0,
-          "ambers": 2,
-          "zones": "ab af",
+          "ambers": 1,
+          "zones": "ab",
           "notPass": [
             "car-route"
           ]
@@ -4369,26 +4333,26 @@
         "kerb": {
           "best": "green",
           "greens": 1,
-          "ambers": 1,
-          "zones": "gb af",
+          "ambers": 0,
+          "zones": "gb",
           "notPass": []
         },
         "both": {
           "best": "green",
           "greens": 1,
-          "ambers": 1,
-          "zones": "gb af",
+          "ambers": 0,
+          "zones": "gb",
           "notPass": []
         }
       },
-      "planMs": 2043
+      "planMs": 1421
     },
     {
       "village": "Putte",
       "address": "Antwerpsestraat 197, 4645BG Putte",
       "postcode": "4645BG",
       "number": 197,
-      "pipelineMs": 3331,
+      "pipelineMs": 4779,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 447,
@@ -4439,14 +4403,14 @@
           ]
         }
       },
-      "planMs": 2821
+      "planMs": 2097
     },
     {
       "village": "Putte",
       "address": "Begoniastraat 21, 4645CA Putte",
       "postcode": "4645CA",
       "number": 21,
-      "pipelineMs": 2674,
+      "pipelineMs": 3057,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 270,
@@ -4493,14 +4457,14 @@
           ]
         }
       },
-      "planMs": 1236
+      "planMs": 1024
     },
     {
       "village": "Putte",
       "address": "Klavetterstraat 11, 4645EA Putte",
       "postcode": "4645EA",
       "number": 11,
-      "pipelineMs": 4636,
+      "pipelineMs": 5372,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 369,
@@ -4547,14 +4511,14 @@
           ]
         }
       },
-      "planMs": 2842
+      "planMs": 2270
     },
     {
       "village": "Putte",
       "address": "Sint Dionysiusstraat 9, 4645HH Putte",
       "postcode": "4645HH",
       "number": 9,
-      "pipelineMs": 2051,
+      "pipelineMs": 4390,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 356,
@@ -4599,14 +4563,14 @@
           ]
         }
       },
-      "planMs": 3302
+      "planMs": 2618
     },
     {
       "village": "Putte",
       "address": "Hogebergdreef 71, 4645EZ Putte",
       "postcode": "4645EZ",
       "number": 71,
-      "pipelineMs": 3816,
+      "pipelineMs": 3742,
       "access": "registered",
       "houseType": "corner",
       "plotM2": 288,
@@ -4615,50 +4579,50 @@
       "clearable": 1,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "ab",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route"
+            "no spot"
           ]
         }
       },
-      "planMs": 546
+      "planMs": 665
     },
     {
       "village": "Putte",
       "address": "Narcisstraat 29, 4645CP Putte",
       "postcode": "4645CP",
       "number": 29,
-      "pipelineMs": 2208,
+      "pipelineMs": 2764,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 350,
@@ -4711,14 +4675,14 @@
           ]
         }
       },
-      "planMs": 3723
+      "planMs": 3137
     },
     {
       "village": "Putte",
       "address": "Sint Dionysiusstraat 15, 4645HH Putte",
       "postcode": "4645HH",
       "number": 15,
-      "pipelineMs": 2406,
+      "pipelineMs": 2109,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 315,
@@ -4763,14 +4727,14 @@
           "notPass": []
         }
       },
-      "planMs": 3643
+      "planMs": 2875
     },
     {
       "village": "Putte",
       "address": "Schaepmanstraat 5, 4645CC Putte",
       "postcode": "4645CC",
       "number": 5,
-      "pipelineMs": 4003,
+      "pipelineMs": 2678,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 296,
@@ -4815,14 +4779,14 @@
           ]
         }
       },
-      "planMs": 1894
+      "planMs": 1513
     },
     {
       "village": "Putte",
       "address": "Ligusterstraat 36, 4645BX Putte",
       "postcode": "4645BX",
       "number": 36,
-      "pipelineMs": 1872,
+      "pipelineMs": 1340,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 263,
@@ -4876,14 +4840,14 @@
           ]
         }
       },
-      "planMs": 3005
+      "planMs": 2323
     },
     {
       "village": "Putte",
       "address": "Grensstraat 29, 4645BT Putte",
       "postcode": "4645BT",
       "number": 29,
-      "pipelineMs": 4048,
+      "pipelineMs": 3377,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 147,
@@ -4928,14 +4892,14 @@
           ]
         }
       },
-      "planMs": 204
+      "planMs": 176
     },
     {
       "village": "Putte",
       "address": "Anemoonstraat 29, 4645CM Putte",
       "postcode": "4645CM",
       "number": 29,
-      "pipelineMs": 2826,
+      "pipelineMs": 2444,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 164,
@@ -4980,14 +4944,14 @@
           ]
         }
       },
-      "planMs": 1821
+      "planMs": 1354
     },
     {
       "village": "Putte",
       "address": "Pastoor Dierickstraat 10, 4645EK Putte",
       "postcode": "4645EK",
       "number": 10,
-      "pipelineMs": 2494,
+      "pipelineMs": 2454,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 159,
@@ -5032,14 +4996,14 @@
           ]
         }
       },
-      "planMs": 1639
+      "planMs": 1217
     },
     {
       "village": "Putte",
       "address": "Tulpstraat 73, 4645CS Putte",
       "postcode": "4645CS",
       "number": 73,
-      "pipelineMs": 3452,
+      "pipelineMs": 3490,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 2231,
@@ -5051,7 +5015,7 @@
       "address": "Nieuwstraat 6, 4645ES Putte",
       "postcode": "4645ES",
       "number": 6,
-      "pipelineMs": 3763,
+      "pipelineMs": 3788,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 195,
@@ -5094,14 +5058,14 @@
           "notPass": []
         }
       },
-      "planMs": 1901
+      "planMs": 646
     },
     {
       "village": "Putte",
       "address": "Moriaansdreef 128, 4645GL Putte",
       "postcode": "4645GL",
       "number": 128,
-      "pipelineMs": 3000,
+      "pipelineMs": 2512,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 184,
@@ -5110,52 +5074,50 @@
       "clearable": 2,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 1803
+      "planMs": 308
     },
     {
       "village": "Putte",
       "address": "Achterstraat 19, 4645CW Putte",
       "postcode": "4645CW",
       "number": 19,
-      "pipelineMs": 6739,
+      "pipelineMs": 3063,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 291,
@@ -5209,14 +5171,14 @@
           ]
         }
       },
-      "planMs": 2166
+      "planMs": 1540
     },
     {
       "village": "Putte",
       "address": "Pastoor Dierickstraat 11, 4645EK Putte",
       "postcode": "4645EK",
       "number": 11,
-      "pipelineMs": 2650,
+      "pipelineMs": 2521,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 156,
@@ -5261,14 +5223,14 @@
           ]
         }
       },
-      "planMs": 966
+      "planMs": 753
     },
     {
       "village": "Putte",
       "address": "Nieuwstraat 38, 4645ES Putte",
       "postcode": "4645ES",
       "number": 38,
-      "pipelineMs": 3633,
+      "pipelineMs": 3301,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 224,
@@ -5313,14 +5275,14 @@
           ]
         }
       },
-      "planMs": 3449
+      "planMs": 2755
     },
     {
       "village": "Putte",
       "address": "Sint Dionysiusstraat 5, 4645HH Putte",
       "postcode": "4645HH",
       "number": 5,
-      "pipelineMs": 2266,
+      "pipelineMs": 1961,
       "access": "registered",
       "houseType": "terraced",
       "plotM2": 432,
@@ -5363,14 +5325,14 @@
           "notPass": []
         }
       },
-      "planMs": 1906
+      "planMs": 1511
     },
     {
       "village": "Putte",
       "address": "Canadalaan 5, 4645HA Putte",
       "postcode": "4645HA",
       "number": 5,
-      "pipelineMs": 2277,
+      "pipelineMs": 2155,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 404,
@@ -5421,14 +5383,14 @@
           ]
         }
       },
-      "planMs": 7048
+      "planMs": 4172
     },
     {
       "village": "Putte",
       "address": "Keizerstraat 6, 4645GM Putte",
       "postcode": "4645GM",
       "number": 6,
-      "pipelineMs": 2734,
+      "pipelineMs": 2800,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 347,
@@ -5437,59 +5399,50 @@
       "clearable": 7,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "no-tree",
-            "car-route",
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard",
-            "public-distance"
+            "no spot"
           ]
         }
       },
-      "planMs": 1066
+      "planMs": 592
     },
     {
       "village": "Putte",
       "address": "Antwerpsestraat 59, 4645BC Putte",
       "postcode": "4645BC",
       "number": 59,
-      "pipelineMs": 2043,
+      "pipelineMs": 2257,
       "access": "registered",
       "houseType": "corner",
       "plotM2": 381,
@@ -5534,14 +5487,14 @@
           ]
         }
       },
-      "planMs": 10252
+      "planMs": 7824
     },
     {
       "village": "Putte",
       "address": "Achterstraat 2, 4645CX Putte",
       "postcode": "4645CX",
       "number": 2,
-      "pipelineMs": 3076,
+      "pipelineMs": 3111,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 184,
@@ -5586,14 +5539,14 @@
           ]
         }
       },
-      "planMs": 1153
+      "planMs": 1027
     },
     {
       "village": "Putte",
       "address": "Keizerstraat 21, 4645GN Putte",
       "postcode": "4645GN",
       "number": 21,
-      "pipelineMs": 2153,
+      "pipelineMs": 2130,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 133,
@@ -5642,14 +5595,14 @@
           ]
         }
       },
-      "planMs": 4769
+      "planMs": 3454
     },
     {
       "village": "Putte",
       "address": "Tulpstraat 3, 4645CS Putte",
       "postcode": "4645CS",
       "number": 3,
-      "pipelineMs": 4850,
+      "pipelineMs": 5234,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 314,
@@ -5694,14 +5647,14 @@
           ]
         }
       },
-      "planMs": 1009
+      "planMs": 141
     },
     {
       "village": "Woensdrecht",
       "address": "Melis Blecklaan 55, 4634VX Woensdrecht",
       "postcode": "4634VX",
       "number": 55,
-      "pipelineMs": 3709,
+      "pipelineMs": 3517,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 356,
@@ -5751,7 +5704,7 @@
           ]
         }
       },
-      "planMs": 4927
+      "planMs": 4011
     },
     {
       "village": "Woensdrecht",
@@ -5759,7 +5712,7 @@
       "postcode": "4634TN",
       "number": 45,
       "addition": "a",
-      "pipelineMs": 3772,
+      "pipelineMs": 2856,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 874,
@@ -5771,7 +5724,7 @@
       "address": "Nederheide 6, 4634TJ Woensdrecht",
       "postcode": "4634TJ",
       "number": 6,
-      "pipelineMs": 3521,
+      "pipelineMs": 3214,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 829,
@@ -5814,14 +5767,14 @@
           "notPass": []
         }
       },
-      "planMs": 5297
+      "planMs": 4087
     },
     {
       "village": "Woensdrecht",
       "address": "Marktje 24, 4634VW Woensdrecht",
       "postcode": "4634VW",
       "number": 24,
-      "pipelineMs": 3711,
+      "pipelineMs": 3310,
       "access": "none-found",
       "houseType": "detached",
       "plotM2": 655,
@@ -5869,14 +5822,14 @@
           ]
         }
       },
-      "planMs": 5666
+      "planMs": 5287
     },
     {
       "village": "Woensdrecht",
       "address": "Tuinstraat 1, 4634VR Woensdrecht",
       "postcode": "4634VR",
       "number": 1,
-      "pipelineMs": 2717,
+      "pipelineMs": 2312,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 384,
@@ -5917,14 +5870,14 @@
           "notPass": []
         }
       },
-      "planMs": 1560
+      "planMs": 1196
     },
     {
       "village": "Woensdrecht",
       "address": "Dorpsstraat 60, 4634TS Woensdrecht",
       "postcode": "4634TS",
       "number": 60,
-      "pipelineMs": 2061,
+      "pipelineMs": 1717,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 307,
@@ -5975,14 +5928,14 @@
           ]
         }
       },
-      "planMs": 2093
+      "planMs": 1633
     },
     {
       "village": "Woensdrecht",
       "address": "Dorpsstraat 53, 4634TN Woensdrecht",
       "postcode": "4634TN",
       "number": 53,
-      "pipelineMs": 2362,
+      "pipelineMs": 2132,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 171,
@@ -6036,14 +5989,14 @@
           ]
         }
       },
-      "planMs": 1620
+      "planMs": 1330
     },
     {
       "village": "Woensdrecht",
       "address": "Stompe Torenlaan 25, 4634VS Woensdrecht",
       "postcode": "4634VS",
       "number": 25,
-      "pipelineMs": 2615,
+      "pipelineMs": 2147,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 448,
@@ -6088,7 +6041,7 @@
           ]
         }
       },
-      "planMs": 3171
+      "planMs": 2312
     },
     {
       "village": "Woensdrecht",
@@ -6096,7 +6049,7 @@
       "postcode": "4634TM",
       "number": 23,
       "addition": "a",
-      "pipelineMs": 2888,
+      "pipelineMs": 2452,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 498,
@@ -6108,7 +6061,7 @@
       "address": "Melis Blecklaan 35, 4634VX Woensdrecht",
       "postcode": "4634VX",
       "number": 35,
-      "pipelineMs": 2675,
+      "pipelineMs": 2430,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 296,
@@ -6132,8 +6085,8 @@
         "cleared": {
           "best": "amber",
           "greens": 0,
-          "ambers": 3,
-          "zones": "af af as",
+          "ambers": 2,
+          "zones": "af af",
           "notPass": [
             "car-route",
             "back-yard",
@@ -6157,8 +6110,8 @@
         "both": {
           "best": "amber",
           "greens": 0,
-          "ambers": 3,
-          "zones": "af af as",
+          "ambers": 2,
+          "zones": "af af",
           "notPass": [
             "back-yard",
             "public-distance",
@@ -6166,14 +6119,14 @@
           ]
         }
       },
-      "planMs": 5741
+      "planMs": 4916
     },
     {
       "village": "Woensdrecht",
       "address": "Marktje 27, 4634VT Woensdrecht",
       "postcode": "4634VT",
       "number": 27,
-      "pipelineMs": 2931,
+      "pipelineMs": 2501,
       "access": "none-found",
       "houseType": "detached",
       "plotM2": 622,
@@ -6230,14 +6183,14 @@
           ]
         }
       },
-      "planMs": 438
+      "planMs": 333
     },
     {
       "village": "Woensdrecht",
       "address": "Dorpsstraat 98, 4634TT Woensdrecht",
       "postcode": "4634TT",
       "number": 98,
-      "pipelineMs": 2710,
+      "pipelineMs": 2843,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 1231,
@@ -6274,7 +6227,6 @@
           "zones": "ab ab ab ab ab as",
           "notPass": [
             "on-plot",
-            "car-route",
             "ex-safety-2236"
           ]
         },
@@ -6289,14 +6241,14 @@
           ]
         }
       },
-      "planMs": 7342
+      "planMs": 5568
     },
     {
       "village": "Woensdrecht",
       "address": "Mgr van Mensstraat 54, 4634VC Woensdrecht",
       "postcode": "4634VC",
       "number": 54,
-      "pipelineMs": 2524,
+      "pipelineMs": 2594,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 700,
@@ -6310,7 +6262,7 @@
       "address": "Vinkenslag 5, 4634TG Woensdrecht",
       "postcode": "4634TG",
       "number": 5,
-      "pipelineMs": 3305,
+      "pipelineMs": 3265,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 488,
@@ -6359,14 +6311,14 @@
           ]
         }
       },
-      "planMs": 7026
+      "planMs": 5540
     },
     {
       "village": "Woensdrecht",
       "address": "Stompe Torenlaan 12, 4634VS Woensdrecht",
       "postcode": "4634VS",
       "number": 12,
-      "pipelineMs": 2665,
+      "pipelineMs": 2587,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 316,
@@ -6375,53 +6327,50 @@
       "clearable": 8,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 3999
+      "planMs": 1733
     },
     {
       "village": "Woensdrecht",
       "address": "Stompe Torenlaan 7, 4634VS Woensdrecht",
       "postcode": "4634VS",
       "number": 7,
-      "pipelineMs": 2482,
+      "pipelineMs": 1532,
       "access": "registered",
       "houseType": "terraced",
       "plotM2": 209,
@@ -6466,14 +6415,14 @@
           ]
         }
       },
-      "planMs": 1296
+      "planMs": 947
     },
     {
       "village": "Woensdrecht",
       "address": "Mgr van Mensstraat 63, 4634VB Woensdrecht",
       "postcode": "4634VB",
       "number": 63,
-      "pipelineMs": 2403,
+      "pipelineMs": 2331,
       "access": "possible",
       "houseType": "semi-or-end",
       "plotM2": 576,
@@ -6487,7 +6436,7 @@
       "address": "Mgr van Mensstraat 59, 4634VB Woensdrecht",
       "postcode": "4634VB",
       "number": 59,
-      "pipelineMs": 2772,
+      "pipelineMs": 2662,
       "access": "none-found",
       "houseType": "terraced",
       "plotM2": 813,
@@ -6499,7 +6448,7 @@
       "address": "Dorpsstraat 69, 4634TN Woensdrecht",
       "postcode": "4634TN",
       "number": 69,
-      "pipelineMs": 2344,
+      "pipelineMs": 2316,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 359,
@@ -6544,7 +6493,7 @@
           ]
         }
       },
-      "planMs": 1590
+      "planMs": 1303
     },
     {
       "village": "Woensdrecht",
@@ -6552,7 +6501,7 @@
       "postcode": "4634TH",
       "number": 9,
       "addition": "a",
-      "pipelineMs": 2911,
+      "pipelineMs": 2674,
       "access": "registered",
       "houseType": "detached",
       "plotM2": 1143,
@@ -6561,46 +6510,50 @@
       "clearable": 27,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "green",
-          "greens": 4,
-          "ambers": 2,
-          "zones": "gb gb gb gb as af",
-          "notPass": []
+          "best": "none",
+          "greens": 0,
+          "ambers": 0,
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 2,
-          "zones": "af af",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "green",
-          "greens": 4,
-          "ambers": 2,
-          "zones": "gb gb gb gb as af",
-          "notPass": []
+          "best": "none",
+          "greens": 0,
+          "ambers": 0,
+          "zones": "",
+          "notPass": [
+            "no spot"
+          ]
         }
       },
-      "planMs": 17140
+      "planMs": 1683
     },
     {
       "village": "Woensdrecht",
       "address": "Melis Blecklaan 3, 4634VX Woensdrecht",
       "postcode": "4634VX",
       "number": 3,
-      "pipelineMs": 4053,
+      "pipelineMs": 3238,
       "access": "possible",
       "houseType": "corner",
       "plotM2": 235,
@@ -6649,14 +6602,14 @@
           ]
         }
       },
-      "planMs": 5921
+      "planMs": 4804
     },
     {
       "village": "Woensdrecht",
       "address": "Het Groene Woud 7, 4634WD Woensdrecht",
       "postcode": "4634WD",
       "number": 7,
-      "pipelineMs": 3455,
+      "pipelineMs": 3153,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 417,
@@ -6710,14 +6663,14 @@
           ]
         }
       },
-      "planMs": 2931
+      "planMs": 2297
     },
     {
       "village": "Woensdrecht",
       "address": "Mgr van Mensstraat 19, 4634VA Woensdrecht",
       "postcode": "4634VA",
       "number": 19,
-      "pipelineMs": 2911,
+      "pipelineMs": 2709,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 1242,
@@ -6729,7 +6682,7 @@
       "address": "Middelaerstraat 8, 4634VM Woensdrecht",
       "postcode": "4634VM",
       "number": 8,
-      "pipelineMs": 2711,
+      "pipelineMs": 2592,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 1196,
@@ -6741,7 +6694,7 @@
       "address": "Molenakkers 40, 4634VE Woensdrecht",
       "postcode": "4634VE",
       "number": 40,
-      "pipelineMs": 2428,
+      "pipelineMs": 2558,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 587,
@@ -6753,7 +6706,7 @@
       "address": "Stompe Torenlaan 42, 4634VS Woensdrecht",
       "postcode": "4634VS",
       "number": 42,
-      "pipelineMs": 2213,
+      "pipelineMs": 2025,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 395,
@@ -6762,52 +6715,50 @@
       "clearable": 10,
       "variants": {
         "asIs": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "cleared": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "car-route",
-            "back-yard"
+            "no spot"
           ]
         },
         "kerb": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         },
         "both": {
-          "best": "amber",
+          "best": "none",
           "greens": 0,
-          "ambers": 1,
-          "zones": "as",
+          "ambers": 0,
+          "zones": "",
           "notPass": [
-            "back-yard"
+            "no spot"
           ]
         }
       },
-      "planMs": 5559
+      "planMs": 1520
     },
     {
       "village": "Woensdrecht",
       "address": "Middelaerstraat 3, 4634VL Woensdrecht",
       "postcode": "4634VL",
       "number": 3,
-      "pipelineMs": 2880,
+      "pipelineMs": 2323,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 1292,
@@ -6819,7 +6770,7 @@
       "address": "Dorpsstraat 49, 4634TN Woensdrecht",
       "postcode": "4634TN",
       "number": 49,
-      "pipelineMs": 2868,
+      "pipelineMs": 2692,
       "access": "possible",
       "houseType": "unit",
       "plotM2": 1431,
@@ -6831,7 +6782,7 @@
       "address": "Middelaerstraat 10, 4634VM Woensdrecht",
       "postcode": "4634VM",
       "number": 10,
-      "pipelineMs": 2707,
+      "pipelineMs": 2652,
       "access": "possible",
       "houseType": "terraced",
       "plotM2": 1196,
@@ -6843,7 +6794,7 @@
       "address": "van de Zandestraat 2, 4634VP Woensdrecht",
       "postcode": "4634VP",
       "number": 2,
-      "pipelineMs": 2648,
+      "pipelineMs": 2536,
       "access": "possible",
       "houseType": "detached",
       "plotM2": 299,
@@ -6888,7 +6839,7 @@
           ]
         }
       },
-      "planMs": 1841
+      "planMs": 773
     }
   ]
 }
