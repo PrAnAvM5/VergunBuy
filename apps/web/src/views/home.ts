@@ -1,6 +1,7 @@
-import { esc } from "../format.ts";
 import { lastLive } from "../remember.ts";
 import { DEMO } from "../run.ts";
+import { ACCESS_TEXT, esc } from "../format.ts";
+import { DEMO_HOMES, demoHref } from "../demoHomes.ts";
 
 export function renderHome(root: HTMLElement): void {
   root.innerHTML = `
@@ -23,8 +24,20 @@ export function renderHome(root: HTMLElement): void {
       })()}
       <div class="search-actions">
         <button class="btn-primary" form="search" type="submit">Check this address</button>
+        <button class="btn" type="button" id="demo-toggle" aria-expanded="false" aria-controls="demo-homes">Live demo</button>
         <a class="btn" href="#/check/${DEMO.postcode}/${DEMO.number}?demo">Try a recorded example</a>
         <a class="btn" href="#/examples">Browse the validation homes</a>
+      </div>
+      <div class="demo-homes card" id="demo-homes" hidden>
+        <div class="demo-head"><h2>Live demo homes</h2><span class="small muted">Looked up live each time. Open one, then go to <b>Carport 2D</b>.</span></div>
+        <ol class="demo-list">
+          ${DEMO_HOMES.map(
+            (h) => `<li><a href="${demoHref(h)}">
+              <span class="demo-addr"><b>${esc(h.street)}</b> <span class="muted">${esc(h.village)}</span></span>
+              <span class="pill ${ACCESS_TEXT[h.access]!.cls}">${esc(ACCESS_TEXT[h.access]!.label)}</span>
+              <span class="demo-hint">${esc(h.hint)}</span></a></li>`,
+          ).join("")}
+        </ol>
       </div>
       <p class="note">Pilot: municipality of Woensdrecht (Hoogerheide, Huijbergen, Ossendrecht, Putte, Woensdrecht). First renovation type: carports.</p>
     </div>
@@ -39,6 +52,15 @@ export function renderHome(root: HTMLElement): void {
       <p class="small muted" style="margin-bottom:0">Every step is visible in the <a href="#/system">System view</a>, including what failed or is missing.</p>
     </div>
   </section>`;
+
+  const toggle = root.querySelector<HTMLButtonElement>("#demo-toggle");
+  const panel = root.querySelector<HTMLElement>("#demo-homes");
+  toggle?.addEventListener("click", () => {
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    toggle.classList.toggle("on", !panel.hidden);
+  });
 
   const form = root.querySelector<HTMLFormElement>("#search");
   const err = root.querySelector<HTMLElement>("#err");
