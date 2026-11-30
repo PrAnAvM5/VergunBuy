@@ -4,5 +4,5 @@
   "regions": ["fra1"],
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @vergunbuy/api run build:vercel",
-  "ignoreCommand": "git cat-file -e ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}^{commit} 2>/dev/null && git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- apps/api packages package.json pnpm-lock.yaml pnpm-workspace.yaml vercel.json"
+  "ignoreCommand": "git cat-file -e ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}^{commit} 2>/dev/null || exit 1; git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- apps/api packages package.json pnpm-lock.yaml pnpm-workspace.yaml vercel.json"
 }
