@@ -1,0 +1,31 @@
+{
+  "address": "Ariënsstraat 2, 4641CA Ossendrecht",
+  "query": {
+    "postcode": "4641CA",
+    "number": 2
+  },
+  "recordedAt": "2026-11-30",
+  "steps": [
+    "ok find-address: Found Ariënsstraat 2, 4641CA Ossendrecht",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Ossendrecht D 5473, 198 m² drawn",
+    "ok bag-buildings: 1 house, 1 other buildings on plot, 48 nearby; ignored 1 demolished or invalid",
+    "ok 3dbag-heights: Heights for 49 buildings, height scan of 2024",
+    "ok bgt-trees: 4 registered trees, 4 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 27 current public areas; ignored 31 historical records",
+    "ok classify-edges: 15 edge runs",
+    "ok nwb: 16 road segments, 1 of Ariënsstraat (1 with house number 2)",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 5 medium (6.8 m²), 1 overhanging from next door (12.8 m²) in 93 m² of garden",
+    "ok plot-line: street side: 0 m exit, 6 m open, 14 m hedge, 1 m fence or wall, 18 m unknown; echoes AHN5, 23516 points, infrared photo loaded",
+    "ok street-objects: 3 lamp post",
+    "ok zoning-plans: 10 binding plan(s); on the plot: Wonen - 3, bouwvlak, luchtvaartverkeerzone - 1, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 17 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to unknown"
+  ],
+  "flags": [
+    "OUTBUILDINGS_ON_PLOT",
+    "PAVEMENT_CROSSING"
+  ]
+}

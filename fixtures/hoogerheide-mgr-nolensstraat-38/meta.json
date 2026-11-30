@@ -1,0 +1,31 @@
+{
+  "address": "Mgr Nolensstraat 38, 4631BM Hoogerheide",
+  "query": {
+    "postcode": "4631BM",
+    "number": 38
+  },
+  "recordedAt": "2026-11-30",
+  "steps": [
+    "ok find-address: Found Mgr Nolensstraat 38, 4631BM Hoogerheide",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Woensdrecht D 3652, 227 m² drawn",
+    "ok bag-buildings: 1 house, 0 other buildings on plot, 27 nearby; ignored 5 demolished or invalid",
+    "ok 3dbag-heights: Heights for 28 buildings, height scan of 2024",
+    "ok bgt-trees: 6 registered trees, 2 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 24 current public areas; ignored 25 historical records",
+    "ok classify-edges: 10 edge runs",
+    "ok nwb: 10 road segments, 4 of Mgr Nolensstraat (1 with house number 38)",
+    "ok bgt-structures: canopy (roof without walls, e.g. a carport)",
+    "ok ahn-obstacles: 2 tall (10 m²), 8 medium (10.3 m²), 1 overhanging from next door (5.8 m²) in 122.8 m² of garden",
+    "ok plot-line: street side: 0 m exit, 13.5 m open, 14 m hedge, 3 m fence or wall, 12.5 m unknown; echoes AHN5, 19295 points, infrared photo loaded",
+    "ok street-objects: 3 lamp post",
+    "ok zoning-plans: 5 binding plan(s); on the plot: Waarde - Archeologie, Wonen - 2, bouwvlak, luchtvaartverkeerzone - 2, vrijwaringszone - radar 2",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2017-12-06"
+  ],
+  "flags": [
+    "POSSIBLE_ACHTERPAD",
+    "PAVEMENT_CROSSING"
+  ]
+}

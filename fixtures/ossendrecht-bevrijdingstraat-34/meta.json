@@ -1,0 +1,30 @@
+{
+  "address": "Bevrijdingstraat 34, 4641BJ Ossendrecht",
+  "query": {
+    "postcode": "4641BJ",
+    "number": 34
+  },
+  "recordedAt": "2026-11-30",
+  "steps": [
+    "ok find-address: Found Bevrijdingstraat 34, 4641BJ Ossendrecht",
+    "ok bag-address: Address is in 1 building(s)",
+    "ok brk-plot: Plot Ossendrecht D 6707, 133 m² drawn",
+    "ok bag-buildings: 1 house, 0 other buildings on plot, 18 nearby; ignored 1 demolished or invalid",
+    "ok 3dbag-heights: Heights for 19 buildings, height scan of 2024",
+    "ok bgt-trees: 1 registered trees, 0 hedges, 0 other vegetation nearby",
+    "ok bgt-public: 9 current public areas; ignored 17 historical records",
+    "ok classify-edges: 12 edge runs",
+    "ok nwb: 1 road segments, 1 of Bevrijdingstraat",
+    "ok bgt-structures: none registered on or at the plot",
+    "ok ahn-obstacles: 0 tall (0 m²), 1 medium (2 m²), 0 overhanging from next door (0 m²) in 56 m² of garden",
+    "ok plot-line: street side: 0 m exit, 10 m open, 2 m hedge, 0 m fence or wall, 0 m unknown; echoes AHN5, 8605 points, infrared photo loaded",
+    "ok street-objects: 2 lamp post",
+    "ok zoning-plans: 10 binding plan(s); on the plot: Wonen - 3, bouwvlak, luchtvaartverkeerzone - 1, vrijwaringszone - radar, milieuzone - grondwaterbeschermingsgebied",
+    "ok heritage: no monument on or next to the plot",
+    "ok business-units: 0 non-residential unit(s) within 50 m",
+    "ok permit-history: 0 publication(s) for this home; source reaches back to 2017-08-03"
+  ],
+  "flags": [
+    "PAVEMENT_CROSSING"
+  ]
+}
