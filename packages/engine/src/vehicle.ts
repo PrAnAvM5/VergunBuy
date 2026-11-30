@@ -151,6 +151,12 @@ export interface WorldInput {
         soft?: Polygon[];
         /** Street-tree trunks: the paved crossing of a new exit keeps EXIT_TREE_M from them. */
         trees?: Point[];
+        /**
+         * Public ground a car may cross straight out from a gate to reach the road: pavement,
+         * verge, square, green (not water, not rear paths). When given, a gate with no road
+         * reachable that way is no way in (no straight strip is assumed behind it).
+         */
+        approach?: Polygon[];
       }
     | undefined;
 }
@@ -159,6 +165,8 @@ export interface World {
   plot: Polygon;
   /** True when the real road surface is known (see WorldInput.road). */
   roadMode: boolean;
+  /** Per gate: true where no road was found and the old straight strip stands in for it. */
+  strip: boolean[];
   /** Per gate: how far out the road surface starts (m), in road mode. */
   apron: number[];
   drivable: Polygon[];
@@ -187,8 +195,10 @@ const START_OUT_M = 9;
 const ROAD_ALONG_M = 10;
 /** Road mode: how much street around the plot is part of the world. */
 const ROAD_MARGIN_M = 20;
-/** Road mode: the farthest the road surface may lie beyond a gate (pavement plus verge). */
-const APRON_MAX_M = 8;
+/** Road mode: the farthest the road surface may lie beyond a gate (pavement, verge, parking). */
+const APRON_MAX_M = 12;
+/** Road mode: how far a way to the road may run off public ground (map slivers, m). */
+const OFF_GROUND_M = 1;
 /** Road mode: how much wider a crossing is at the road than at the gate, each side (m). */
 const APRON_FLARE_M = 2.5;
 /** Road mode: how far along the street from a gate a car may swing over a cycle path to turn in. */
@@ -254,33 +264,55 @@ export function buildWorld(input: WorldInput): World {
   const blocked = new Uint8Array(nx * ny).fill(1);
   fillPolygon(input.plot, dims, blocked, 0);
   const apron: number[] = [];
+  const strip: boolean[] = [];
   const drivable = roadMode ? input.road!.drivable : [];
+  const approach = roadMode ? input.road!.approach : undefined;
   if (roadMode) for (const d of drivable) fillPolygon(d, dims, blocked, 0);
-  for (const g of input.gates) {
+  // Road mode: how far out from a gate the road surface starts (looking out from both ends and
+  // the middle), or null when no road can be reached straight out from it.
+  const roadDepth = (g: Gate): number | null => {
     const n = inwardNormal(input.plot, g.a, g.b);
-    // Road mode: the strip straight out from the gate across the pavement or verge, to where the
-    // road surface starts (found by looking out from both ends and the middle of the gate).
-    let depth = CORRIDOR_M;
-    if (roadMode) {
-      depth = 0;
-      for (const t of [0.15, 0.5, 0.85]) {
-        const p: Point = [g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t];
-        const on = (d: number) =>
-          drivable.some((r) => contains(r, [p[0] - n[0] * d, p[1] - n[1] * d]));
-        // Where the outermost stretch of drivable surface starts within reach: a registered
-        // exit often stops at the pavement, with the road a couple of metres further on, so the
-        // crossing must reach past the exit's paving to the road itself.
-        let start = -1;
-        let prev = false;
-        for (let d = 0; d <= APRON_MAX_M; d += 0.25) {
-          const now = on(d);
-          if (now && !prev) start = d;
-          prev = now;
-        }
-        depth = Math.max(depth, start < 0 ? CORRIDOR_M : start + 0.75);
+    let depth: number | null = null;
+    for (const t of [0.15, 0.5, 0.85]) {
+      const p: Point = [g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t];
+      const at = (d: number): Point => [p[0] - n[0] * d, p[1] - n[1] * d];
+      const onRoad = (q: Point) => drivable.some((r) => contains(r, q));
+      // Where the outermost stretch of drivable surface starts within reach: a registered
+      // exit often stops at the pavement, with the road a couple of metres further on, so the
+      // crossing must reach past the exit's paving to the road itself. With the public ground
+      // known, the way out stops at anything else (a yard, a field, a building, water).
+      let start = -1;
+      let prev = false;
+      let off = 0;
+      for (let d = 0.25; d <= APRON_MAX_M; d += 0.25) {
+        const q = at(d);
+        const now = onRoad(q);
+        // Off public ground: allowed for a short stretch only (the plot and street maps differ
+        // by a sliver here and there), not across a yard, a field or a building.
+        if (!now && approach && !contains(input.plot, q) && !approach.some((r) => contains(r, q)))
+          if ((off += 0.25) > OFF_GROUND_M) break;
+        if (now && !prev) start = d;
+        prev = now;
       }
+      if (start >= 0) depth = Math.max(depth ?? 0, start + 0.75);
     }
+    return depth;
+  };
+  // Road mode with the public ground known: a new way in behind which no road can be reached is
+  // no way in (a back garden on a footpath or a green strip). Without it, the old fallback: a
+  // straight strip, where the data may simply have a gap.
+  // A way in that exists (a registered crossing, road contact, a pavement crossing) keeps the
+  // fallback: it was found with the road data, and a gap there is a gap in the data.
+  const depths = input.gates.map((g) => (roadMode ? roadDepth(g) : CORRIDOR_M));
+  const keep = (i: number) =>
+    depths[i] !== null || !approach || input.gates[i]!.kind === "existing";
+  const gates = input.gates.filter((_, i) => keep(i));
+  const gateDepth = depths.filter((_, i) => keep(i));
+  gates.forEach((g, gi) => {
+    const n = inwardNormal(input.plot, g.a, g.b);
+    const depth = gateDepth[gi] ?? CORRIDOR_M;
     apron.push(depth);
+    strip.push(!roadMode || gateDepth[gi] === null);
     // In road mode the crossing widens towards the road, like the sloped kerb of a real
     // driveway crossing, so a car can swing in from the road.
     const len0 = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) || 1;
@@ -307,7 +339,7 @@ export function buildWorld(input: WorldInput): World {
       [g.a[0] - n[0] * depth - tt[0] * flA, g.a[1] - n[1] * depth - tt[1] * flA],
     ];
     fillPolygon(corridor, dims, blocked, 0);
-    if (roadMode) continue;
+    if (roadMode) return;
     // Old model: the road along the street on both sides of the gate (from 2 m out), where a car
     // leaving can turn to drive off along the street.
     const len = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) || 1;
@@ -321,12 +353,12 @@ export function buildWorld(input: WorldInput): World {
       [A[0] - n[0] * CORRIDOR_M, A[1] - n[1] * CORRIDOR_M],
     ];
     fillPolygon(road, dims, blocked, 0);
-  }
+  });
   if (roadMode && input.road!.crossable?.length) {
     // Turning space: cycle paths and lanes within a few metres along the street of each gate.
     const swing = new Uint8Array(nx * ny);
     const cyc = new Uint8Array(nx * ny);
-    input.gates.forEach((g, gi) => {
+    gates.forEach((g, gi) => {
       const n = inwardNormal(input.plot, g.a, g.b);
       const len = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) || 1;
       const t: Point = [(g.b[0] - g.a[0]) / len, (g.b[1] - g.a[1]) / len];
@@ -409,6 +441,7 @@ export function buildWorld(input: WorldInput): World {
     plot: input.plot,
     roadMode,
     apron,
+    strip,
     drivable,
     roadCell,
     cell,
@@ -418,7 +451,7 @@ export function buildWorld(input: WorldInput): World {
     ny,
     blocked,
     pre,
-    gates: input.gates,
+    gates,
     i0,
     j0,
     NI: Math.floor((nx * cell) / GS),
@@ -876,7 +909,7 @@ function startStates(L: Lattice): Set<number> {
         }
       // No road within reach of this gate (apron fell back to the straight strip): start at
       // its far end, driving in.
-      if ((L.w.apron[gi] ?? 0) < CORRIDOR_M) return;
+      if (!L.w.strip[gi]) return;
     }
     const h = headingOf(n);
     const steps = Math.max(1, Math.ceil(len / (GS / 2)));

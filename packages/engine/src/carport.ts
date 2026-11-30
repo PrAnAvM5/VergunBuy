@@ -118,6 +118,11 @@ export interface CarportSite {
     /** Cycle paths and lanes: crossed near a gate when turning in or out, never driven along. */
     crossable?: Polygon[];
     objects: { at: Point; kind: string }[];
+    /**
+     * Public ground a car may cross from the road to a gate (pavement, verge, square, green; not
+     * water or rear paths). When present, a gate with no road behind it is no way in.
+     */
+    approach?: Polygon[];
   } | null;
   /**
    * What lies beyond each stretch of the plot line (edge i runs from plot point i to i+1),
@@ -579,24 +584,24 @@ export function vehicleWorlds(
         drivable: site.road.drivable,
         crossable: site.road.crossable ?? [],
         soft: site.publicAreas ?? [],
+        ...(site.road.approach ? { approach: site.road.approach } : {}),
         blockers: [...site.road.objects.map((o) => segBox(o.at, STREET_OBJECT_M / 2))],
         trees: site.streetTrees,
       }
     : undefined;
-  const world = (gates: Gate[]) =>
-    gates.length
-      ? buildLattice(
-          buildWorld({
-            plot: site.plot,
-            solids,
-            scan: [...scan, ...outsideScan(existingGates)],
-            scanCellM,
-            gates,
-            road,
-          }),
-          car,
-        )
-      : null;
+  const world = (gates: Gate[]) => {
+    if (!gates.length) return null;
+    const w = buildWorld({
+      plot: site.plot,
+      solids,
+      scan: [...scan, ...outsideScan(existingGates)],
+      scanCellM,
+      gates,
+      road,
+    });
+    // Every way in dropped (no road behind any of them): no world, as with no gates at all.
+    return w.gates.length ? buildLattice(w, car) : null;
+  };
   return {
     car,
     params,
