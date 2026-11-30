@@ -186,7 +186,9 @@ for (const village of VILLAGES) {
         access: ctx.access.level,
         houseType: ctx.houseType,
         plotM2: Math.round(ctx.plot.areaM2),
-        failedSteps: tracer.steps.filter((s) => s.status !== "ok").map((s) => `${s.status} ${s.id}`),
+        failedSteps: tracer.steps
+          .filter((s) => s.status !== "ok")
+          .map((s) => `${s.status} ${s.id}`),
       };
       const { site, gate } = carportSite(ctx, rules, freshness);
       row.gate = gate ?? null;
