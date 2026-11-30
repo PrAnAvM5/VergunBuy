@@ -9,7 +9,7 @@
  * It never edits a rule: a changed document keeps its rules "changed since verified" (never
  * green) until a person updates the rule set and its version ids.
  */
-import { appendFileSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { RuleSet } from "../packages/engine/src/ruleset.ts";
 
@@ -52,9 +52,11 @@ async function currentText(workId: string): Promise<string | null> {
 }
 
 const lines: string[] = [];
-for (const m of readdirSync("rulesets"))
-  for (const activity of readdirSync(join("rulesets", m)))
-    for (const f of readdirSync(join("rulesets", m, activity))) {
+// Only folders (municipality/activity) and .json rule files: rulesets/ also holds a README.
+const dirs = (p: string) => readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory());
+for (const m of dirs("rulesets"))
+  for (const activity of dirs(join("rulesets", m)))
+    for (const f of readdirSync(join("rulesets", m, activity)).filter((f) => f.endsWith(".json"))) {
       const rs = RuleSet.parse(JSON.parse(readFileSync(join("rulesets", m, activity, f), "utf8")));
       for (const [docKey, doc] of Object.entries(rs.documents)) {
         if (doc.status !== "in-force") continue;
