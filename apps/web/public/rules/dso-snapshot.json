@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "takenAt": "2026-12-07T16:15:38.687Z",
+ "takenAt": "2026-12-08T15:55:36.035Z",
  "points": [
   {
    "name": "Putte, Verdelingsweg 514",
    "x": 86549.8,
    "y": 376598.204,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
@@ -774,7 +774,7 @@
    "name": "Putte, Berkenlaan 1",
    "x": 85402,
    "y": 374971,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
@@ -1542,7 +1542,7 @@
    "name": "Huijbergen, Zonnedauw 13",
    "x": 84909,
    "y": 383328,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
@@ -2310,7 +2310,7 @@
    "name": "Hoogerheide, Aalbersestraat 1",
    "x": 81029.282,
    "y": 381929.681,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
@@ -3078,7 +3078,7 @@
    "name": "Ossendrecht, Markt 10a",
    "x": 81201.381,
    "y": 379008.519,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
@@ -3846,7 +3846,7 @@
    "name": "Ossendrecht, Bremweg 1",
    "x": 81374,
    "y": 380528,
-   "checkedAt": "2026-12-07T16:15:38.687Z",
+   "checkedAt": "2026-12-08T15:55:36.035Z",
    "latestAttemptComplete": true,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
