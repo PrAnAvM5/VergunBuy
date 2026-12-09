@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write # to redeploy the site with the new snapshot
 
 concurrency:
   group: dso-daily
@@ -47,6 +48,13 @@ jobs:
           git add apps/web/public/rules/dso-snapshot.json
           git commit -m "DSO snapshot $(date -u +%F)" || echo "nothing to commit"
           git pull --rebase && git push
+      # A push made by a workflow does not start other workflows, so the site would keep the
+      # snapshot of its last code deploy. After 7 days that snapshot is too old and every rule-
+      # based pass turns into "unknown". Redeploy the site so it always carries today's snapshot.
+      - name: Redeploy the site with the new snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
       - name: Open an issue when rules changed
         env:
           GH_TOKEN: ${{ github.token }}

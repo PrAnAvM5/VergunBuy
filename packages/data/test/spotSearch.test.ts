@@ -31,7 +31,8 @@ const freshness = {
     inForce: snap.points.flatMap((p: { documents: unknown[] }) => p.documents),
     drafts: snap.points.flatMap((p: { drafts: unknown[] }) => p.drafts),
   },
-  checkedAt: "2026-11-29T00:00:00Z",
+  // Checked "now": these tests are about carports, not about the 7-day freshness limit.
+  checkedAt: new Date().toISOString(),
   source: "snapshot" as const,
 };
 
