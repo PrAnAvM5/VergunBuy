@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "takenAt": "2026-12-11T21:24:50.968Z",
+ "takenAt": "2026-12-12T20:05:35.080Z",
  "points": [
   {
    "name": "Putte, Verdelingsweg 514",
    "x": 86549.8,
    "y": 376598.204,
    "checkedAt": "2026-12-11T21:24:50.968Z",
-   "latestAttemptComplete": true,
+   "latestAttemptComplete": false,
    "fingerprint": "63a06a438bb77ae5",
    "documents": [
     {
@@ -774,9 +774,9 @@
    "name": "Putte, Berkenlaan 1",
    "x": 85402,
    "y": 374971,
-   "checkedAt": "2026-12-11T21:24:50.968Z",
+   "checkedAt": "2026-12-12T20:05:35.080Z",
    "latestAttemptComplete": true,
-   "fingerprint": "63a06a438bb77ae5",
+   "fingerprint": "0ee5a611382292e7",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -1122,7 +1122,7 @@
     },
     {
      "workId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415",
-     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784",
+     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388",
      "technischId": null,
      "title": "Waterschapsverordening waterschap Brabantse Delta 2024",
      "citeerTitel": "Waterschapsverordening waterschap Brabantse Delta 2024",
@@ -1132,11 +1132,11 @@
       "name": "waterschap Brabantse Delta",
       "level": "waterschap"
      },
-     "version": 11,
-     "inForceSince": "2026-05-21",
-     "validSince": "2026-05-21",
-     "registeredAt": "2026-05-20T09:02:49.998344Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784"
+     "version": 12,
+     "inForceSince": "2026-12-12",
+     "validSince": "2026-12-12",
+     "registeredAt": "2026-12-11T08:24:48.630313Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388"
     }
    ],
    "drafts": [
@@ -1542,9 +1542,9 @@
    "name": "Huijbergen, Zonnedauw 13",
    "x": 84909,
    "y": 383328,
-   "checkedAt": "2026-12-11T21:24:50.968Z",
+   "checkedAt": "2026-12-12T20:05:35.080Z",
    "latestAttemptComplete": true,
-   "fingerprint": "63a06a438bb77ae5",
+   "fingerprint": "0ee5a611382292e7",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -1890,7 +1890,7 @@
     },
     {
      "workId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415",
-     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784",
+     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388",
      "technischId": null,
      "title": "Waterschapsverordening waterschap Brabantse Delta 2024",
      "citeerTitel": "Waterschapsverordening waterschap Brabantse Delta 2024",
@@ -1900,11 +1900,11 @@
       "name": "waterschap Brabantse Delta",
       "level": "waterschap"
      },
-     "version": 11,
-     "inForceSince": "2026-05-21",
-     "validSince": "2026-05-21",
-     "registeredAt": "2026-05-20T09:02:49.998344Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784"
+     "version": 12,
+     "inForceSince": "2026-12-12",
+     "validSince": "2026-12-12",
+     "registeredAt": "2026-12-11T08:24:48.630313Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388"
     }
    ],
    "drafts": [
@@ -2310,9 +2310,9 @@
    "name": "Hoogerheide, Aalbersestraat 1",
    "x": 81029.282,
    "y": 381929.681,
-   "checkedAt": "2026-12-11T21:24:50.968Z",
+   "checkedAt": "2026-12-12T20:05:35.080Z",
    "latestAttemptComplete": true,
-   "fingerprint": "63a06a438bb77ae5",
+   "fingerprint": "0ee5a611382292e7",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -2658,7 +2658,7 @@
     },
     {
      "workId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415",
-     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784",
+     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388",
      "technischId": null,
      "title": "Waterschapsverordening waterschap Brabantse Delta 2024",
      "citeerTitel": "Waterschapsverordening waterschap Brabantse Delta 2024",
@@ -2668,11 +2668,11 @@
       "name": "waterschap Brabantse Delta",
       "level": "waterschap"
      },
-     "version": 11,
-     "inForceSince": "2026-05-21",
-     "validSince": "2026-05-21",
-     "registeredAt": "2026-05-20T09:02:49.998344Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784"
+     "version": 12,
+     "inForceSince": "2026-12-12",
+     "validSince": "2026-12-12",
+     "registeredAt": "2026-12-11T08:24:48.630313Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388"
     }
    ],
    "drafts": [
@@ -3078,9 +3078,9 @@
    "name": "Ossendrecht, Markt 10a",
    "x": 81201.381,
    "y": 379008.519,
-   "checkedAt": "2026-12-11T21:24:50.968Z",
+   "checkedAt": "2026-12-12T20:05:35.080Z",
    "latestAttemptComplete": true,
-   "fingerprint": "63a06a438bb77ae5",
+   "fingerprint": "0ee5a611382292e7",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -3426,7 +3426,7 @@
     },
     {
      "workId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415",
-     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784",
+     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388",
      "technischId": null,
      "title": "Waterschapsverordening waterschap Brabantse Delta 2024",
      "citeerTitel": "Waterschapsverordening waterschap Brabantse Delta 2024",
@@ -3436,11 +3436,11 @@
       "name": "waterschap Brabantse Delta",
       "level": "waterschap"
      },
-     "version": 11,
-     "inForceSince": "2026-05-21",
-     "validSince": "2026-05-21",
-     "registeredAt": "2026-05-20T09:02:49.998344Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784"
+     "version": 12,
+     "inForceSince": "2026-12-12",
+     "validSince": "2026-12-12",
+     "registeredAt": "2026-12-11T08:24:48.630313Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388"
     }
    ],
    "drafts": [
@@ -3846,9 +3846,9 @@
    "name": "Ossendrecht, Bremweg 1",
    "x": 81374,
    "y": 380528,
-   "checkedAt": "2026-12-11T21:24:50.968Z",
+   "checkedAt": "2026-12-12T20:05:35.080Z",
    "latestAttemptComplete": true,
-   "fingerprint": "63a06a438bb77ae5",
+   "fingerprint": "0ee5a611382292e7",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -4194,7 +4194,7 @@
     },
     {
      "workId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415",
-     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784",
+     "expressionId": "/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388",
      "technischId": null,
      "title": "Waterschapsverordening waterschap Brabantse Delta 2024",
      "citeerTitel": "Waterschapsverordening waterschap Brabantse Delta 2024",
@@ -4204,11 +4204,11 @@
       "name": "waterschap Brabantse Delta",
       "level": "waterschap"
      },
-     "version": 11,
-     "inForceSince": "2026-05-21",
-     "validSince": "2026-05-21",
-     "registeredAt": "2026-05-20T09:02:49.998344Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-05-19;11303784"
+     "version": 12,
+     "inForceSince": "2026-12-12",
+     "validSince": "2026-12-12",
+     "registeredAt": "2026-12-11T08:24:48.630313Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/ws0652/2023/Regeling32dcc2825f234a7faf0d28ada24eb415/nld@2026-12-10;09532388"
     }
    ],
    "drafts": [
