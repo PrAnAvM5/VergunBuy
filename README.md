@@ -11,9 +11,6 @@ from a versioned file, and shows every step, source and rule behind each answer.
 
 **Live site:** https://pranavm5.github.io/VergunBuy/
 
-> Status: submitted with the DIiA group report on 14 December 2026. The version described in the
-> report is tagged `report-submitted-2026-12-14`; after that, only the daily rule snapshot changes.
-
 > Pilot scope: the municipality of **Woensdrecht** (Hoogerheide, Huijbergen, Ossendrecht, Putte,
 > Woensdrecht) and one renovation type, **carports**. Vergunplan gives information, not legal advice.
 
