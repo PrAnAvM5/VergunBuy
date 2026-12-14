@@ -7,11 +7,13 @@ name: Check the live server after each Vercel deployment
 on:
   status:
   workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * *" # daily check of the live site and server
 
 jobs:
   smoke:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' ||
       (github.event.context == 'Vercel' && github.event.state == 'success' &&
        contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
@@ -21,6 +23,11 @@ jobs:
           SERVER: https://vergunbuy-inky.vercel.app
         run: |
           set -e
+          curl -fsS -o /dev/null https://pranavm5.github.io/VergunBuy/ || { echo "::error::The website is down"; exit 1; }
+          curl -fsS https://pranavm5.github.io/VergunBuy/rules/dso-snapshot.json > snap.json
+          AGE=$(( ( $(date +%s) - $(date -d "$(jq -r .takenAt snap.json)" +%s) ) / 86400 ))
+          echo "rule snapshot is $AGE days old"
+          [ "$AGE" -le 2 ] || { echo "::error::The rule snapshot on the website is $AGE days old; after 7 days every rule check shows ?"; exit 1; }
           curl -fsS "$SERVER/api/health" | tee health.json; echo
           curl -fsS "$SERVER/api/dso/status" | tee status.json; echo
           jq -e '.data.prod == true' status.json > /dev/null || { echo "::error::DSO key is not configured on Vercel"; exit 1; }
