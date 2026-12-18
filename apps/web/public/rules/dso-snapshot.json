@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "takenAt": "2026-12-17T11:15:23.559Z",
+ "takenAt": "2026-12-18T10:47:50.850Z",
  "points": [
   {
    "name": "Putte, Verdelingsweg 514",
    "x": 86549.8,
    "y": 376598.204,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -767,6 +767,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   },
@@ -774,7 +828,7 @@
    "name": "Putte, Berkenlaan 1",
    "x": 85402,
    "y": 374971,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -1535,6 +1589,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   },
@@ -1542,7 +1650,7 @@
    "name": "Huijbergen, Zonnedauw 13",
    "x": 84909,
    "y": 383328,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -2303,6 +2411,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   },
@@ -2310,7 +2472,7 @@
    "name": "Hoogerheide, Aalbersestraat 1",
    "x": 81029.282,
    "y": 381929.681,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -3071,6 +3233,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   },
@@ -3078,7 +3294,7 @@
    "name": "Ossendrecht, Markt 10a",
    "x": 81201.381,
    "y": 379008.519,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -3839,6 +4055,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   },
@@ -3846,7 +4116,7 @@
    "name": "Ossendrecht, Bremweg 1",
    "x": 81374,
    "y": 380528,
-   "checkedAt": "2026-12-17T11:15:23.559Z",
+   "checkedAt": "2026-12-18T10:47:50.850Z",
    "latestAttemptComplete": true,
    "fingerprint": "0ee5a611382292e7",
    "documents": [
@@ -4607,6 +4877,60 @@
      "validSince": null,
      "registeredAt": "2026-12-07T08:16:03.596609Z",
      "publicationId": "https://identifier.overheid.nl/akn/nl/bill/pv30/2026/work-20261110-013406"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000054",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000054/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000054_akn_nl_bill_mnre1130_2026_000054",
+     "title": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "citeerTitel": "Ontwerp-Overstromingsrisicobeheerplan 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:33:31.838885Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000054"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000052",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000052/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000052_akn_nl_bill_mnre1130_2026_000052",
+     "title": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "citeerTitel": "Ontwerp-Nationaal Waterprogramma 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.028605Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000052"
+    },
+    {
+     "workId": "/akn/nl/act/mnre1130/2026/000053",
+     "expressionId": "/akn/nl/act/mnre1130/2026/000053/nld@2026-12-18",
+     "technischId": "_akn_nl_act_mnre1130_2026_000053_akn_nl_bill_mnre1130_2026_000053",
+     "title": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "citeerTitel": "Ontwerp-Stroomgebiedbeheerplannen 2028-2033",
+     "kind": "Programma",
+     "authority": {
+      "code": "mnre1130",
+      "name": "ministerie van Infrastructuur en Waterstaat",
+      "level": "ministerie"
+     },
+     "version": 1,
+     "inForceSince": null,
+     "validSince": null,
+     "registeredAt": "2026-12-18T08:43:18.133995Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/bill/mnre1130/2026/000053"
     }
    ]
   }
