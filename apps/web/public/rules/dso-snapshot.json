@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "takenAt": "2026-12-31T12:42:56.060Z",
+ "takenAt": "2027-01-01T13:11:31.686Z",
  "points": [
   {
    "name": "Putte, Verdelingsweg 514",
    "x": 86549.8,
    "y": 376598.204,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -264,7 +264,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -274,15 +274,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -292,15 +292,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -310,15 +310,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -328,15 +328,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -346,11 +346,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
@@ -828,9 +828,9 @@
    "name": "Putte, Berkenlaan 1",
    "x": 85402,
    "y": 374971,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -1086,7 +1086,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -1096,15 +1096,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -1114,15 +1114,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -1132,15 +1132,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -1150,15 +1150,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -1168,11 +1168,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
@@ -1650,9 +1650,9 @@
    "name": "Huijbergen, Zonnedauw 13",
    "x": 84909,
    "y": 383328,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -1908,7 +1908,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -1918,15 +1918,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -1936,15 +1936,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -1954,15 +1954,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -1972,15 +1972,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -1990,11 +1990,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
@@ -2472,9 +2472,9 @@
    "name": "Hoogerheide, Aalbersestraat 1",
    "x": 81029.282,
    "y": 381929.681,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -2730,7 +2730,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -2740,15 +2740,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -2758,15 +2758,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -2776,15 +2776,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -2794,15 +2794,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -2812,11 +2812,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
@@ -3294,9 +3294,9 @@
    "name": "Ossendrecht, Markt 10a",
    "x": 81201.381,
    "y": 379008.519,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -3552,7 +3552,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -3562,15 +3562,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -3580,15 +3580,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -3598,15 +3598,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -3616,15 +3616,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -3634,11 +3634,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
@@ -4116,9 +4116,9 @@
    "name": "Ossendrecht, Bremweg 1",
    "x": 81374,
    "y": 380528,
-   "checkedAt": "2026-12-31T12:42:56.060Z",
+   "checkedAt": "2027-01-01T13:11:31.686Z",
    "latestAttemptComplete": true,
-   "fingerprint": "0ee5a611382292e7",
+   "fingerprint": "c247ecd00d253186",
    "documents": [
     {
      "workId": "/akn/nl/act/mnre1034/2020/regOW01",
@@ -4374,7 +4374,7 @@
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041278",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende procedurele regels en regels over algemene onderwerpen over het beschermen en benutten van de fysieke leefomgeving (Omgevingsbesluit)",
      "citeerTitel": "Omgevingsbesluit",
@@ -4384,15 +4384,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041278/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2019/reg0001",
-     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@12-0",
+     "expressionId": "/akn/nl/act/mnre1034/2019/reg0001/nld@13-0",
      "technischId": null,
      "title": "Regeling van de Minister voor Milieu en Wonen, de Staatssecretaris van Defensie, de Minister van Economische Zaken en Klimaat, de Minister van Infrastructuur en Waterstaat, de Minister van Landbouw, Natuur en Voedselkwaliteit en de Minister van Onderwijs, Cultuur en Wetenschap van 21 november 2019, houdende regels over het beschermen en benutten van de fysieke leefomgeving (Omgevingsregeling)",
      "citeerTitel": "Omgevingsregeling",
@@ -4402,15 +4402,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 13,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@12-0"
+     "version": 14,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2019/reg0001/nld@13-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041297",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over bouwwerken in de fysieke leefomgeving (Besluit bouwwerken leefomgeving)",
      "citeerTitel": "Besluit bouwwerken leefomgeving",
@@ -4420,15 +4420,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041297/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041313",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over de kwaliteit van de fysieke leefomgeving en de uitoefening van taken en bevoegdheden (Besluit kwaliteit leefomgeving)",
      "citeerTitel": "Besluit kwaliteit leefomgeving",
@@ -4438,15 +4438,15 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041313/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/mnre1034/2018/BWBR0041330",
-     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0",
+     "expressionId": "/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0",
      "technischId": null,
      "title": "Besluit van 3 juli 2018, houdende regels over activiteiten in de fysieke leefomgeving (Besluit activiteiten leefomgeving)",
      "citeerTitel": "Besluit activiteiten leefomgeving",
@@ -4456,11 +4456,11 @@
       "name": "ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
       "level": "ministerie"
      },
-     "version": 12,
-     "inForceSince": "2026-10-01",
-     "validSince": "2026-10-01",
-     "registeredAt": "2026-09-30T07:56:52.783581Z",
-     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@11-0"
+     "version": 13,
+     "inForceSince": "2027-01-01",
+     "validSince": "2027-01-01",
+     "registeredAt": "2026-12-21T10:14:55.257961Z",
+     "publicationId": "https://identifier.overheid.nl/akn/nl/act/mnre1034/2018/BWBR0041330/nld@12-0"
     },
     {
      "workId": "/akn/nl/act/gm0873/2020/omgevingsplan",
